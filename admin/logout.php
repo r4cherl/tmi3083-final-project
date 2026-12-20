@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     redirectTo('dashboard.php');
 }
 
-// Clear the saved login before opening the login page.
+// 1. Clear the saved login before opening the login page.
 $_SESSION = [];
 session_destroy();
 

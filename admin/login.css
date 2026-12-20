@@ -1,0 +1,886 @@
+/* 1. Font and basic page layout */
+@font-face {
+    font-family: Inter;
+    src: url(vendor/inter.woff2);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #007c59;
+    --line: #e0e7e4;
+    --muted: #647570;
+}
+
+body {
+    margin: 0;
+    background: #f5f8f7;
+    color: #122e27;
+    font:
+        14px Inter,
+        Arial,
+        sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+button,
+select,
+input {
+    font: inherit;
+    color: inherit;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 14px;
+    max-width: 100%;
+}
+
+button,
+select {
+    cursor: pointer;
+}
+
+button,
+a,
+.row,
+.pair,
+.brand,
+nav a,
+.person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+button,
+a {
+    font-size: 13px;
+    font-weight: 550;
+    justify-content: center;
+}
+
+button:hover {
+    background: #edf8f3;
+}
+
+svg.icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+/* 2. Sidebar and navigation */
+aside {
+    background: #063a30;
+    color: #fff;
+    width: 224px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    padding: 26px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    font-size: 19px;
+    font-weight: 690;
+    letter-spacing: -0.8px;
+    margin: 0 6px 38px;
+}
+
+.brand img {
+    width: 35px;
+    height: 35px;
+}
+
+aside small {
+    font-size: 10px;
+    color: #90b7ad;
+    letter-spacing: 1.7px;
+    font-weight: 650;
+    margin: 18px 13px 12px;
+    display: block;
+}
+
+nav a {
+    background: none;
+    color: #d6e6e1;
+    border: none;
+    justify-content: start;
+    width: 100%;
+    font-size: 14px;
+    padding: 13px 14px;
+    gap: 13px;
+    margin: 4px 0;
+}
+
+nav a:hover {
+    background: #165246;
+}
+
+nav a.on {
+    background: #07865f;
+    color: white;
+}
+
+nav b {
+    margin-left: auto;
+    background: #ffffff22;
+    color: #fff;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 12px;
+}
+
+.foot {
+    margin-top: auto;
+    border-top: 1px solid #ffffff22;
+    padding: 20px 6px 0;
+    line-height: 1.6;
+}
+
+.avatar {
+    background: #d9f6e9;
+    color: #006446;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 650;
+    flex: none;
+}
+
+.foot span {
+    color: #a2c7bc;
+    font-size: 12px;
+}
+
+/* 3. Page headings and filters */
+main {
+    margin-left: 224px;
+}
+
+header,
+.pair {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+header {
+    padding: 0 3.1%;
+    background: white;
+    height: 66px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.muted,
+p,
+small {
+    color: var(--muted);
+}
+
+header .muted {
+    font-size: 12px;
+}
+
+#view {
+    padding: 28px 3.1% 40px;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h1 {
+    font-size: 29px;
+    letter-spacing: -1.2px;
+    font-weight: 680;
+}
+
+h2 {
+    font-size: 17px;
+    letter-spacing: -0.45px;
+    font-weight: 650;
+}
+
+p {
+    font-size: 13px;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.primary {
+    color: #fff;
+    background: var(--green);
+    border-color: var(--green);
+}
+
+.primary:hover {
+    background: #05513e;
+}
+
+.switch {
+    background: #e6ece9;
+    border-radius: 10px;
+    padding: 4px;
+    gap: 0;
+}
+
+.switch button {
+    color: #51665e;
+    background: none;
+    border: 0;
+    padding: 8px 15px;
+}
+
+.switch .selected {
+    color: #006747;
+    background: #fff;
+    box-shadow: 0 1px 4px #21332620;
+    border-radius: 7px;
+}
+
+/* 4. Sales cards and charts */
+.grid,
+.charts {
+    display: grid;
+    gap: 17px;
+    margin-top: 22px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 21px;
+    min-width: 0;
+    box-shadow: 0 2px 3px #01322203;
+}
+
+.grid .panel:first-child {
+    background: linear-gradient(120deg, #007b59, #005e47);
+    color: white;
+    border-color: #007653;
+}
+
+.grid .panel:first-child .muted,
+.grid .panel:first-child p {
+    color: #dcf8ee;
+}
+
+.grid .panel:first-child i {
+    color: #fff;
+    background: #ffffff24;
+}
+
+.grid .pair {
+    font-size: 13px;
+    font-weight: 550;
+    gap: 2px;
+}
+
+i {
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    border-radius: 10px;
+    background: #e4f7ef;
+    color: #007651;
+    font-style: normal;
+}
+
+.grid .panel:nth-child(3) i {
+    background: #edf0ff;
+    color: #5b60bc;
+}
+
+.grid .panel:nth-child(4) i {
+    background: #fff4e0;
+    color: #b06a10;
+}
+
+.value {
+    font-size: 28px;
+    letter-spacing: -1.1px;
+    font-weight: 670;
+    margin: 7px 0;
+}
+
+.grid p {
+    font-size: 12px;
+}
+
+.charts {
+    grid-template-columns: 1.65fr 1fr;
+    margin-top: 17px;
+}
+
+.plot {
+    width: 100%;
+    height: 192px;
+    display: block;
+    margin-top: 11px;
+    overflow: visible;
+}
+
+.dish {
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.track {
+    margin-top: 7px;
+    height: 7px;
+    background: #eef3f0;
+    border-radius: 8px;
+}
+
+.track div {
+    background: #0a9870;
+    height: 100%;
+    border-radius: 8px;
+}
+
+.text {
+    border: 0;
+    color: var(--green);
+    padding: 4px;
+    background: transparent;
+}
+
+/* 5. Tables and payment labels */
+.table {
+    margin-top: 17px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.pad {
+    padding: 19px 21px;
+}
+
+.scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    text-align: left;
+    font-size: 13px;
+}
+
+th,
+td {
+    padding: 13px 19px;
+    border-top: 1px solid #edf0ee;
+}
+
+th {
+    background: #f8faf9;
+    color: var(--muted);
+    font-weight: 550;
+    font-size: 12px;
+}
+
+td:last-child,
+th:last-child {
+    text-align: right;
+}
+
+tr[data-id] {
+    cursor: pointer;
+}
+
+tr[data-id]:hover {
+    background: #f4faf6;
+}
+
+td .avatar {
+    height: 28px;
+    width: 28px;
+    font-size: 10px;
+}
+
+.badge {
+    font-size: 12px;
+    font-weight: 550;
+    background: #e4f7ee;
+    color: #04764d;
+    padding: 5px 9px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge:before {
+    content: "";
+    height: 6px;
+    width: 6px;
+    background: currentColor;
+    border-radius: 100%;
+}
+
+.pending {
+    background: #fff2dc;
+    color: #965500;
+}
+
+/* 6. Pop-up windows */
+dialog {
+    width: min(430px, 94vw);
+    border: none;
+    color: inherit;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 20px 100px #001c2240;
+}
+
+dialog::backdrop {
+    background: #001c235c;
+}
+
+.detail {
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
+    margin-top: 8px;
+}
+
+label {
+    display: block;
+    margin: 18px 0;
+}
+
+label input,
+label select {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.filters {
+    margin: 20px 0 0;
+    flex-wrap: wrap;
+}
+
+/* 7. Smaller screens */
+@media (max-width: 1100px) {
+    aside {
+        width: 190px;
+        padding: 22px 8px;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    main {
+        margin-left: 190px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts {
+        grid-template-columns: 1.3fr 1fr;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .table {
+        padding: 0;
+    }
+
+    .title {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 800px) {
+    aside {
+        position: static;
+        width: auto;
+        padding: 15px;
+    }
+
+    .foot,
+    aside small,
+    header .muted {
+        display: none;
+    }
+
+    .brand {
+        margin-bottom: 10px;
+    }
+
+    nav {
+        display: flex;
+        overflow: auto;
+    }
+
+    nav a {
+        margin: 0;
+        padding: 9px 6px;
+        width: auto;
+        font-size: 12px;
+    }
+
+    nav {
+        justify-content: space-between;
+    }
+
+    nav a svg.icon,
+    nav b {
+        display: none;
+    }
+
+    main {
+        margin: 0;
+    }
+
+    header {
+        height: 44px;
+    }
+
+    #view {
+        padding: 20px 14px;
+    }
+
+    .charts {
+        grid-template-columns: 1fr;
+    }
+
+    .grid,
+    .charts {
+        gap: 10px;
+    }
+
+    .grid .panel {
+        padding: 13px;
+    }
+
+    .grid i {
+        display: none;
+    }
+
+    .value {
+        font-size: 22px;
+    }
+
+    .title .row {
+        flex-wrap: wrap;
+    }
+
+    .switch button {
+        padding: 7px 10px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .filters input {
+        width: 100%;
+    }
+
+    .grid .pair {
+        font-size: 12px;
+    }
+
+}
+
+/* 8. Print the report without the navigation */
+@media print {
+    aside,
+    header,
+    button,
+    .switch,
+    .filters,
+    #tip {
+        display: none !important;
+    }
+
+    main {
+        margin: 0;
+    }
+
+    #view {
+        padding: 0;
+    }
+
+    .grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .grid .panel {
+        color: black !important;
+        background: white !important;
+        padding: 9px;
+    }
+
+    .grid .panel * {
+        color: black !important;
+    }
+
+    .grid i {
+        display: none;
+    }
+
+    td,
+    th {
+        font-size: 10px;
+        padding: 7px;
+    }
+
+    .scroll,
+    .table {
+        overflow: visible;
+    }
+
+    .value {
+        font-size: 18px;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+}
+
+/* 9. Links, logout and login */
+a {
+    color: inherit;
+    text-decoration: none;
+    justify-content: center;
+    font-weight: 550;
+    padding: 10px 14px;
+    border-radius: 9px;
+}
+
+nav small {
+    text-transform: uppercase;
+}
+
+.logout {
+    background: none;
+    border: none;
+    color: white;
+    margin-top: 12px;
+}
+
+.logout:hover {
+    background: #165246;
+}
+
+.login {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #05392e, #00855d);
+    padding: 16px;
+}
+
+.login form {
+    width: min(100%, 420px);
+    padding: 36px;
+}
+
+.login .brand {
+    margin: 0 0 6px;
+}
+
+.login h1 {
+    margin: 26px 0 18px;
+}
+
+.login button {
+    width: 100%;
+}
+
+[role="alert"],
+.danger {
+    color: #aa3126;
+}
+
+select,
+input {
+    min-width: 0;
+}
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+.title,
+.controls {
+    flex-wrap: wrap;
+}
+
+.person {
+    overflow-wrap: anywhere;
+}
+
+nav {
+    overflow: auto;
+}
+
+.plot {
+    position: relative;
+    margin-top: 15px;
+    height: 192px;
+}
+
+.panel p.note {
+    color: #006946;
+}
+
+dialog {
+    max-height: 90vh;
+    overflow: auto;
+}
+
+dialog .detail {
+    overflow-wrap: anywhere;
+}
+
+.faded {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+td a,
+td button {
+    display: inline-flex;
+}
+
+td button {
+    padding: 6px 9px;
+}
+
+.title a.primary {
+    font-size: 13px;
+}
+
+#view[aria-busy="true"] {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+@media (max-width: 800px) {
+    aside {
+        position: relative;
+    }
+
+    aside form {
+        position: absolute;
+        right: 12px;
+        top: 8px;
+    }
+
+    nav a {
+        flex: none;
+    }
+
+    .logout {
+        margin: 0;
+    }
+
+    .title .switch {
+        flex-wrap: nowrap;
+    }
+
+    .panel input {
+        max-width: 100%;
+    }
+
+}
+
+@media print {
+    .controls,
+    .no-print {
+        display: none !important;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    .scroll,
+    .table {
+        overflow: visible;
+    }
+
+    th,
+    td {
+        padding: 7px 5px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+}
+
+#details form {
+    display: flex;
+    justify-content: flex-end;
+}
+
+nav {
+    flex: 0 1 auto;
+}
+
+.title .switch {
+    flex-wrap: nowrap;
+}
+
+header .row {
+    flex-wrap: nowrap;
+}
+
+.title input {
+    font-size: 13px;
+}
+
+#view .table td[colspan] {
+    text-align: center;
+}
+
+.controls,
+.title {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 800px) {
+    .foot {
+        display: none;
+    }
+
+    .title .controls {
+        flex-wrap: wrap;
+    }
+
+}

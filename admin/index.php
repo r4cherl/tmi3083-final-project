@@ -2,5 +2,5 @@
 
 require __DIR__ . '/core.php';
 
-// The dashboard checks whether the admin is signed in.
+// 1. The dashboard checks whether the admin is signed in.
 redirectTo('dashboard.php');

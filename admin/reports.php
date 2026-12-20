@@ -1,10 +1,5 @@
 <?php
 
-require __DIR__ . '/core.php';
-
-$name = requireAdmin();
-
-// Both pages use the same totals. Reports show the full order list.
-$report = true;
-
-require __DIR__ . '/sales.php';
+// Open this section in the shared admin dashboard.
+header('Location: dashboard.php?view=4');
+exit;

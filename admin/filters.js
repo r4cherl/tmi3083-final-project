@@ -1,72 +1,94 @@
-// The chart only appears when there are paid orders.
-function drawChart() {
-    const canvas = document.querySelector('#popular');
+// 1. Draw the running total using the payments sent by PHP.
+function drawRevenue() {
+    const canvas = document.querySelector("#revenue");
 
-    if (!canvas) {
-        return;
-    }
+    if (!canvas || !window.Chart) return;
 
-    const dishes = JSON.parse(canvas.dataset.items);
+    const points = JSON.parse(canvas.dataset.sales);
+    const fill = canvas.getContext("2d").createLinearGradient(0, 0, 0, 190);
+
+    fill.addColorStop(0, "#18bb8647");
+    fill.addColorStop(1, "#18bb8605");
 
     new Chart(canvas, {
-        type: 'bar',
+        type: "line",
         data: {
-            labels: dishes.map(dish => dish.item_name),
-            datasets: [{
-                label: 'Servings',
-                data: dishes.map(dish => Number(dish.qty)),
-                backgroundColor: '#b04b30',
-                borderRadius: 6
-            }]
+            labels: points.map((point) => point.label),
+            datasets: [
+                {
+                    label: "Revenue (RM)",
+                    data: points.map((point) => point.total),
+                    borderColor: "#00865f",
+                    borderWidth: 3,
+                    pointRadius: 3,
+                    pointBackgroundColor: "white",
+                    backgroundColor: fill,
+                    fill: true,
+                },
+            ],
         },
         options: {
-            indexAxis: 'y',
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
-            scales: { x: { ticks: { precision: 0 } } }
-        }
+            scales: {
+                x: { grid: { display: false }, ticks: { maxTicksLimit: 7 } },
+                y: { beginAtZero: true, ticks: { maxTicksLimit: 5 } },
+            },
+        },
     });
 }
 
-drawChart();
+// 2. Refresh the figures without reloading the sidebar.
+function setupFilters() {
+    const form = document.querySelector("#dateForm");
+    const selected = form.querySelector(".selected");
 
-const form = document.querySelector('.tools');
+    form.elements.date.onchange = () => {
+        if (form.checkValidity()) form.requestSubmit(selected);
+    };
 
-// When Apply is clicked, refresh just the figures and the table.
-form.onsubmit = async function (event) {
-    event.preventDefault();
+    form.onsubmit = async function (event) {
+        event.preventDefault();
 
-    const filters = new URLSearchParams(new FormData(form));
-    const url = location.pathname + '?' + filters;
-    const button = form.querySelector('button');
+        const view = document.querySelector("#view");
+        if (view.hasAttribute("aria-busy")) return;
 
-    button.disabled = true;
+        const params = new URLSearchParams(new FormData(form));
+        params.set("period", (event.submitter || selected).value);
 
-    try {
-        const response = await fetch(url);
-        const html = await response.text();
-        const page = new DOMParser().parseFromString(html, 'text/html');
-        const newResults = page.querySelector('#results');
+        const url = location.pathname + "?" + params;
+        view.setAttribute("aria-busy", "true");
 
-        // The server may have sent the login page if the session ended.
-        if (!newResults) {
+        try {
+            const response = await fetch(url);
+            const html = await response.text();
+            const page = new DOMParser().parseFromString(html, "text/html");
+            const updated = page.querySelector("#view");
+
+            if (!updated) {
+                location.assign(url);
+                return;
+            }
+
+            const oldCanvas = document.querySelector("#revenue");
+            if (oldCanvas) window.Chart?.getChart(oldCanvas)?.destroy();
+
+            // Only copy the updated page content. Scripts are already loaded.
+            updated
+                .querySelectorAll("script")
+                .forEach((script) => script.remove());
+            view.replaceChildren(...updated.childNodes);
+            history.replaceState(null, "", url);
+
+            setupFilters();
+            drawRevenue();
+        } catch {
             location.assign(url);
-            return;
+        } finally {
+            view.removeAttribute("aria-busy");
         }
+    };
+}
 
-        const oldChart = document.querySelector('#popular');
-
-        if (oldChart) {
-            Chart.getChart(oldChart)?.destroy();
-        }
-
-        document.querySelector('#results').replaceWith(newResults);
-        history.replaceState(null, '', url);
-        drawChart();
-    } catch {
-        // Try a normal page load if the quick update fails.
-        location.assign(url);
-    } finally {
-        button.disabled = false;
-    }
-};
+setupFilters();
+drawRevenue();
