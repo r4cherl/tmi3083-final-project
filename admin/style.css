@@ -1,0 +1,358 @@
+/* Basic page settings */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f5ef;
+    color: #213732;
+    font:
+        15px/1.5 "Segoe UI",
+        sans-serif;
+}
+
+
+/* Sidebar and links */
+aside {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 220px;
+    padding: 32px 20px;
+    background: #133c35;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+strong {
+    font: bold 24px Georgia;
+    letter-spacing: -1px;
+}
+
+span {
+    color: #ae492c;
+}
+
+aside span {
+    color: #ffb384;
+}
+
+small {
+    display: block;
+    opacity: 0.8;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+
+nav {
+    margin: 42px 0;
+    flex: 1;
+}
+
+a {
+    color: #14584b;
+    font-weight: 600;
+}
+
+nav a {
+    display: block;
+    text-decoration: none;
+    color: #deebe3;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+}
+
+nav a:hover,
+.active {
+    background: #fcdfbd;
+    color: #133c35;
+}
+
+
+/* Page headings and filters */
+main {
+    margin-left: 220px;
+    padding: 34px 4%;
+    max-width: 1600px;
+}
+
+header,
+.line,
+.tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+header > div:last-child {
+    text-align: right;
+}
+
+h1,
+h2 {
+    font: normal 38px/1.2 Georgia;
+    margin: 4px 0 16px;
+}
+
+h2 {
+    font-size: 23px;
+}
+
+.tools {
+    justify-content: flex-start;
+    align-items: end;
+    margin: 14px 0 20px;
+}
+
+
+/* Dashboard cards and chart */
+.cards,
+.split {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.split {
+    grid-template-columns: 1.6fr 1fr;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e6e4da;
+    border-radius: 18px;
+    padding: 22px;
+    min-width: 0;
+}
+
+section {
+    margin-bottom: 18px;
+}
+
+.cards .panel:first-child {
+    background: #195448;
+    color: white;
+}
+
+b {
+    display: block;
+    font-size: clamp(20px, 2vw, 33px);
+    letter-spacing: -1px;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+p {
+    color: #576b65;
+    font-size: 14px;
+    margin: 14px 0 22px;
+}
+
+.line {
+    border-top: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.chart {
+    height: 205px;
+    position: relative;
+}
+
+
+/* Let wide tables scroll on small screens */
+.scroll {
+    overflow: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+    text-align: left;
+}
+
+td,
+th {
+    padding: 13px 9px;
+    white-space: nowrap;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    color: #5a6964;
+    font-size: 13px;
+}
+
+
+/* Buttons and form fields */
+button,
+select,
+input {
+    font: inherit;
+    border-radius: 9px;
+    background: white;
+    color: inherit;
+    padding: 10px 13px;
+    border: 1px solid #cccfc9;
+    max-width: 100%;
+}
+
+button {
+    background: #a84124;
+    color: white;
+    border: 0;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 11px 18px;
+}
+
+button:hover {
+    filter: brightness(1.15);
+}
+
+.delete {
+    background: transparent;
+    color: #a84124;
+    padding: 5px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+}
+
+label input:not([type="checkbox"]),
+label select {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+}
+
+
+/* Admin login page */
+.login {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at 5% 95%, #256555 0 21%, transparent 21.1%),
+        radial-gradient(circle at 90% 0, #194d40 0 32%, transparent 32.1%),
+        #10392f;
+}
+
+.login form {
+    width: min(425px, 100%);
+    padding: 40px;
+    box-shadow: 0 20px 60px #102a2355;
+}
+
+.login h1 {
+    margin: 34px 0 22px;
+}
+
+.login label {
+    margin: 16px 0;
+}
+
+.login button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+[role="alert"] {
+    color: #a32e18;
+}
+
+
+/* Tablet layout */
+@media (max-width: 1100px) {
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+    .split {
+        display: block;
+    }
+}
+
+
+/* Phone layout */
+@media (max-width: 800px) {
+    aside {
+        position: static;
+        width: 100%;
+        padding: 16px;
+    }
+    aside form {
+        position: absolute;
+        right: 16px;
+    }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 15px 0 0;
+    }
+    nav a {
+        padding: 7px;
+        font-size: 14px;
+    }
+    main {
+        margin: 0;
+        padding: 18px 12px;
+    }
+    .panel {
+        padding: 15px;
+    }
+    .cards {
+        gap: 8px;
+    }
+    h1 {
+        font-size: 30px;
+    }
+}
+
+
+/* Hide navigation when printing reports */
+@media print {
+    @page {
+        size: landscape;
+    }
+    aside,
+    .tools {
+        display: none;
+    }
+    main {
+        margin: 0;
+        padding: 0;
+    }
+    .scroll {
+        overflow: visible;
+    }
+    .cards {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .panel {
+        padding: 8px;
+    }
+    td,
+    th {
+        font-size: 10px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    table {
+        table-layout: fixed;
+    }
+    .cards .panel:first-child {
+        background: white;
+        color: black;
+    }
+    tr {
+        break-inside: avoid;
+    }
+}
+
