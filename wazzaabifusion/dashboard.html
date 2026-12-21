@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Wazzaabi Fusion</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    @keyframes featuredSwipeIn {
+      from { opacity: 0.35; transform: translateX(14px); }
+      to   { opacity: 1;    transform: translateX(0); }
+    }
+    .featured-grid.slide-anim .featured-card {
+      animation: featuredSwipeIn 0.38s ease;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" id="moreBtn" class="more-btn" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <a href="dashboard.html" class="logo-link">
+          <img src="images/wazzaabi_fusion_logo.jpg" alt="Wazzaabi Fusion Logo" class="logo-mark" />
+          <span>
+            <span class="logo-text-main">Fusion</span>
+            <span class="logo-text-sub">by Wazzaabi.</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="dashboard.html" class="nav-link" style="color:var(--wasabi-accent);">Home</a>
+        <a href="menu.html" class="nav-link">Menu</a>
+        <a href="preorder.html" class="nav-link">Pre-order</a>
+        <a href="reservation.html" class="nav-link">Reservations</a>
+        <a href="loyalpoints.html" class="nav-link">Loyalty Points</a>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" id="userProfileBtn" class="login-link">
+          <span id="memberUsername">JohnDoe67</span>
+          <span class="avatar-circle" id="memberAvatar">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Featured Section -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <p class="hero-eyebrow">Member Dashboard · Welcome Back!</p>
+          <h1 class="hero-headline">Your favourites &amp; reward picks.</h1>
+        </div>
+      </div>
+
+      <div id="featuredGrid" class="featured-grid"></div>
+      <div class="slider-controls">
+        <button type="button" id="prevSlide" class="slider-arrow" aria-label="Previous dishes">‹</button>
+        <div id="carouselDots" class="dots-row"></div>
+        <button type="button" id="nextSlide" class="slider-arrow" aria-label="Next dishes">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Logged-in Member Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Row 1: Collected Points + Live Order Number -->
+      <div class="two-col-grid">
+        <a href="loyalpoints.html" id="pointsCard" class="loyalty-card">
+          <div>
+            <p class="loyalty-title">Your<br />Loyalty<br />Points</p>
+          </div>
+          <span class="loyalty-badge" style="gap:1px;">
+            <span style="font-size:12px;font-weight:600;color:#4B534D;">Collected</span>
+            <span id="pointsValue" style="font-size:20px;font-weight:800;color:#1F3A2E;line-height:1.1;">6800</span>
+            <span style="font-size:12px;font-weight:600;color:#4B534D;">Points</span>
+          </span>
+        </a>
+
+        <button type="button" id="activeOrderCard" class="action-card" style="padding:14px;border-radius:var(--radius-lg);align-items:center;">
+          <span style="min-width:0;">
+            <span style="display:block;font-size:12px;font-weight:600;color:#4B534D;">Order No.</span>
+            <span style="display:block;font-family:Georgia,serif;font-size:35px;font-weight:800;color:var(--wasabi-dark);line-height:1.05;margin:2px 0;">0420</span>
+            <span style="display:block;font-size:13px;font-weight:700;color:var(--wasabi-mid);">20 Minutes</span>
+            <span style="display:block;font-size:13px;color:var(--ink-muted);">Now Cooking...</span>
+          </span>
+          <span class="action-thumb" style="width:72px;height:72px;min-width:72px;">
+            <img src="images/ayam_gepuk_fusion.jpeg" alt="Active order cooking" />
+          </span>
+        </button>
+      </div>
+
+      <!-- Row 2: View Menu + View Past Orders -->
+      <div class="two-col-grid">
+        <a href="menu.html" class="action-card" style="text-decoration:none;">
+          <span>
+            <span class="action-title">View<br />Menu</span>
+            <span class="action-sub">Explore dishes →</span>
+          </span>
+          <span class="action-thumb">
+            <img src="images/wazzaabi_fusion_logo.jpg" alt="" />
+          </span>
+        </a>
+
+        <a href="pastorder.html" id="pastOrdersBtn" class="action-card" style="text-decoration:none;">
+          <span>
+            <span class="action-title">View<br />Past<br />Orders</span>
+          </span>
+          <span class="action-thumb">
+            <img src="images/spicy_tomyum_twirl_pasta.jpeg" alt="Past orders" />
+          </span>
+        </a>
+      </div>
+
+      <!-- Row 3: Preorder Takeaway + Customize Dishes -->
+      <div class="two-col-grid">
+        <a href="preorder.html" class="action-card" style="text-decoration:none;">
+          <span>
+            <span class="action-title">Preorder<br />Takeaway</span>
+            <span class="action-sub">Pickup ready →</span>
+          </span>
+          <span class="action-thumb">
+            <img src="images/preorder_takeaway.jpeg" alt="" />
+          </span>
+        </a>
+
+        <a href="customizeddish.html" class="action-card" style="text-decoration:none;">
+          <span>
+            <span class="action-title">Customize<br />Dishes</span>
+            <span class="action-sub">Spice &amp; add-ons →</span>
+          </span>
+          <span class="action-thumb">
+            <img src="images/montou_buns_kaya.jpeg" alt="Customize fusion dishes" />
+          </span>
+        </a>
+      </div>
+
+      <!-- Row 4: Make a reservation -->
+      <a href="reservation.html" id="reservationBtn" class="reservation-btn">Make a reservation</a>
+
+      <footer class="site-footer">
+        <p>Signed in as <strong id="footerUser">JohnDoe67</strong> · <a href="index.html" id="logoutLink" class="link-accent">Log out</a></p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Slide-in Left Sidebar (Member Navigation) -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <aside id="sidebarPanel" class="sidebar-panel" aria-label="Sidebar navigation" aria-hidden="true">
+    <div class="sidebar-head">
+      <span class="sidebar-brand">Fusion. by Wazzaabi</span>
+      <button type="button" id="closeSidebarBtn" class="sidebar-close" aria-label="Close sidebar">✕</button>
+    </div>
+
+    <p class="sidebar-section-label">Menu</p>
+    <a href="dashboard.html" class="sidebar-item active" data-side="Dashboard">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+      <span>Dashboard</span>
+    </a>
+    <a href="menu.html" class="sidebar-item" data-side="Menu">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+      <span>Menu</span>
+    </a>
+    <a href="preorder.html" class="sidebar-item" data-side="Pre-orders">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+      <span>Pre-orders</span>
+    </a>
+    <a href="reservation.html" class="sidebar-item" data-side="Reservation">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span>Reservation</span>
+    </a>
+    <a href="pastorder.html" class="sidebar-item" data-side="Past Orders">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="#212121" d="M12 21q-3.45 0-6.012-2.287T3.05 13H5.1q.35 2.6 2.313 4.3T12 19q2.925 0 4.963-2.037T19 12t-2.037-4.962T12 5q-1.725 0-3.225.8T6.25 8H9v2H3V4h2v2.35q1.275-1.6 3.113-2.475T12 3q1.875 0 3.513.713t2.85 1.924t1.925 2.85T21 12t-.712 3.513t-1.925 2.85t-2.85 1.925T12 21m2.8-4.8L11 12.4V7h2v4.6l3.2 3.2z"/></svg></span>
+      <span>Past Orders</span>
+    </a>
+    <a href="loyalpoints.html" class="sidebar-item" data-side="Loyalty Points">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="#212121" d="M5 20v-2h14v2zm0-3.5L3.725 8.475q-.05 0-.113.013T3.5 8.5q-.625 0-1.062-.438T2 7t.438-1.062T3.5 5.5t1.063.438T5 7q0 .175-.038.325t-.087.275L8 9l3.125-4.275q-.275-.2-.45-.525t-.175-.7q0-.625.438-1.063T12 2t1.063.438T13.5 3.5q0 .375-.175.7t-.45.525L16 9l3.125-1.4q-.05-.125-.088-.275T19 7q0-.625.438-1.063T20.5 5.5t1.063.438T22 7t-.437 1.063T20.5 8.5q-.05 0-.112-.012t-.113-.013L19 16.5zm1.7-2h10.6l.65-4.175l-2.625 1.15L12 6.9l-3.325 4.575l-2.625-1.15zm5.3 0"/></svg></span>
+      <span>Loyalty Points</span>
+    </a>
+    <a href="customizeddish.html" class="sidebar-item" data-side="Customize Dishes">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+      <span>Customize Dishes</span>
+    </a>
+
+    <hr class="sidebar-divider" />
+
+    <p class="sidebar-section-label">Others</p>
+    <button type="button" class="sidebar-item" data-side="Settings" onclick="closeSidebar();showToast('Account settings coming soon');">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+      <span>Settings</span>
+    </button>
+    <button type="button" class="sidebar-item" id="sidebarLogoutBtn" data-side="Logout">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+      <span>Log out</span>
+    </button>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Protect dashboard.html, only registered/logged-in members may view this page
+    let savedUser = null;
+    let points = 6800;
+    try {
+      savedUser = localStorage.getItem("wz_user");
+      const sp = parseInt(localStorage.getItem("wz_points"), 10);
+      if (!isNaN(sp)) points = sp;
+    } catch (e) {}
+
+    if (!savedUser) {
+      window.location.replace("login.html");
+    } else {
+      document.getElementById("memberUsername").textContent = savedUser;
+      document.getElementById("footerUser").textContent = savedUser;
+      document.getElementById("pointsValue").textContent = points;
+    }
+
+    const slides = [
+      [
+        { label: "Most ordered today", title: "Ayam Gepuk Fusion", price: "RM 19.90", img: "images/ayam_gepuk_fusion.jpeg", desc: "Crispy smashed fried chicken served with a bold, fiery sambal infused with a creative modern twist." },
+        { label: "Wazzaabi's signature", title: "Lamb Shoulder Chop", price: "RM 42.90", img: "images/lamb_shoulder_chop.jpeg", desc: "Tender, juicy grilled lamb shoulder marinated in savory herbs and spices for a smoky, rich finish." }
+      ],
+      [
+        { label: "Chef's selection", title: "Chicken Carbonara Pasta", price: "RM 19.90", img: "images/chicken_carbonara_pasta.jpeg", desc: "Pasta coated in a velvety, creamy cheese sauce, topped with savory chicken bites and black pepper." },
+        { label: "Best for takeaway", title: "Chicken Chop Fried Rice", price: "RM 21.90", img: "images/chicken_chop_fried_rice.jpeg", desc: "Wok-tossed fragrant fried rice paired with a golden, crispy fried chicken chop and savory gravy." }
+      ],
+      [
+        { label: "Limited this week", title: "Montou Buns Kaya", price: "RM 9.90", img: "images/montou_buns_kaya.jpeg", desc: "Soft, pillowy steamed mantou buns served warm with a rich, sweet coconut egg jam (kaya)." },
+        { label: "Warm comfort bowl", title: "Spicy Tom Yum Twirl Pasta", price: "RM 21.90", img: "images/spicy_tomyum_twirl_pasta.jpeg", desc: "Spiral pasta tossed in a zesty, fiery Tom Yum cream sauce packed with aromatic lemongrass and lime." }
+      ]
+    ];
+
+    let idx = 0;
+    let autoSlideTimer = null;
+    const AUTO_SLIDE_MS = 6000;
+
+    function startAutoSlide() {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = setInterval(() => {
+        idx = (idx + 1) % slides.length;
+        render(true);
+      }, AUTO_SLIDE_MS);
+    }
+
+    function stopAutoSlide() {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = null;
+    }
+
+    function resetAutoSlide() {
+      startAutoSlide();
+    }
+
+    function render(animate = false) {
+      const grid = document.getElementById("featuredGrid");
+      grid.innerHTML = slides[idx].map(item => `
+        <article class="featured-card">
+          <h2 class="featured-heading">${item.label}</h2>
+          <div class="featured-media">
+            <img src="${item.img}" alt="${item.title}" />
+            <button type="button" class="order-pill" onclick="orderItem('${item.title}', '${item.price}')">Order Now</button>
+          </div>
+          <div class="featured-caption">
+            <div class="featured-caption-row">
+              <span class="dish-title">${item.title}</span>
+              <span class="dish-price">${item.price}</span>
+            </div>
+            <p class="dish-desc">${item.desc}</p>
+          </div>
+        </article>
+      `).join("");
+
+      if (animate) {
+        grid.classList.remove("slide-anim");
+        void grid.offsetWidth;
+        grid.classList.add("slide-anim");
+      }
+
+      document.getElementById("carouselDots").innerHTML = slides.map((_, i) => `
+        <button type="button" class="dot-btn ${i === idx ? "active" : ""}" aria-label="Slide ${i + 1}" onclick="idx=${i};render(true);resetAutoSlide();"></button>
+      `).join("");
+    }
+
+    function orderItem(title, price) {
+      if (price.includes("pts")) {
+        const cost = parseInt(price, 10);
+        if (points >= cost) {
+          points -= cost;
+          try { localStorage.setItem("wz_points", String(points)); } catch (e) {}
+          document.getElementById("pointsValue").textContent = points;
+          showToast(`Redeemed ${title} (-${cost} pts)`);
+          return;
+        }
+      }
+      showToast(`Added ${title} to your order`);
+    }
+
+    document.getElementById("prevSlide").addEventListener("click", () => { idx = (idx - 1 + slides.length) % slides.length; render(true); resetAutoSlide(); });
+    document.getElementById("nextSlide").addEventListener("click", () => { idx = (idx + 1) % slides.length; render(true); resetAutoSlide(); });
+    document.getElementById("activeOrderCard").addEventListener("click", () => showToast("Order #0420 is cooking · Est. 20 minutes"));
+    document.getElementById("userProfileBtn").addEventListener("click", () => { window.location.href = "loyalpoints.html"; });
+
+    function logoutUser(e) {
+      if (e) e.preventDefault();
+      try {
+        localStorage.removeItem("wz_user");
+        localStorage.removeItem("wz_email");
+        localStorage.removeItem("wz_points");
+      } catch (err) {}
+      window.location.href = "index.html";
+    }
+    document.getElementById("logoutLink").addEventListener("click", logoutUser);
+    document.getElementById("sidebarLogoutBtn").addEventListener("click", logoutUser);
+
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const sidebarPanel = document.getElementById("sidebarPanel");
+    function openSidebar() { sidebarBackdrop.classList.add("open"); sidebarPanel.classList.add("open"); }
+    function closeSidebar() { sidebarBackdrop.classList.remove("open"); sidebarPanel.classList.remove("open"); }
+    document.getElementById("moreBtn").addEventListener("click", openSidebar);
+    document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    (function enableFeaturedSwipe() {
+      const grid = document.getElementById("featuredGrid");
+      if (!grid) return;
+      let startX = 0, startY = 0;
+      grid.addEventListener("touchstart", e => {
+        const t = e.changedTouches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        stopAutoSlide();
+      }, { passive: true });
+      grid.addEventListener("touchend", e => {
+        const t = e.changedTouches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          idx = dx < 0 ? (idx + 1) % slides.length : (idx - 1 + slides.length) % slides.length;
+          render(true);
+        }
+        resetAutoSlide();
+      }, { passive: true });
+      grid.addEventListener("mouseenter", stopAutoSlide);
+      grid.addEventListener("mouseleave", startAutoSlide);
+    })();
+
+    render();
+    startAutoSlide();
+  </script>
+</body>
+</html>

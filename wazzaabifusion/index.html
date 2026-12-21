@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Wazzaabi Fusion</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    @keyframes featuredSwipeIn {
+      from { opacity: 0.35; transform: translateX(14px); }
+      to   { opacity: 1;    transform: translateX(0); }
+    }
+    .featured-grid.slide-anim .featured-card {
+      animation: featuredSwipeIn 0.38s ease;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" id="moreBtn" class="more-btn" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <a href="index.html" class="logo-link">
+          <img src="images/wazzaabi_fusion_logo.jpg" alt="Wazzaabi Fusion Logo" class="logo-mark" />
+          <span>
+            <span class="logo-text-main">Fusion</span>
+            <span class="logo-text-sub">by Wazzaabi.</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link" style="color:var(--wasabi-accent);">Home</a>
+        <a href="menu.html" class="nav-link">Menu</a>
+        <a href="preorder.html" class="nav-link">Pre-order</a>
+        <a href="reservation.html" class="nav-link">Reservations</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="login.html" class="login-link">
+          <span>Log in</span>
+          <span class="avatar-circle">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section id="featured" class="featured-section">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <p class="hero-eyebrow">Western-Asian Inspired Fusion · Handcrafted From Our Kitchen.</p>
+          <h1 class="hero-headline">Fresh fusion recipes, prepared on modern comfort plates.</h1>
+        </div>
+      </div>
+
+      <div id="featuredGrid" class="featured-grid"></div>
+      <div class="slider-controls">
+        <button type="button" id="prevSlide" class="slider-arrow" aria-label="Previous dishes">‹</button>
+        <div id="carouselDots" class="dots-row"></div>
+        <button type="button" id="nextSlide" class="slider-arrow" aria-label="Next dishes">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guest / Unregistered User Content -->
+  <main id="actions" class="main-content">
+    <div class="container">
+
+      <!-- Row 1: Join Loyalty Prompt + Guest Order Status -->
+      <div class="two-col-grid">
+        <a href="login.html" class="loyalty-card">
+          <div>
+            <p class="loyalty-title">Your Loyalty<br />Points</p>
+            <p class="loyalty-sub">Earn rewards every order</p>
+          </div>
+          <span class="loyalty-badge">Become Member Today</span>
+        </a>
+
+        <div class="status-card">
+          <span class="status-icon">🧾</span>
+          <p class="status-title">No Order Found</p>
+          <p class="status-sub">Log in to track your orders</p>
+        </div>
+      </div>
+
+      <!-- Row 2: Order Menu + Preorder Takeaway -->
+      <div class="two-col-grid">
+        <a href="menu.html" class="action-card" style="text-decoration:none;">
+          <span>
+            <span class="action-title">View<br />Menu</span>
+            <span class="action-sub">Explore dishes →</span>
+          </span>
+          <span class="action-thumb">
+            <img src="images/wazzaabi_fusion_logo.jpg" alt="" />
+          </span>
+        </a>
+
+        <a href="preorder.html" class="action-card" style="text-decoration:none;">
+          <span>
+            <span class="action-title">Preorder<br />Takeaway</span>
+            <span class="action-sub">Pickup ready →</span>
+          </span>
+          <span class="action-thumb">
+            <img src="images/preorder_takeaway.jpeg" alt="" />
+          </span>
+        </a>
+      </div>
+
+      <!-- Row 3: Make a reservation -->
+      <a href="reservation.html" class="reservation-btn">Make a reservation</a>
+
+      <footer class="site-footer">
+        <p>Not yet a member? <a href="signup.html" class="link-accent">Register here</a></p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Slide-in Left Sidebar (Guest Navigation) -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <aside id="sidebarPanel" class="sidebar-panel" aria-label="Sidebar navigation" aria-hidden="true">
+    <div class="sidebar-head">
+      <span class="sidebar-brand">Fusion. by Wazzaabi</span>
+      <button type="button" id="closeSidebarBtn" class="sidebar-close" aria-label="Close sidebar">✕</button>
+    </div>
+
+    <p class="sidebar-section-label">Menu</p>
+    <a href="index.html" class="sidebar-item active" data-side="Home">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg></span>
+      <span>Home</span>
+    </a>
+    <a href="menu.html" class="sidebar-item" data-side="Menu">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+      <span>Menu</span>
+    </a>
+    <a href="preorder.html" class="sidebar-item" data-side="Pre-orders">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+      <span>Pre-orders</span>
+    </a>
+    <a href="tray.html" class="sidebar-item" data-side="Your Tray">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.25 7h3.5q1 0 .89.99l-.53 4.77q-.11.99-1.11.99h-2q-1 0-1.11-.99l-.53-4.77q-.11-.99.89-.99m-11.5 9.25h18.5l-1.4 2.8a2 2 0 0 1-1.8 1.2H5.95a2 2 0 0 1-1.8-1.2Z"/></svg></span>
+      <span>Your Tray</span>
+    </a>
+    <a href="reservation.html" class="sidebar-item" data-side="Reservation">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span>Reservation</span>
+    </a>
+    <a href="login.html" class="sidebar-item" data-side="Login">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path fill="#212121" d="M11.98 20v-1h6.405q.23 0 .423-.192t.192-.424V5.616q0-.231-.192-.424T18.384 5h-6.403V4h6.404q.69 0 1.152.463T20 5.616v12.769q0 .69-.463 1.153T18.385 20zm-.71-4.461l-.703-.72l2.32-2.319H4.019v-1h8.868l-2.32-2.32l.702-.718L14.808 12z"/></svg></span>
+      <span>Login</span>
+    </a>
+    <a href="signup.html" class="sidebar-item" data-side="Signup">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="#212121" d="M15 4a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 1.9a2.1 2.1 0 1 1 0 4.2A2.1 2.1 0 0 1 12.9 8A2.1 2.1 0 0 1 15 5.9M4 7v3H1v2h3v3h2v-3h3v-2H6V7zm11 6c-2.67 0-8 1.33-8 4v3h16v-3c0-2.67-5.33-4-8-4m0 1.9c2.97 0 6.1 1.46 6.1 2.1v1.1H8.9V17c0-.64 3.1-2.1 6.1-2.1"/></svg></span>
+      <span>Signup</span>
+    </a>
+
+    <hr class="sidebar-divider" />
+
+    <p class="sidebar-section-label">Others</p>
+    <button type="button" class="sidebar-item" data-side="Settings">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+      <span>Settings</span>
+    </button>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // If a member is already logged in, take them straight to dashboard.html
+    try {
+      if (localStorage.getItem("wz_user")) {
+        window.location.replace("dashboard.html");
+      }
+    } catch (e) {}
+
+    const slides = [
+      [
+        { label: "Most ordered today", title: "Ayam Gepuk Fusion", price: "RM 19.90", img: "images/ayam_gepuk_fusion.jpeg", desc: "Crispy smashed fried chicken served with a bold, fiery sambal infused with a creative modern twist." },
+        { label: "Wazzaabi's signature", title: "Lamb Shoulder Chop", price: "RM 42.90", img: "images/lamb_shoulder_chop.jpeg", desc: "Tender, juicy grilled lamb shoulder marinated in savory herbs and spices for a smoky, rich finish." }
+      ],
+      [
+        { label: "Chef's selection", title: "Chicken Carbonara Pasta", price: "RM 19.90", img: "images/chicken_carbonara_pasta.jpeg", desc: "Pasta coated in a velvety, creamy cheese sauce, topped with savory chicken bites and black pepper." },
+        { label: "Best for takeaway", title: "Chicken Chop Fried Rice", price: "RM 21.90", img: "images/chicken_chop_fried_rice.jpeg", desc: "Wok-tossed fragrant fried rice paired with a golden, crispy fried chicken chop and savory gravy." }
+      ],
+      [
+        { label: "Limited this week", title: "Montou Buns Kaya", price: "RM 9.90", img: "images/montou_buns_kaya.jpeg", desc: "Soft, pillowy steamed mantou buns served warm with a rich, sweet coconut egg jam (kaya)." },
+        { label: "Warm comfort bowl", title: "Spicy Tom Yum Twirl Pasta", price: "RM 21.90", img: "images/spicy_tomyum_twirl_pasta.jpeg", desc: "Spiral pasta tossed in a zesty, fiery Tom Yum cream sauce packed with aromatic lemongrass and lime." }
+      ]
+    ];
+
+    let idx = 0;
+    let autoSlideTimer = null;
+    const AUTO_SLIDE_MS = 6000;
+
+    function startAutoSlide() {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = setInterval(() => {
+        idx = (idx + 1) % slides.length;
+        render(true);
+      }, AUTO_SLIDE_MS);
+    }
+
+    function stopAutoSlide() {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = null;
+    }
+
+    function resetAutoSlide() {
+      startAutoSlide();
+    }
+
+    function render(animate = false) {
+      const grid = document.getElementById("featuredGrid");
+      grid.innerHTML = slides[idx].map(item => `
+        <article class="featured-card">
+          <h2 class="featured-heading">${item.label}</h2>
+          <div class="featured-media">
+            <img src="${item.img}" alt="${item.title}" />
+            <button type="button" class="order-pill" onclick="orderItem('${item.title}')">Order Now</button>
+          </div>
+          <div class="featured-caption">
+            <div class="featured-caption-row">
+              <span class="dish-title">${item.title}</span>
+              <span class="dish-price">${item.price}</span>
+            </div>
+            <p class="dish-desc">${item.desc}</p>
+          </div>
+        </article>
+      `).join("");
+
+      if (animate) {
+        grid.classList.remove("slide-anim");
+        void grid.offsetWidth;
+        grid.classList.add("slide-anim");
+      }
+
+      document.getElementById("carouselDots").innerHTML = slides.map((_, i) => `
+        <button type="button" class="dot-btn ${i === idx ? "active" : ""}" aria-label="Slide ${i + 1}" onclick="idx=${i};render(true);resetAutoSlide();"></button>
+      `).join("");
+    }
+
+    function orderItem(title) {
+      showToast(`Added ${title} to cart`);
+    }
+
+    document.getElementById("prevSlide").addEventListener("click", () => { idx = (idx - 1 + slides.length) % slides.length; render(true); resetAutoSlide(); });
+    document.getElementById("nextSlide").addEventListener("click", () => { idx = (idx + 1) % slides.length; render(true); resetAutoSlide(); });
+
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const sidebarPanel = document.getElementById("sidebarPanel");
+    function openSidebar() {
+      sidebarBackdrop.classList.add("open");
+      sidebarPanel.classList.add("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "false");
+      sidebarPanel.setAttribute("aria-hidden", "false");
+    }
+    function closeSidebar() {
+      sidebarBackdrop.classList.remove("open");
+      sidebarPanel.classList.remove("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "true");
+      sidebarPanel.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("moreBtn").addEventListener("click", openSidebar);
+    document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.querySelectorAll(".sidebar-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const name = item.dataset.side;
+        closeSidebar();
+        if (name === "Settings") showToast("Settings coming soon");
+      });
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    (function enableFeaturedSwipe() {
+      const grid = document.getElementById("featuredGrid");
+      if (!grid) return;
+      let startX = 0, startY = 0;
+      grid.addEventListener("touchstart", e => {
+        const t = e.changedTouches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        stopAutoSlide();
+      }, { passive: true });
+      grid.addEventListener("touchend", e => {
+        const t = e.changedTouches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          idx = dx < 0 ? (idx + 1) % slides.length : (idx - 1 + slides.length) % slides.length;
+          render(true);
+        }
+        resetAutoSlide();
+      }, { passive: true });
+      grid.addEventListener("mouseenter", stopAutoSlide);
+      grid.addEventListener("mouseleave", startAutoSlide);
+    })();
+
+    render();
+    startAutoSlide();
+  </script>
+</body>
+</html>
