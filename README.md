@@ -1,4 +1,4 @@
-# Fusion. by Wazzaabi (FusionConnect)
+# Fusion. by Wazzaabi
 
 A web-based restaurant system for **Fusion. by Wazzaabi**, Bintulu, Sarawak: digital menu, takeaway and dine-in ordering, table reservations, loyalty points, kitchen/inventory tracking and an admin dashboard with sales reports.
 
