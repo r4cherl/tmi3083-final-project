@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Wazzaabi Fusion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" id="moreBtn" class="more-btn" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <a href="index.html" class="logo-link">
+          <img src="images/wazzaabi_fusion_logo.jpg" alt="Wazzaabi Fusion Logo" class="logo-mark" />
+          <span>
+            <span class="logo-text-main">Fusion</span>
+            <span class="logo-text-sub">by Wazzaabi.</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="login.html" class="nav-link" style="color:var(--wasabi-accent);">Login</a>
+        <a href="signup.html" class="nav-link">Sign Up</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="login.html" class="login-link">
+          <span>Log in</span>
+          <span class="avatar-circle">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="auth-banner">
+    <img src="images/login_page.jpg" alt="Wazzaabi Fusion signature sushi platter" />
+  </div>
+
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <h1 class="auth-main-title">Login or Sign Up</h1>
+      <h2 class="auth-subtitle">Continue to Member Dashboard</h2>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" class="input" placeholder="Enter email" required />
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label for="loginPassword">Password</label>
+            <a href="#" class="forgot-link" id="forgotLink">Forgot Password?</a>
+          </div>
+          <input type="password" id="loginPassword" class="input" placeholder="Enter password" required />
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top:8px;">Login</button>
+      </form>
+
+      <div style="margin-top:14px;padding:10px 12px;border-radius:10px;background:#F3F7F2;border:1px solid #D7E4D4;font-size:12px;color:#31463A;">
+        <div style="font-weight:700;margin-bottom:6px;">Demo Member Accounts</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="gender-btn" style="flex:1;padding:6px 8px;font-size:11px;" data-fill-email="johndoe@wazzaabi.com" data-fill-pass="Waza@123">JohnDoe67 (6800 pts)</button>
+          <button type="button" class="gender-btn" style="flex:1;padding:6px 8px;font-size:11px;" data-fill-email="aina@wazzaabi.com" data-fill-pass="Aina@123">AinaRahman (1250 pts)</button>
+        </div>
+      </div>
+
+      <hr class="auth-divider" />
+
+      <a href="signup.html" class="btn-secondary">Sign Up Now!</a>
+    </div>
+  </main>
+
+  <!-- Slide-in Left Sidebar -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <aside id="sidebarPanel" class="sidebar-panel" aria-label="Sidebar navigation" aria-hidden="true">
+    <div class="sidebar-head">
+      <span class="sidebar-brand">Fusion. by Wazzaabi</span>
+      <button type="button" id="closeSidebarBtn" class="sidebar-close" aria-label="Close sidebar">✕</button>
+    </div>
+
+    <p class="sidebar-section-label">Menu</p>
+    <a href="index.html" class="sidebar-item" data-side="Home">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg></span>
+      <span>Home</span>
+    </a>
+    <a href="menu.html" class="sidebar-item" data-side="Menu">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+      <span>Menu</span>
+    </a>
+    <a href="preorder.html" class="sidebar-item" data-side="Pre-order">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+      <span>Pre-order</span>
+    </a>
+    <a href="reservation.html" class="sidebar-item" data-side="Reservation">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span>Reservation</span>
+    </a>
+
+    <hr class="sidebar-divider" />
+
+    <p class="sidebar-section-label">Others</p>
+    <button type="button" class="sidebar-item" data-side="Settings">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+      <span>Settings</span>
+    </button>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const sidebarPanel = document.getElementById("sidebarPanel");
+    function openSidebar() {
+      sidebarBackdrop.classList.add("open");
+      sidebarPanel.classList.add("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "false");
+      sidebarPanel.setAttribute("aria-hidden", "false");
+    }
+    function closeSidebar() {
+      sidebarBackdrop.classList.remove("open");
+      sidebarPanel.classList.remove("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "true");
+      sidebarPanel.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("moreBtn").addEventListener("click", openSidebar);
+    document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.querySelectorAll(".sidebar-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const name = item.dataset.side;
+        closeSidebar();
+        if (name === "Settings") showToast("Settings coming soon");
+      });
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    document.getElementById("forgotLink").addEventListener("click", e => {
+      e.preventDefault();
+      showToast("Password reset will connect to your PHP backend.");
+    });
+
+    document.querySelectorAll("[data-fill-email]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("loginEmail").value = btn.dataset.fillEmail;
+        document.getElementById("loginPassword").value = btn.dataset.fillPass;
+      });
+    });
+
+    // Local fallback accounts matching registered_users_seed.sql / seed_users.php
+    const DEMO_ACCOUNTS = {
+      "johndoe@wazzaabi.com": { full_name: "JohnDoe67", password: "Waza@123", loyalty_points: 6800 },
+      "aina@wazzaabi.com":    { full_name: "AinaRahman", password: "Aina@123", loyalty_points: 1250 }
+    };
+
+    function finishLogin(user) {
+      try {
+        localStorage.setItem("wz_user", user.full_name);
+        localStorage.setItem("wz_email", user.email);
+        localStorage.setItem("wz_points", String(user.loyalty_points ?? 0));
+      } catch (err) {}
+      showToast(`Welcome back, ${user.full_name}!`);
+      setTimeout(() => { window.location.href = "dashboard.html"; }, 700);
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      try {
+        const res = await fetch("auth_login.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          finishLogin(data.user);
+          return;
+        }
+        showToast(data.error || "Invalid email or password.");
+      } catch (err) {
+        // Fallback when opened without PHP server (local HTML preview)
+        let accounts = {};
+        try { accounts = JSON.parse(localStorage.getItem("wz_accounts") || "{}"); } catch (e2) {}
+        const match = accounts[email] || DEMO_ACCOUNTS[email];
+        if (match && match.password === password) {
+          finishLogin({ full_name: match.full_name, email, loyalty_points: match.loyalty_points });
+        } else {
+          showToast("Invalid email or password. Try the demo accounts above.");
+        }
+      }
+    });
+  </script>
+</body>
+</html>

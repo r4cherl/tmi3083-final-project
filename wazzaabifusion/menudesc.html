@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customise Dish | Wazzaabi Fusion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" id="moreBtn" class="more-btn" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <a href="index.html" id="logoHomeLink" class="logo-link">
+          <img src="images/wazzaabi_fusion_logo.jpg" alt="Wazzaabi Fusion Logo" class="logo-mark" />
+          <span>
+            <span class="logo-text-main">Fusion</span>
+            <span class="logo-text-sub">by Wazzaabi.</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" id="homeNavLink" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Menu</a>
+        <a href="preorder.html" class="nav-link">Pre-order</a>
+        <a href="reservation.html" class="nav-link">Reservation</a>
+        <a href="loyalpoints.html" class="nav-link member-only" style="display:none;">Loyalty</a>
+        <a href="menudesc.html" class="nav-link" style="color:var(--wasabi-accent);">Customise Dish</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="login.html" id="headerAuthLink" class="login-link">
+          <span id="headerUser">Log in</span>
+          <span class="avatar-circle">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-head-row">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="menu.html" id="backLink" style="text-decoration:none;font-size:20px;color:var(--wasabi-dark);font-weight:700;" aria-label="Back">‹</a>
+        <h1 id="pageHeading" class="page-main-title">Our Menu</h1>
+      </div>
+      <a href="tray.html?from=menu" id="trayBtn" class="tray-btn" style="text-decoration:none;" aria-label="Open tray">
+        <span>Tray</span>
+        <span id="trayBadge" class="floating-cart-count">0</span>
+      </a>
+    </div>
+  </div>
+
+  <main class="desc-layout">
+    <div class="desc-hero">
+      <img id="dishImg" src="images/dragon-roll.jpg" alt="Dish image" />
+    </div>
+
+    <div class="desc-panel">
+      <div class="desc-title-row">
+        <div class="desc-title-left">
+          <h2 id="dishTitle" class="desc-title">Loading dish...</h2>
+          <span id="dishSpicy" aria-label="Spicy" style="display:none;">🔥</span>
+          <span id="dishBadge" class="desc-badge" style="display:none;"></span>
+        </div>
+        <span id="dishRating" class="desc-rating">★ 4.8</span>
+      </div>
+
+      <p id="dishPrice" class="desc-price">RM0.00</p>
+      <p id="dishDesc" class="desc-copy">Fetching dish details from the menu...</p>
+
+      <form id="customForm">
+        <!-- Required Group 1 -->
+        <div class="option-group">
+          <div class="option-head">
+            <h3 class="option-title" id="group1Title">Preference</h3>
+            <span class="required-pill">Required</span>
+          </div>
+          <p class="option-sub">Select one</p>
+          <div id="group1Options"></div>
+        </div>
+
+        <!-- Required Group 2 -->
+        <div class="option-group">
+          <div class="option-head">
+            <h3 class="option-title" id="group2Title">Sauce / Add-on</h3>
+            <span class="required-pill">Required</span>
+          </div>
+          <p class="option-sub">Select one</p>
+          <div id="group2Options"></div>
+        </div>
+
+        <button type="button" id="savePrefBtn" class="btn-secondary member-only" style="display:none;margin-top:12px;">Save as my dish preference</button>
+        <p class="guest-only" style="display:none;font-size:12.5px;color:#5C645E;margin-top:12px;">Want to save this custom dish for later? <a href="login.html" class="link-accent">Log in or sign up</a>.</p>
+      </form>
+    </div>
+  </main>
+
+  <!-- Sticky Bottom Add to Cart Bar -->
+  <div class="sticky-add-bar">
+    <div class="sticky-add-inner">
+      <div class="bar-stepper">
+        <button type="button" id="qtyMinus" class="bar-step-btn" aria-label="Decrease quantity">−</button>
+        <span id="qtyVal" class="bar-step-qty">1</span>
+        <button type="button" id="qtyPlus" class="bar-step-btn" aria-label="Increase quantity">+</button>
+      </div>
+      <button type="button" id="addToCartBtn" class="btn-primary" disabled>Add to cart</button>
+    </div>
+  </div>
+
+  <!-- Slide-in Left Sidebar -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <aside id="sidebarPanel" class="sidebar-panel" aria-label="Sidebar navigation" aria-hidden="true">
+    <div class="sidebar-head">
+      <span class="sidebar-brand">Fusion. by Wazzaabi</span>
+      <button type="button" id="closeSidebarBtn" class="sidebar-close" aria-label="Close sidebar">✕</button>
+    </div>
+    <p class="sidebar-section-label">Menu</p>
+
+    <a href="index.html" id="homeSideLink" class="sidebar-item" data-side="Home">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg></span>
+      <span id="homeSideLabel">Home</span>
+    </a>
+    <a href="menu.html" class="sidebar-item active" data-side="Menu">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+      <span>Menu</span>
+    </a>
+    <a href="preorder.html" class="sidebar-item" data-side="Pre-orders">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+      <span>Pre-orders</span>
+    </a>
+    <a href="reservation.html" class="sidebar-item" data-side="Reservation">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span>Reservation</span>
+    </a>
+
+    <!-- Member-only -->
+    <a href="pastorder.html" class="sidebar-item member-only" style="display:none;" data-side="Past Orders">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="currentColor" d="M12 21q-3.45 0-6.012-2.287T3.05 13H5.1q.35 2.6 2.313 4.3T12 19q2.925 0 4.963-2.037T19 12t-2.037-4.962T12 5q-1.725 0-3.225.8T6.25 8H9v2H3V4h2v2.35q1.275-1.6 3.113-2.475T12 3q1.875 0 3.513.713t2.85 1.924t1.925 2.85T21 12t-.712 3.513t-1.925 2.85t-2.85 1.925T12 21m2.8-4.8L11 12.4V7h2v4.6l3.2 3.2z"/></svg></span>
+      <span>Past Orders</span>
+    </a>
+    <a href="loyalpoints.html" class="sidebar-item member-only" style="display:none;" data-side="Loyalty Points">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="currentColor" d="M5 20v-2h14v2zm0-3.5L3.725 8.475q-.05 0-.113.013T3.5 8.5q-.625 0-1.062-.438T2 7t.438-1.062T3.5 5.5t1.063.438T5 7q0 .175-.038.325t-.087.275L8 9l3.125-4.275q-.275-.2-.45-.525t-.175-.7q0-.625.438-1.063T12 2t1.063.438T13.5 3.5q0 .375-.175.7t-.45.525L16 9l3.125-1.4q-.05-.125-.088-.275T19 7q0-.625.438-1.063T20.5 5.5t1.063.438T22 7t-.437 1.063T20.5 8.5q-.05 0-.112-.012t-.113-.013L19 16.5zm1.7-2h10.6l.65-4.175l-2.625 1.15L12 6.9l-3.325 4.575l-2.625-1.15zm5.3 0"/></svg></span>
+      <span>Loyalty Points</span>
+    </a>
+    <a href="customizeddish.html" class="sidebar-item member-only" style="display:none;" data-side="Customize Dishes">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+      <span>Customize Dishes</span>
+    </a>
+
+    <!-- Guest-only -->
+    <a href="login.html" class="sidebar-item guest-only" data-side="Login">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path fill="currentColor" d="M11.98 20v-1h6.405q.23 0 .423-.192t.192-.424V5.616q0-.231-.192-.424T18.384 5h-6.403V4h6.404q.69 0 1.152.463T20 5.616v12.769q0 .69-.463 1.153T18.385 20zm-.71-4.461l-.703-.72l2.32-2.319H4.019v-1h8.868l-2.32-2.32l.702-.718L14.808 12z"/></svg></span>
+      <span>Login</span>
+    </a>
+    <a href="signup.html" class="sidebar-item guest-only" data-side="Signup">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="currentColor" d="M15 4a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 1.9a2.1 2.1 0 1 1 0 4.2A2.1 2.1 0 0 1 12.9 8A2.1 2.1 0 0 1 15 5.9M4 7v3H1v2h3v3h2v-3h3v-2H6V7zm11 6c-2.67 0-8 1.33-8 4v3h16v-3c0-2.67-5.33-4-8-4m0 1.9c2.97 0 6.1 1.46 6.1 2.1v1.1H8.9V17c0-.64 3.1-2.1 6.1-2.1"/></svg></span>
+      <span>Signup</span>
+    </a>
+
+    <hr class="sidebar-divider" />
+    <p class="sidebar-section-label">Others</p>
+    <button type="button" class="sidebar-item" onclick="closeSidebar();showToast('Account settings coming soon');">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+      <span>Settings</span>
+    </button>
+    <button type="button" class="sidebar-item member-only" id="sidebarLogoutBtn" style="display:none;" data-side="Logout">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+      <span>Log out</span>
+    </button>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Unified Guest / Member auth state
+    let wzUser = null;
+    try { wzUser = localStorage.getItem("wz_user"); } catch (e) {}
+    const isMember = Boolean(wzUser);
+
+    (function syncAuthShell() {
+      document.querySelectorAll(".member-only").forEach(el => {
+        el.style.display = isMember ? "" : "none";
+      });
+      document.querySelectorAll(".guest-only").forEach(el => {
+        el.style.display = isMember ? "none" : "";
+      });
+      const userLabel = document.getElementById("headerUser");
+      const authLink = document.getElementById("headerAuthLink");
+      const homeNavLink = document.getElementById("homeNavLink");
+      const logoHomeLink = document.getElementById("logoHomeLink");
+      const homeSideLink = document.getElementById("homeSideLink");
+      const homeSideLabel = document.getElementById("homeSideLabel");
+
+      if (userLabel) userLabel.textContent = isMember ? wzUser : "Log in";
+      if (authLink) authLink.href = isMember ? "loyalpoints.html" : "login.html";
+      if (homeNavLink) homeNavLink.href = isMember ? "dashboard.html" : "index.html";
+      if (logoHomeLink) logoHomeLink.href = isMember ? "dashboard.html" : "index.html";
+      if (homeSideLink) homeSideLink.href = isMember ? "dashboard.html" : "index.html";
+      if (homeSideLabel) homeSideLabel.textContent = isMember ? "Dashboard" : "Home";
+
+      const logoutBtn = document.getElementById("sidebarLogoutBtn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          try {
+            localStorage.removeItem("wz_user");
+            localStorage.removeItem("wz_email");
+            localStorage.removeItem("wz_points");
+          } catch (e) {}
+          window.location.href = "index.html";
+        });
+      }
+    })();
+
+    const params = new URLSearchParams(window.location.search);
+    const dishId = Number(params.get("id"));
+    const fromPage = params.get("from") === "preorder" ? "preorder" : "menu";
+
+    document.getElementById("pageHeading").textContent = fromPage === "preorder" ? "Pre-order" : "Our Menu";
+    document.getElementById("backLink").href = fromPage === "preorder" ? "preorder.html" : "menu.html";
+    const trayBtn = document.getElementById("trayBtn");
+    trayBtn.href = `tray.html?from=${fromPage}`;
+    trayBtn.addEventListener("click", () => {
+      try {
+        localStorage.setItem("wz_tray_origin", fromPage);
+        if (fromPage === "menu") {
+          localStorage.setItem("wz_order_mode", "Dine In");
+          localStorage.removeItem("wz_table_disabled");
+        }
+      } catch (e) {}
+    });
+
+    let dish = null;
+    let qty = 1;
+    let tray = [];
+    try { tray = JSON.parse(localStorage.getItem("wz_cart") || "[]"); } catch (e) { tray = []; }
+
+    function saveTray() {
+      try { localStorage.setItem("wz_cart", JSON.stringify(tray)); } catch (e) {}
+      document.getElementById("trayBadge").textContent = tray.reduce((s, c) => s + c.qty, 0);
+    }
+
+    function updateAddBtn() {
+      document.getElementById("qtyVal").textContent = qty;
+      const btn = document.getElementById("addToCartBtn");
+      if (!dish || dish.soldOut) {
+        btn.disabled = true;
+        btn.textContent = dish && dish.soldOut ? "Sold Out" : "Add to cart";
+        return;
+      }
+      btn.disabled = false;
+      btn.textContent = `Add to cart · RM${(dish.price * qty).toFixed(2)}`;
+    }
+
+    function bindRadioHighlight() {
+      document.querySelectorAll(".radio-row input[type='radio']").forEach(radio => {
+        radio.addEventListener("change", () => {
+          const groupName = radio.name;
+          document.querySelectorAll(`.radio-row input[name='${groupName}']`).forEach(r => {
+            r.closest(".radio-row").classList.toggle("selected", r.checked);
+          });
+        });
+      });
+    }
+
+    function renderOptionGroup(containerId, name, options) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = options.map((opt, idx) => `
+        <label class="radio-row ${idx === 0 ? "selected" : ""}">
+          <span>${opt}</span>
+          <input type="radio" name="${name}" value="${opt}" ${idx === 0 ? "checked" : ""} />
+        </label>
+      `).join("");
+    }
+
+    function getCustomOptions(item) {
+      const cat = (item.cat || "").toLowerCase();
+      const name = (item.name || "").toLowerCase();
+
+      if (cat.includes("drink")) {
+        return {
+          g1Title: `Sweetness Level for ${item.name}`,
+          g1Options: ["Regular", "Less Sweet", "No Sugar"],
+          g2Title: `Ice Level for ${item.name}`,
+          g2Options: ["Normal Ice", "Less Ice", "No Ice"]
+        };
+      }
+      if (name.includes("gepuk")) {
+        return {
+          g1Title: `Choice of Flavour for ${item.name}`,
+          g1Options: ["Original Ayam Gepuk", "Spicy Ayam Gepuk"],
+          g2Title: `Choice of Sauce for ${item.name}`,
+          g2Options: ["Xtra Sambal", "No Sambal", "Chilli Sauce"]
+        };
+      }
+      return {
+        g1Title: `Spice Level for ${item.name}`,
+        g1Options: ["Mild", "Medium Spicy", "Extra Spicy"],
+        g2Title: `Sauce / Seasoning for ${item.name}`,
+        g2Options: ["Standard", "Extra Sauce", "Sauce on the Side"]
+      };
+    }
+
+    function renderDish(item) {
+      dish = item;
+      document.title = `${item.name} | Wazzaabi Fusion`;
+      document.getElementById("dishImg").src = item.img || "images/dragon-roll.jpg";
+      document.getElementById("dishImg").alt = item.name;
+      document.getElementById("dishTitle").textContent = item.name;
+      document.getElementById("dishSpicy").style.display = item.spicy ? "inline" : "none";
+
+      const badgeEl = document.getElementById("dishBadge");
+      const badgeText = item.badge || item.cat || "";
+      if (badgeText) {
+        badgeEl.textContent = badgeText;
+        badgeEl.style.display = "inline-block";
+      } else {
+        badgeEl.style.display = "none";
+      }
+
+      document.getElementById("dishRating").textContent = "★ " + (item.rating || "4.8");
+      document.getElementById("dishPrice").textContent = "RM" + Number(item.price).toFixed(2);
+      document.getElementById("dishDesc").textContent = item.desc || "Freshly prepared Wazzaabi Fusion signature item.";
+
+      const opts = getCustomOptions(item);
+      document.getElementById("group1Title").textContent = opts.g1Title;
+      document.getElementById("group2Title").textContent = opts.g2Title;
+      renderOptionGroup("group1Options", "flavour", opts.g1Options);
+      renderOptionGroup("group2Options", "sauce", opts.g2Options);
+      bindRadioHighlight();
+      updateAddBtn();
+    }
+
+    async function loadDish() {
+      // 1. Instant preview from cached dish clicked on menu.html / preorder.html
+      let cached = null;
+      try {
+        const raw = JSON.parse(localStorage.getItem("wz_selected_dish") || "null");
+        if (raw && (!dishId || Number(raw.id) === dishId)) {
+          cached = raw;
+          renderDish(raw);
+        }
+      } catch (e) {}
+
+      // 2. Always synchronize with live database via get_menu.php
+      try {
+        const res = await fetch("get_menu.php");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (data.error || !Array.isArray(data.catalog)) throw new Error(data.error || "Invalid menu data");
+
+        const target = dishId
+          ? data.catalog.find(d => Number(d.id) === dishId)
+          : data.catalog[0];
+
+        if (target) {
+          renderDish(target);
+          try { localStorage.setItem("wz_selected_dish", JSON.stringify(target)); } catch (e) {}
+          return;
+        }
+        if (!cached) {
+          document.getElementById("dishTitle").textContent = "Dish not found";
+          document.getElementById("dishDesc").textContent = "Please go back to the menu and choose a dish to customise.";
+          updateAddBtn();
+        }
+      } catch (err) {
+        console.error("Failed to load dish from get_menu.php:", err);
+        if (!cached) {
+          document.getElementById("dishTitle").textContent = "Could not load dish";
+          document.getElementById("dishDesc").textContent = "Make sure Apache & MySQL are running and open this page via http://localhost/...";
+          updateAddBtn();
+        }
+      }
+    }
+
+    document.getElementById("qtyMinus").addEventListener("click", () => { if (qty > 1) { qty -= 1; updateAddBtn(); } });
+    document.getElementById("qtyPlus").addEventListener("click", () => { qty += 1; updateAddBtn(); });
+
+    document.getElementById("addToCartBtn").addEventListener("click", () => {
+      if (!dish || dish.soldOut) return;
+      const flavour = document.querySelector("input[name='flavour']:checked");
+      const sauce = document.querySelector("input[name='sauce']:checked");
+      if (!flavour || !sauce) {
+        showToast("Please select all required options");
+        return;
+      }
+      tray.push({ id: dish.id, name: dish.name, price: Number(dish.price), qty, note: `${flavour.value}, ${sauce.value}` });
+      saveTray();
+      showToast(`Added ${qty}× ${dish.name} to tray`);
+    });
+
+    const savePrefBtn = document.getElementById("savePrefBtn");
+    if (savePrefBtn) {
+      savePrefBtn.addEventListener("click", () => {
+        if (!dish) return;
+        if (!isMember) { showToast("Log in to save preferences"); return; }
+        const flavour = document.querySelector("input[name='flavour']:checked");
+        const sauce = document.querySelector("input[name='sauce']:checked");
+        const note = [flavour ? flavour.value : "", sauce ? sauce.value : ""].filter(Boolean).join(", ");
+        let prefs = [];
+        try { prefs = JSON.parse(localStorage.getItem("wz_prefs") || "[]"); } catch (e) { prefs = []; }
+        const existingIdx = prefs.findIndex(p => p.name === dish.name);
+        const entry = { name: dish.name, note: note || "Standard", img: dish.img };
+        if (existingIdx >= 0) prefs[existingIdx] = entry;
+        else prefs.push(entry);
+        try { localStorage.setItem("wz_prefs", JSON.stringify(prefs)); } catch (e) {}
+        showToast(`Saved ${dish.name} to your preferences!`);
+      });
+    }
+
+    // Sidebar
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const sidebarPanel = document.getElementById("sidebarPanel");
+    function openSidebar() { sidebarBackdrop.classList.add("open"); sidebarPanel.classList.add("open"); }
+    function closeSidebar() { sidebarBackdrop.classList.remove("open"); sidebarPanel.classList.remove("open"); }
+    document.getElementById("moreBtn").addEventListener("click", openSidebar);
+    document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    saveTray();
+    loadDish();
+  </script>
+</body>
+</html>

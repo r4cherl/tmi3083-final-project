@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Past Orders | Wazzaabi Fusion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" id="moreBtn" class="more-btn" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <a href="index.html" class="logo-link">
+          <img src ="images/wazzaabi_fusion_logo.jpg" alt="Wazzaabi Fusion Logo" class="logo-mark"/>
+          <span>
+            <span class="logo-text-main">Fusion</span>
+            <span class="logo-text-sub">by Wazzaabi.</span>
+          </span>
+        </a>
+      </div>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Menu</a>
+        <a href="preorder.html" class="nav-link">Pre-order</a>
+        <a href="pastorder.html" class="nav-link" style="color:var(--wasabi-dark);">Past Orders</a>
+        <a href="loyalpoints.html" class="nav-link">Loyalty</a>
+      </nav>
+      <div class="header-right">
+        <a href="index.html" class="login-link">
+          <span id="headerUser">JohnDoe67</span>
+          <span class="avatar-circle">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-head-row">
+      <h1 class="page-main-title">Past Orders</h1>
+      <a href="tray.html" id="trayBtn" class="tray-btn" style="text-decoration:none;" aria-label="Open tray">
+        <span>Tray</span>
+        <span id="trayBadge" class="floating-cart-count">0</span>
+      </a>
+    </div>
+  </div>
+
+  <section class="catalog-sheet" style="padding-bottom:44px;">
+    <div class="container">
+            <div class="guest-only" style="display:none;max-width:460px;margin:20px auto;background:#fff;border-radius:16px;padding:28px 24px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,0.06);">
+        <h2 style="margin:0 0 8px;color:#013E39;font-size:20px;">Member Feature: Past Orders</h2>
+        <p style="margin:0 0 18px;color:#5C645E;font-size:14px;">Log in to view your order history and quickly reorder your favourite meals.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a href="login.html" class="btn-primary" style="text-decoration:none;width:auto;padding:10px 22px;">Log in</a>
+          <a href="signup.html" class="btn-secondary" style="text-decoration:none;width:auto;padding:10px 22px;">Sign up</a>
+        </div>
+      </div>
+      <div id="ordersGrid" class="orders-grid member-only"></div>
+    </div>
+  </section>
+
+  <!-- Select Item to Reorder Modal -->
+  <div id="reorderOverlay" class="overlay" aria-hidden="true">
+    <div class="cart-modal-panel">
+      <div class="drawer-header">
+        <h2 id="reorderTitle" class="drawer-title">Select Items</h2>
+        <button type="button" class="close-btn" id="closeReorderBtn">✕</button>
+      </div>
+      <div style="padding:18px 20px 22px;">
+        <div id="reorderItems"></div>
+        <button type="button" id="addSelectedBtn" class="btn-primary" style="margin-top:10px;">Add Selected to Tray</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tray Modal -->
+  <div id="trayOverlay" class="overlay" aria-hidden="true">
+    <div class="cart-modal-panel">
+      <div class="drawer-header">
+        <h2 class="drawer-title">Your Tray</h2>
+        <button type="button" class="close-btn" id="closeTrayBtn">✕</button>
+      </div>
+      <div id="trayBody" style="padding:18px 20px 22px;"></div>
+    </div>
+  </div>
+
+    <!-- Slide-in Left Sidebar -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <aside id="sidebarPanel" class="sidebar-panel" aria-label="Sidebar navigation" aria-hidden="true">
+    <div class="sidebar-head">
+      <span class="sidebar-brand">Fusion. by Wazzaabi</span>
+      <button type="button" id="closeSidebarBtn" class="sidebar-close" aria-label="Close sidebar">✕</button>
+    </div>
+    <p class="sidebar-section-label">Menu</p>
+
+    <a href="index.html" class="sidebar-item" data-side="Home">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg></span>
+      <span>Home</span>
+    </a>
+    <a href="menu.html" class="sidebar-item" data-side="Menu">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+      <span>Menu</span>
+    </a>
+    <a href="preorder.html" class="sidebar-item" data-side="Pre-orders">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+      <span>Pre-orders</span>
+    </a>
+    <a href="reservation.html" class="sidebar-item" data-side="Reservation">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span>Reservation</span>
+    </a>
+
+    <!-- Member-only -->
+    <a href="pastorder.html" class="sidebar-item active member-only" style="display:none;" data-side="Past Orders">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="currentColor" d="M12 21q-3.45 0-6.012-2.287T3.05 13H5.1q.35 2.6 2.313 4.3T12 19q2.925 0 4.963-2.037T19 12t-2.037-4.962T12 5q-1.725 0-3.225.8T6.25 8H9v2H3V4h2v2.35q1.275-1.6 3.113-2.475T12 3q1.875 0 3.513.713t2.85 1.924t1.925 2.85T21 12t-.712 3.513t-1.925 2.85t-2.85 1.925T12 21m2.8-4.8L11 12.4V7h2v4.6l3.2 3.2z"/></svg></span>
+      <span>Past Orders</span>
+    </a>
+    <a href="loyalpoints.html" class="sidebar-item member-only" style="display:none;" data-side="Loyalty Points">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="currentColor" d="M5 20v-2h14v2zm0-3.5L3.725 8.475q-.05 0-.113.013T3.5 8.5q-.625 0-1.062-.438T2 7t.438-1.062T3.5 5.5t1.063.438T5 7q0 .175-.038.325t-.087.275L8 9l3.125-4.275q-.275-.2-.45-.525t-.175-.7q0-.625.438-1.063T12 2t1.063.438T13.5 3.5q0 .375-.175.7t-.45.525L16 9l3.125-1.4q-.05-.125-.088-.275T19 7q0-.625.438-1.063T20.5 5.5t1.063.438T22 7t-.437 1.063T20.5 8.5q-.05 0-.112-.012t-.113-.013L19 16.5zm1.7-2h10.6l.65-4.175l-2.625 1.15L12 6.9l-3.325 4.575l-2.625-1.15zm5.3 0"/></svg></span>
+      <span>Loyalty Points</span>
+    </a>
+    <a href="customizeddish.html" class="sidebar-item member-only" style="display:none;" data-side="Customize Dishes">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+      <span>Customize Dishes</span>
+    </a>
+
+    <!-- Guest-only -->
+    <a href="login.html" class="sidebar-item guest-only" data-side="Login">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path fill="currentColor" d="M11.98 20v-1h6.405q.23 0 .423-.192t.192-.424V5.616q0-.231-.192-.424T18.384 5h-6.403V4h6.404q.69 0 1.152.463T20 5.616v12.769q0 .69-.463 1.153T18.385 20zm-.71-4.461l-.703-.72l2.32-2.319H4.019v-1h8.868l-2.32-2.32l.702-.718L14.808 12z"/></svg></span>
+      <span>Login</span>
+    </a>
+    <a href="signup.html" class="sidebar-item guest-only" data-side="Signup">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="currentColor" d="M15 4a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 1.9a2.1 2.1 0 1 1 0 4.2A2.1 2.1 0 0 1 12.9 8A2.1 2.1 0 0 1 15 5.9M4 7v3H1v2h3v3h2v-3h3v-2H6V7zm11 6c-2.67 0-8 1.33-8 4v3h16v-3c0-2.67-5.33-4-8-4m0 1.9c2.97 0 6.1 1.46 6.1 2.1v1.1H8.9V17c0-.64 3.1-2.1 6.1-2.1"/></svg></span>
+      <span>Signup</span>
+    </a>
+
+    <hr class="sidebar-divider" />
+    <p class="sidebar-section-label">Others</p>
+    <button type="button" class="sidebar-item" onclick="closeSidebar();showToast('Account settings coming soon');">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+      <span>Settings</span>
+    </button>
+    <button type="button" class="sidebar-item member-only" id="sidebarLogoutBtn" style="display:none;" data-side="Logout">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+      <span>Log out</span>
+    </button>
+  </aside>
+  <div id="toast" class="toast"></div>
+
+  <script>
+
+    // Unified Guest / Member auth state
+    let wzUser = null;
+    try { wzUser = localStorage.getItem("wz_user"); } catch (e) {}
+    const isMember = Boolean(wzUser);
+
+    (function syncAuthShell() {
+      document.querySelectorAll(".member-only").forEach(el => {
+        el.style.display = isMember ? "" : "none";
+      });
+      document.querySelectorAll(".guest-only").forEach(el => {
+        el.style.display = isMember ? "none" : "";
+      });
+      const userLabel = document.getElementById("headerUser") || document.getElementById("headerUserLabel");
+      const authLink = userLabel ? userLabel.closest("a") : null;
+      if (userLabel) userLabel.textContent = isMember ? wzUser : "Log in";
+      if (authLink) authLink.href = isMember ? "index.html" : "login.html";
+
+      const logoutBtn = document.getElementById("sidebarLogoutBtn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          try { localStorage.removeItem("wz_user"); } catch (e) {}
+          window.location.href = "index.html";
+        });
+      }
+    })();
+
+
+    const orders = [
+      { no: "0420", meta: "Dine in | Table 7 | 25 Nov 20:38 • RM50.60", pts: "700 Loyalty Points", img: "images/dragon-roll.jpg", items: [{ name: "Gepuk Fusion", qty: 2, price: 19.90 }, { name: "Teh Tarik", qty: 1, price: 5.90 }, { name: "Peppermint & Lemon Tea", qty: 1, price: 4.90 }] },
+      { no: "6767", meta: "Dine in | Table 7 | 25 Nov 20:38 • RM50.60", pts: "700 Loyalty Points", img: "images/wasabi-ramen.jpg", items: [{ name: "Gepuk Fusion", qty: 2, price: 19.90 }, { name: "Teh Tarik", qty: 1, price: 5.90 }, { name: "Peppermint & Lemon Tea", qty: 1, price: 4.90 }] },
+      { no: "6990", meta: "Dine in | Table 7 | 25 Nov 20:38 • RM50.60", pts: "700 Loyalty Points", img: "images/bento-box.jpg", items: [{ name: "Gepuk Fusion", qty: 2, price: 19.90 }, { name: "Teh Tarik", qty: 1, price: 5.90 }, { name: "Peppermint & Lemon Tea", qty: 1, price: 4.90 }] },
+      { no: "1234", meta: "Dine in | Table 7 | 25 Nov 20:38 • RM50.60", pts: "700 Loyalty Points", img: "images/sushi-platter.jpg", items: [{ name: "Gepuk Fusion", qty: 2, price: 19.90 }, { name: "Teh Tarik", qty: 1, price: 5.90 }, { name: "Peppermint & Lemon Tea", qty: 1, price: 4.90 }] }
+    ];
+
+    let tray = [];
+    try { tray = JSON.parse(localStorage.getItem("wz_cart") || "[]"); } catch (e) { tray = []; }
+    let activeOrder = null;
+
+    function saveTray() {
+      try { localStorage.setItem("wz_cart", JSON.stringify(tray)); } catch (e) {}
+      document.getElementById("trayBadge").textContent = tray.reduce((s, c) => s + c.qty, 0);
+    }
+
+    function renderOrders() {
+      document.getElementById("ordersGrid").innerHTML = orders.map((o, i) => `
+        <article class="order-card">
+          <div class="order-card-top">
+            <img src="${o.img}" alt="Order ${o.no}" class="order-card-img" />
+            <div class="order-card-info">
+              <div class="order-card-head">
+                <span class="order-card-label">Order No.</span>
+                <span class="order-card-num">${o.no}</span>
+              </div>
+              <p class="order-card-meta">${o.meta}</p>
+              <p class="order-card-items">Gepuk Fusion X2, Teh Tarik, Peppermint &amp; Lemon Tea</p>
+              <p class="order-card-pts">${o.pts}</p>
+            </div>
+          </div>
+          <button type="button" class="reorder-btn" data-order-idx="${i}">Select item to reorder</button>
+        </article>
+      `).join("");
+
+      document.querySelectorAll("[data-order-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeOrder = orders[Number(btn.dataset.orderIdx)];
+          document.getElementById("reorderTitle").textContent = "Order No. " + activeOrder.no;
+          document.getElementById("reorderItems").innerHTML = activeOrder.items.map((it, idx) => `
+            <div class="check-item">
+              <label><input type="checkbox" checked data-chk="${idx}" /> ${it.name} × ${it.qty}</label>
+              <span style="font-size:12.5px;font-weight:700;color:#355E49;">RM${(it.price * it.qty).toFixed(2)}</span>
+            </div>
+          `).join("");
+          document.getElementById("reorderOverlay").classList.add("open");
+        });
+      });
+    }
+
+    document.getElementById("addSelectedBtn").addEventListener("click", () => {
+      if (!activeOrder) return;
+      let added = 0;
+      document.querySelectorAll("[data-chk]:checked").forEach(chk => {
+        const it = activeOrder.items[Number(chk.dataset.chk)];
+        tray.push({ id: Date.now() + added, name: it.name, price: it.price, qty: it.qty, note: "Reorder #" + activeOrder.no });
+        added++;
+      });
+      saveTray();
+      document.getElementById("reorderOverlay").classList.remove("open");
+      showToast(`Added ${added} item(s) to tray`);
+    });
+
+    document.getElementById("trayBtn").addEventListener("click", () => {
+      const body = document.getElementById("trayBody");
+      if (!tray.length) {
+        body.innerHTML = `<p style="text-align:center;color:#5C645E;padding:18px 0;">Your tray is empty.</p>`;
+      } else {
+        const total = tray.reduce((s, c) => s + c.price * c.qty, 0);
+        body.innerHTML = tray.map((c, idx) => `
+          <div class="cart-row">
+            <div>
+              <div style="font-weight:700;font-size:13.5px;color:#1F3A2E;">${c.name} × ${c.qty}</div>
+              <div style="font-size:11.5px;color:#5C645E;">RM${(c.price * c.qty).toFixed(2)}</div>
+            </div>
+            <button type="button" class="step-btn" onclick="tray.splice(${idx},1);saveTray();document.getElementById('trayBtn').click();">✕</button>
+          </div>
+        `).join("") + `<div class="cart-total"><span>Total</span><span>RM${total.toFixed(2)}</span></div><a href="preorder.html" class="btn-primary">Proceed to Pre-order</a>`;
+      }
+      document.getElementById("trayOverlay").classList.add("open");
+    });
+
+    document.getElementById("closeReorderBtn").addEventListener("click", () => document.getElementById("reorderOverlay").classList.remove("open"));
+    document.getElementById("closeTrayBtn").addEventListener("click", () => document.getElementById("trayOverlay").classList.remove("open"));
+    document.querySelectorAll(".overlay").forEach(ov => ov.addEventListener("click", e => { if (e.target === ov) ov.classList.remove("open"); }));
+
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const sidebarPanel = document.getElementById("sidebarPanel");
+    function openSidebar() { sidebarBackdrop.classList.add("open"); sidebarPanel.classList.add("open"); }
+    function closeSidebar() { sidebarBackdrop.classList.remove("open"); sidebarPanel.classList.remove("open"); }
+    document.getElementById("moreBtn").addEventListener("click", openSidebar);
+    document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    saveTray();
+    renderOrders();
+  </script>
+</body>
+</html>

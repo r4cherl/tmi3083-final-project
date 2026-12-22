@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | Wazzaabi Fusion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" id="moreBtn" class="more-btn" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <a href="index.html" class="logo-link">
+          <img src="images/wazzaabi_fusion_logo.jpg" alt="Wazzaabi Fusion Logo" class="logo-mark" />
+          <span>
+            <span class="logo-text-main">Fusion</span>
+            <span class="logo-text-sub">by Wazzaabi.</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="signup.html" class="nav-link" style="color:var(--wasabi-accent);">Sign Up</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="login.html" class="login-link">
+          <span>Log in</span>
+          <span class="avatar-circle">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrap" style="padding-top:26px;">
+    <div class="auth-card">
+      <h1 class="auth-main-title">Sign Up</h1>
+      <h2 class="auth-subtitle">Personal Information</h2>
+
+      <form id="signupForm">
+        <div class="field">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" class="input" placeholder="Enter first name" required />
+          <p id="errFirst" class="error-text hidden">Letters and spaces only.</p>
+        </div>
+
+        <div class="field">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" class="input" placeholder="Enter last name" required />
+          <p id="errLast" class="error-text hidden">Letters and spaces only.</p>
+        </div>
+
+        <div class="field">
+          <label>Gender</label>
+          <div class="gender-group">
+            <button type="button" class="gender-btn" data-gender="male">Male</button>
+            <button type="button" class="gender-btn" data-gender="female">Female</button>
+          </div>
+          <input type="hidden" id="genderValue" value="" />
+          <p id="errGender" class="error-text hidden">Please select a gender.</p>
+        </div>
+
+        <div class="field">
+          <label for="birthday">Birthday</label>
+          <input type="date" id="birthday" class="input" required />
+        </div>
+
+        <div class="field">
+          <label for="telephone">Telephone</label>
+          <input type="tel" id="telephone" class="input" placeholder="012-3456789" required />
+        </div>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" class="input" placeholder="Enter username" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="input" placeholder="example@gmail.com" required />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="input" placeholder="6–8 chars, e.g. Waza@12" required />
+          <div class="pw-rules">
+            <span id="ruleLen">○ 6–8 characters</span>
+            <span id="ruleUpper">○ 1 uppercase letter</span>
+            <span id="ruleNum">○ 1 number</span>
+            <span id="ruleSpec">○ 1 special, no space</span>
+          </div>
+        </div>
+
+        <hr class="auth-divider" />
+
+        <p class="pdpa-text">By creating an account, you are agreeing with the PDPA Agreements</p>
+        <button type="submit" class="btn-primary">Proceed</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Slide-in Left Sidebar -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <aside id="sidebarPanel" class="sidebar-panel" aria-label="Sidebar navigation" aria-hidden="true">
+    <div class="sidebar-head">
+      <span class="sidebar-brand">Fusion. by Wazzaabi</span>
+      <button type="button" id="closeSidebarBtn" class="sidebar-close" aria-label="Close sidebar">✕</button>
+    </div>
+
+    <p class="sidebar-section-label">Menu</p>
+    <a href="index.html" class="sidebar-item" data-side="Home">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg></span>
+      <span>Home</span>
+    </a>
+    <a href="menu.html" class="sidebar-item" data-side="Menu">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+      <span>Menu</span>
+    </a>
+    <a href="preorder.html" class="sidebar-item" data-side="Pre-order">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+      <span>Pre-order</span>
+    </a>
+    <a href="reservation.html" class="sidebar-item" data-side="Reservation">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span>Reservation</span>
+    </a>
+
+    <hr class="sidebar-divider" />
+
+    <p class="sidebar-section-label">Others</p>
+    <button type="button" class="sidebar-item" data-side="Settings">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+      <span>Settings</span>
+    </button>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const sidebarPanel = document.getElementById("sidebarPanel");
+    function openSidebar() {
+      sidebarBackdrop.classList.add("open");
+      sidebarPanel.classList.add("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "false");
+      sidebarPanel.setAttribute("aria-hidden", "false");
+    }
+    function closeSidebar() {
+      sidebarBackdrop.classList.remove("open");
+      sidebarPanel.classList.remove("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "true");
+      sidebarPanel.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("moreBtn").addEventListener("click", openSidebar);
+    document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.querySelectorAll(".sidebar-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const name = item.dataset.side;
+        closeSidebar();
+        if (name === "Settings") showToast("Settings coming soon");
+      });
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    document.querySelectorAll(".gender-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".gender-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("genderValue").value = btn.dataset.gender;
+        document.getElementById("errGender").classList.add("hidden");
+      });
+    });
+
+    document.getElementById("password").addEventListener("input", e => {
+      const v = e.target.value;
+      const setRule = (id, ok, text) => {
+        const el = document.getElementById(id);
+        el.textContent = (ok ? "✓ " : "○ ") + text;
+        el.style.color = ok ? "#1F3A2E" : "#5C645E";
+        el.style.fontWeight = ok ? "700" : "400";
+      };
+      setRule("ruleLen", v.length >= 6 && v.length <= 8, "6–8 characters");
+      setRule("ruleUpper", /[A-Z]/.test(v), "1 uppercase letter");
+      setRule("ruleNum", /\d/.test(v), "1 number");
+      setRule("ruleSpec", /[^A-Za-z0-9\s]/.test(v) && !/\s/.test(v), "1 special, no space");
+    });
+
+    document.getElementById("signupForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const first = document.getElementById("firstName").value.trim();
+      const last = document.getElementById("lastName").value.trim();
+      const gender = document.getElementById("genderValue").value;
+      const birthday = document.getElementById("birthday").value;
+      const phone = document.getElementById("telephone").value.trim();
+      const uname = document.getElementById("username").value.trim() || first;
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const pass = document.getElementById("password").value;
+
+      const fOk = /^[A-Za-z\s]+$/.test(first);
+      const lOk = /^[A-Za-z\s]+$/.test(last);
+      const gOk = Boolean(gender);
+      const pOk = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{6,8}$/.test(pass);
+
+      document.getElementById("errFirst").classList.toggle("hidden", fOk);
+      document.getElementById("errLast").classList.toggle("hidden", lOk);
+      document.getElementById("errGender").classList.toggle("hidden", gOk);
+
+      if (!fOk || !lOk || !gOk) return;
+      if (!pOk) {
+        showToast("Password must be 6–8 chars with 1 uppercase, 1 digit, 1 special, no spaces.");
+        return;
+      }
+
+      const payload = { full_name: uname, email, password: pass, phone, gender, birthday };
+
+      try {
+        const res = await fetch("auth_signup.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          try {
+            localStorage.setItem("wz_user", data.user.full_name);
+            localStorage.setItem("wz_email", data.user.email);
+            localStorage.setItem("wz_points", String(data.user.loyalty_points ?? 0));
+          } catch (err) {}
+          showToast(`Account created for ${first}! Welcome to Wazzaabi.`);
+          setTimeout(() => { window.location.href = "dashboard.html"; }, 900);
+          return;
+        }
+        showToast(data.error || "Could not create account.");
+      } catch (err) {
+        // Fallback when opened without PHP server (local HTML preview)
+        try {
+          const accounts = JSON.parse(localStorage.getItem("wz_accounts") || "{}");
+          accounts[email] = { full_name: uname, password: pass, loyalty_points: 0 };
+          localStorage.setItem("wz_accounts", JSON.stringify(accounts));
+          localStorage.setItem("wz_user", uname);
+          localStorage.setItem("wz_email", email);
+          localStorage.setItem("wz_points", "0");
+        } catch (e2) {}
+        showToast(`Account created for ${first}! Welcome to Wazzaabi.`);
+        setTimeout(() => { window.location.href = "dashboard.html"; }, 900);
+      }
+    });
+  </script>
+</body>
+</html>

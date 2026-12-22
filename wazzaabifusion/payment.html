@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment | Wazzaabi Fusion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" id="moreBtn" class="more-btn" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <a href="index.html" class="logo-link">
+          <img src ="images/wazzaabi_fusion_logo.jpg" alt="Wazzaabi Fusion Logo" class="logo-mark"/>
+          <span>
+            <span class="logo-text-main">Fusion</span>
+            <span class="logo-text-sub">by Wazzaabi.</span>
+          </span>
+        </a>
+      </div>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Menu</a>
+        <a href="preorder.html" class="nav-link">Pre-order</a>
+        <a href="reservation.html" class="nav-link">Reservation</a>
+        <a href="tray.html" class="nav-link">Your Tray</a>
+        <a href="payment.html" class="nav-link" style="color:var(--wasabi-accent);">Payment</a>
+      </nav>
+      <div class="header-right">
+        <a href="index.html" class="login-link">
+          <span id="headerUser">JohnDoe67</span>
+          <span class="avatar-circle">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-head-row" style="padding-bottom:8px;">
+      <h1 class="page-main-title">Payment</h1>
+    </div>
+
+    <div class="step-progress" aria-label="Checkout progress">
+      <div class="step-node done"><span class="step-circle">1</span><span>Menu</span></div>
+      <div class="step-node done"><span class="step-circle">2</span><span>Tray</span></div>
+      <div class="step-node active"><span class="step-circle">3</span><span>Payment</span></div>
+    </div>
+  </div>
+
+  <section class="catalog-sheet" style="padding-top:18px;">
+    <div class="container">
+      <div class="pay-card">
+        <div class="pay-method-head">
+          <h2 class="pay-section-title">Payment Method</h2>
+          <button type="button" id="changeMethodBtn" class="mode-change-btn">Change</button>
+        </div>
+
+        <div class="pay-method-box">
+          <div class="pay-method-left">
+            <span id="bankBadge" class="pay-bank-icon">MBB</span>
+            <span id="bankName" class="pay-bank-name">Maybank</span>
+          </div>
+          <span id="methodAmount" class="pay-amount">RM50.60</span>
+        </div>
+
+        <hr class="pay-divider" />
+
+        <h2 class="pay-section-title" style="margin-bottom:14px;">Order Summary</h2>
+        <div id="orderSummaryList"></div>
+
+        <hr class="pay-divider" />
+
+        <div class="pay-totals-row"><span>Subtotal</span><span id="paySubtotal">RM50.60</span></div>
+        <div class="pay-totals-row"><span>Taxes</span><span>RM0.00</span></div>
+        <div class="pay-totals-row"><span>Services</span><span>RM0.00</span></div>
+      </div>
+
+      <p class="pay-terms">By completing this order, I agree to all terms &amp; conditions.</p>
+    </div>
+  </section>
+
+  <!-- Sticky Bottom Confirm Bar -->
+  <div class="sticky-tray-bar">
+    <div class="sticky-tray-inner">
+      <div class="tray-total-head">
+        <span><strong>Total</strong> <span style="font-size:12px;color:var(--ink-muted);">(Incl. fees and tax)</span></span>
+        <span id="barTotal" class="tray-total-amount">RM50.60</span>
+      </div>
+      <button type="button" id="toggleSummaryBtn" class="summary-toggle-btn">See summary</button>
+      <div id="summaryDetail" class="summary-breakdown hidden">
+        <div class="summary-line"><span>Subtotal</span><span id="sumSub">RM50.60</span></div>
+        <div class="summary-line"><span>Taxes</span><span>RM0.00</span></div>
+        <div class="summary-line"><span>Services</span><span>RM0.00</span></div>
+      </div>
+      <button type="button" id="confirmPaymentBtn" class="btn-primary">Confirm payment</button>
+    </div>
+  </div>
+
+  <!-- Change Payment Method Modal -->
+  <div id="methodOverlay" class="overlay" aria-hidden="true">
+    <div class="cart-modal-panel" style="max-width:380px;">
+      <div class="drawer-header">
+        <h2 class="drawer-title">Select Payment Method</h2>
+        <button type="button" class="close-btn" id="closeMethodBtn">✕</button>
+      </div>
+      <div style="padding:16px 20px 22px;display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="radio-row selected" data-bank="Maybank" data-badge="MBB" data-color="#F4C430" data-ink="#1B1E1C"><span>Maybank (FPX)</span></button>
+        <button type="button" class="radio-row" data-bank="CIMB Clicks" data-badge="CIMB" data-color="#D71920" data-ink="#FFFFFF"><span>CIMB Clicks (FPX)</span></button>
+        <button type="button" class="radio-row" data-bank="Touch 'n Go eWallet" data-badge="TNG" data-color="#005ABE" data-ink="#FFFFFF"><span>Touch 'n Go eWallet</span></button>
+        <button type="button" class="radio-row" data-bank="Credit / Debit Card" data-badge="CARD" data-color="#1F3A2E" data-ink="#FFFFFF"><span>Credit / Debit Card</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frame 5.2: Transaction Successful Overlay -->
+  <div id="successOverlay" class="success-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="success-box">
+      <h2 class="success-title">Transaction Successful</h2>
+      <div class="success-check-circle" aria-hidden="true">
+        <svg width="78" height="78" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <p class="success-sub">Your Order Will Be<br />Sent Shortly</p>
+      <p id="pointsEarnedNote" style="font-size:13px;font-weight:600;color:#013E39;margin:6px 0;"></p>
+      <p id="countdownText" class="success-countdown">You will be return to Home in 15 seconds...</p>
+      <a href="index.html" class="btn-primary" style="max-width:240px;margin-top:6px;">Return to Home Now</a>
+    </div>
+  </div>
+
+    <!-- Slide-in Left Sidebar -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <aside id="sidebarPanel" class="sidebar-panel" aria-label="Sidebar navigation" aria-hidden="true">
+    <div class="sidebar-head">
+      <span class="sidebar-brand">Fusion. by Wazzaabi</span>
+      <button type="button" id="closeSidebarBtn" class="sidebar-close" aria-label="Close sidebar">✕</button>
+    </div>
+    <p class="sidebar-section-label">Menu</p>
+
+    <a href="index.html" class="sidebar-item" data-side="Home">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg></span>
+      <span>Home</span>
+    </a>
+    <a href="menu.html" class="sidebar-item" data-side="Menu">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+      <span>Menu</span>
+    </a>
+    <a href="preorder.html" class="sidebar-item" data-side="Pre-orders">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+      <span>Pre-orders</span>
+    </a>
+    <a href="tray.html" class="sidebar-item" data-side="Your Tray">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.25 7h3.5q1 0 .89.99l-.53 4.77q-.11.99-1.11.99h-2q-1 0-1.11-.99l-.53-4.77q-.11-.99.89-.99m-11.5 9.25h18.5l-1.4 2.8a2 2 0 0 1-1.8 1.2H5.95a2 2 0 0 1-1.8-1.2Z"/></svg></span>
+      <span>Your Tray</span>
+    </a>
+    <a href="reservation.html" class="sidebar-item" data-side="Reservation">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span>Reservation</span>
+    </a>
+
+    <!-- Member-only -->
+    <a href="pastorder.html" class="sidebar-item member-only" style="display:none;" data-side="Past Orders">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="#212121" d="M12 21q-3.45 0-6.012-2.287T3.05 13H5.1q.35 2.6 2.313 4.3T12 19q2.925 0 4.963-2.037T19 12t-2.037-4.962T12 5q-1.725 0-3.225.8T6.25 8H9v2H3V4h2v2.35q1.275-1.6 3.113-2.475T12 3q1.875 0 3.513.713t2.85 1.924t1.925 2.85T21 12t-.712 3.513t-1.925 2.85t-2.85 1.925T12 21m2.8-4.8L11 12.4V7h2v4.6l3.2 3.2z"/></svg></span>
+      <span>Past Orders</span>
+    </a>
+    <a href="loyalpoints.html" class="sidebar-item member-only" style="display:none;" data-side="Loyalty Points">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="#212121" d="M5 20v-2h14v2zm0-3.5L3.725 8.475q-.05 0-.113.013T3.5 8.5q-.625 0-1.062-.438T2 7t.438-1.062T3.5 5.5t1.063.438T5 7q0 .175-.038.325t-.087.275L8 9l3.125-4.275q-.275-.2-.45-.525t-.175-.7q0-.625.438-1.063T12 2t1.063.438T13.5 3.5q0 .375-.175.7t-.45.525L16 9l3.125-1.4q-.05-.125-.088-.275T19 7q0-.625.438-1.063T20.5 5.5t1.063.438T22 7t-.437 1.063T20.5 8.5q-.05 0-.112-.012t-.113-.013L19 16.5zm1.7-2h10.6l.65-4.175l-2.625 1.15L12 6.9l-3.325 4.575l-2.625-1.15zm5.3 0"/></svg></span>
+      <span>Loyalty Points</span>
+    </a>
+    <a href="customizeddish.html" class="sidebar-item member-only" style="display:none;" data-side="Customize Dishes">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+      <span>Customize Dishes</span>
+    </a>
+
+    <!-- Guest-only -->
+    <a href="login.html" class="sidebar-item guest-only" data-side="Login">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path fill="#212121" d="M11.98 20v-1h6.405q.23 0 .423-.192t.192-.424V5.616q0-.231-.192-.424T18.384 5h-6.403V4h6.404q.69 0 1.152.463T20 5.616v12.769q0 .69-.463 1.153T18.385 20zm-.71-4.461l-.703-.72l2.32-2.319H4.019v-1h8.868l-2.32-2.32l.702-.718L14.808 12z"/></svg></span>
+      <span>Login</span>
+    </a>
+    <a href="signup.html" class="sidebar-item guest-only" data-side="Signup">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="#212121" d="M15 4a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 1.9a2.1 2.1 0 1 1 0 4.2A2.1 2.1 0 0 1 12.9 8A2.1 2.1 0 0 1 15 5.9M4 7v3H1v2h3v3h2v-3h3v-2H6V7zm11 6c-2.67 0-8 1.33-8 4v3h16v-3c0-2.67-5.33-4-8-4m0 1.9c2.97 0 6.1 1.46 6.1 2.1v1.1H8.9V17c0-.64 3.1-2.1 6.1-2.1"/></svg></span>
+      <span>Signup</span>
+    </a>
+
+    <hr class="sidebar-divider" />
+    <p class="sidebar-section-label">Others</p>
+    <button type="button" class="sidebar-item" onclick="closeSidebar();showToast('Account settings coming soon');">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+      <span>Settings</span>
+    </button>
+    <button type="button" class="sidebar-item member-only" id="sidebarLogoutBtn" style="display:none;" data-side="Logout">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+      <span>Log out</span>
+    </button>
+  </aside>
+
+  <script>
+
+    // Unified Guest / Member auth state
+    let wzUser = null;
+    try { wzUser = localStorage.getItem("wz_user"); } catch (e) {}
+    const isMember = Boolean(wzUser);
+
+    (function syncAuthShell() {
+      document.querySelectorAll(".member-only").forEach(el => {
+        el.style.display = isMember ? "" : "none";
+      });
+      document.querySelectorAll(".guest-only").forEach(el => {
+        el.style.display = isMember ? "none" : "";
+      });
+      const userLabel = document.getElementById("headerUser") || document.getElementById("headerUserLabel");
+      const authLink = userLabel ? userLabel.closest("a") : null;
+      if (userLabel) userLabel.textContent = isMember ? wzUser : "Log in";
+      if (authLink) authLink.href = isMember ? "index.html" : "login.html";
+
+      const logoutBtn = document.getElementById("sidebarLogoutBtn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          try { localStorage.removeItem("wz_user"); } catch (e) {}
+          window.location.href = "index.html";
+        });
+      }
+    })();
+
+
+    const defaultItems = [
+      { name: "Gepuk Fusion", qty: 2, price: 19.90, note: "Spicy Ayam Gepuk, Original Ayam Gepuk" },
+      { name: "Teh Tarik", qty: 1, price: 5.90, note: "Less Sweet" },
+      { name: "Peppermint & Lemon Tea", qty: 1, price: 4.90, note: "Less Ice, Extra Lemon" }
+    ];
+
+    let items = [];
+    try {
+      const raw = JSON.parse(localStorage.getItem("wz_cart") || "[]");
+      items = raw.length ? raw : defaultItems;
+    } catch (e) {
+      items = defaultItems;
+    }
+
+    const total = items.reduce((s, it) => s + it.price * it.qty, 0);
+    const fmt = "RM" + total.toFixed(2);
+    document.getElementById("methodAmount").textContent = fmt;
+    document.getElementById("paySubtotal").textContent = fmt;
+    document.getElementById("barTotal").textContent = fmt;
+    document.getElementById("sumSub").textContent = fmt;
+
+    document.getElementById("orderSummaryList").innerHTML = items.map(it => `
+      <div class="summary-item">
+        <div class="summary-item-left">
+          <span class="summary-qty">${it.qty}x</span>
+          <div>
+            <p class="summary-name">${it.name}</p>
+            <p class="summary-note">${it.note || "Standard preparation"}</p>
+          </div>
+        </div>
+        <span class="summary-price">RM${(it.price * it.qty).toFixed(2)}</span>
+      </div>
+    `).join("");
+
+    // Toggle summary
+    document.getElementById("toggleSummaryBtn").addEventListener("click", () => {
+      const d = document.getElementById("summaryDetail");
+      d.classList.toggle("hidden");
+      document.getElementById("toggleSummaryBtn").textContent = d.classList.contains("hidden") ? "See summary" : "Hide summary";
+    });
+
+    // Payment method switcher
+    const methodOverlay = document.getElementById("methodOverlay");
+    document.getElementById("changeMethodBtn").addEventListener("click", () => methodOverlay.classList.add("open"));
+    document.getElementById("closeMethodBtn").addEventListener("click", () => methodOverlay.classList.remove("open"));
+    methodOverlay.addEventListener("click", e => { if (e.target === methodOverlay) methodOverlay.classList.remove("open"); });
+    document.querySelectorAll("[data-bank]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-bank]").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        document.getElementById("bankName").textContent = btn.dataset.bank;
+        const badge = document.getElementById("bankBadge");
+        badge.textContent = btn.dataset.badge;
+        badge.style.background = btn.dataset.color;
+        badge.style.color = btn.dataset.ink;
+        methodOverlay.classList.remove("open");
+      });
+    });
+
+    // Confirm payment -> Transaction Successful Overlay with 15s countdown
+    document.getElementById("confirmPaymentBtn").addEventListener("click", () => {
+      const overlay = document.getElementById("successOverlay");
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+
+      const earnedPts = Math.round(total * 10);
+      const ptsNote = document.getElementById("pointsEarnedNote");
+      try {
+        if (isMember) {
+          const curPts = parseInt(localStorage.getItem("wz_points") || "6800", 10);
+          localStorage.setItem("wz_points", String(curPts + earnedPts));
+          if (ptsNote) ptsNote.textContent = `You earned +${earnedPts} loyalty points!`;
+        } else {
+          if (ptsNote) ptsNote.textContent = "Sign up or log in next time to earn loyalty points!";
+        }
+        localStorage.setItem("wz_cart", "[]");
+      } catch (e) {}
+
+      let secs = 15;
+      const cd = document.getElementById("countdownText");
+      const timer = setInterval(() => {
+        secs -= 1;
+        if (secs <= 0) {
+          clearInterval(timer);
+          window.location.href = "index.html";
+        } else {
+          cd.textContent = `You will be return to Home in ${secs} seconds...`;
+        }
+      }, 1000);
+    });
+
+    // Sidebar
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const sidebarPanel = document.getElementById("sidebarPanel");
+    function openSidebar() { sidebarBackdrop.classList.add("open"); sidebarPanel.classList.add("open"); }
+    function closeSidebar() { sidebarBackdrop.classList.remove("open"); sidebarPanel.classList.remove("open"); }
+    document.getElementById("moreBtn").addEventListener("click", openSidebar);
+    document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+  </script>
+</body>
+</html>

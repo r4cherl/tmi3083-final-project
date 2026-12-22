@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pre-order | Wazzaabi Fusion</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Smooth mobile horizontal slide for category tabs */
+    .cat-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
+      touch-action: pan-x;
+      padding-bottom: 14px;
+      padding-right: 18px;
+      cursor: grab;
+      scrollbar-width: none;
+    }
+    .cat-tabs:active { cursor: grabbing; }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+    .cat-tabs-wrap {
+      position: relative;
+    }
+    .cat-tabs-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 28px;
+      height: calc(100% - 10px);
+      pointer-events: none;
+      background: linear-gradient(to right, rgba(238, 241, 234, 0), rgba(238, 241, 234, 0.96));
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" id="moreBtn" class="more-btn" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <a href="index.html" class="logo-link">
+          <img src ="images/wazzaabi_fusion_logo.jpg" alt="Wazzaabi Fusion Logo" class="logo-mark"/>
+          <span>
+            <span class="logo-text-main">Fusion</span>
+            <span class="logo-text-sub">by Wazzaabi.</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link" style="">Menu</a>
+        <a href="preorder.html" class="nav-link" style="color:var(--wasabi-accent);">Pre-order</a>
+        <a href="reservation.html" class="nav-link">Reservations</a>
+        <a href="loyalpoints.html" class="nav-link member-only" style="display:none;">Loyalty Points</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="login.html" class="login-link">
+          <span id="headerUserLabel">Log in</span>
+          <span class="avatar-circle">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-head-row">
+      <h1 class="page-main-title">Pre-order</h1>
+      <div class="menu-search-wrap" role="search">
+        <svg class="menu-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" id="menuSearchInput" class="menu-search-input" placeholder="Search dishes..." aria-label="Search dishes" autocomplete="off" />
+        <button type="button" id="clearSearchBtn" class="menu-search-clear hidden" aria-label="Clear search">✕</button>
+      </div>
+      <div class="page-head-actions">
+        <div class="mode-switch">
+          <span id="serviceModeText">Dine in</span>
+          <button type="button" id="changeModeBtn" class="mode-change-btn">Change</button>
+        </div>
+        <a href="tray.html?from=preorder" id="inlineTrayBtn" class="inline-tray-btn" aria-label="Open tray">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span>Tray</span>
+          <span id="inlineTrayCount" class="inline-tray-count">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section class="catalog-sheet">
+    <div class="container">
+      <div class="cat-tabs-wrap"><div id="catTabs" class="cat-tabs" role="tablist"></div></div>
+      <div id="productGrid" class="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- Floating Circular Cart Button -->
+  <a href="tray.html?from=preorder" id="floatingCartBtn" class="floating-cart-btn" style="text-decoration:none;" aria-label="Open tray">
+    <span>Cart</span>
+    <span id="floatingCartCount" class="floating-cart-count">0</span>
+  </a>
+
+  <!-- Customise Modal -->
+  <div id="customOverlay" class="overlay" aria-hidden="true">
+    <div class="cart-modal-panel">
+      <div class="drawer-header">
+        <h2 id="customTitle" class="drawer-title">Customise Dish</h2>
+        <button type="button" class="close-btn" id="closeCustomBtn">✕</button>
+      </div>
+      <div style="padding:18px 20px 22px;">
+        <div class="field">
+          <label for="spiceSelect">Spice Level</label>
+          <select id="spiceSelect" class="input">
+            <option>Mild</option>
+            <option selected>Medium Wasabi Heat</option>
+            <option>Extra Spicy</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="addonSelect">Add-on</label>
+          <select id="addonSelect" class="input">
+            <option value="0">None</option>
+            <option value="3">Extra Wasabi Mayo (+RM3.00)</option>
+            <option value="4">Ajitama Egg (+RM4.00)</option>
+            <option value="5">Crispy Tempura Flakes (+RM5.00)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="customNote">Special Request</label>
+          <input type="text" id="customNote" class="input" placeholder="e.g. No scallions, sauce on side" />
+        </div>
+        <button type="button" id="applyCustomBtn" class="btn-primary">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cartOverlay" class="overlay" aria-hidden="true">
+    <div class="cart-modal-panel">
+      <div class="drawer-header">
+        <h2 class="drawer-title">Your Cart</h2>
+        <button type="button" class="close-btn" id="closeCartBtn">✕</button>
+      </div>
+      <div id="cartBody" style="padding:18px 20px 22px;"></div>
+    </div>
+  </div>
+
+  <!-- Change Table / Mode Modal -->
+  <div id="modeOverlay" class="overlay" aria-hidden="true">
+    <div class="cart-modal-panel" style="max-width:360px;">
+      <div class="drawer-header">
+        <h2 class="drawer-title">Change Order Type</h2>
+        <button type="button" class="close-btn" id="closeModeBtn">✕</button>
+      </div>
+      <div style="padding:18px 20px 22px;">
+        <div class='gender-group' style='margin-bottom:14px;'><button type='button' class='gender-btn active' data-opt='Dine In'>Dine In</button><button type='button' class='gender-btn' data-opt='Takeaway'>Takeaway</button></div>
+        <button type="button" id="saveModeBtn" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Slide-in Left Sidebar -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <aside id="sidebarPanel" class="sidebar-panel" aria-label="Sidebar navigation" aria-hidden="true">
+    <div class="sidebar-head">
+      <span class="sidebar-brand">Fusion. by Wazzaabi</span>
+      <button type="button" id="closeSidebarBtn" class="sidebar-close" aria-label="Close sidebar">✕</button>
+    </div>
+    <p class="sidebar-section-label">Menu</p>
+
+    <a href="index.html" class="sidebar-item" data-side="Home">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg></span>
+      <span>Home</span>
+    </a>
+    <a href="menu.html" class="sidebar-item" data-side="Menu">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+      <span>Menu</span>
+    </a>
+    <a href="preorder.html" class="sidebar-item active" data-side="Pre-orders">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+      <span>Pre-orders</span>
+    </a>
+    <a href="reservation.html" class="sidebar-item" data-side="Reservation">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span>Reservation</span>
+    </a>
+
+    <!-- Member-only -->
+    <a href="pastorder.html" class="sidebar-item member-only" style="display:none;" data-side="Past Orders">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="#212121" d="M12 21q-3.45 0-6.012-2.287T3.05 13H5.1q.35 2.6 2.313 4.3T12 19q2.925 0 4.963-2.037T19 12t-2.037-4.962T12 5q-1.725 0-3.225.8T6.25 8H9v2H3V4h2v2.35q1.275-1.6 3.113-2.475T12 3q1.875 0 3.513.713t2.85 1.924t1.925 2.85T21 12t-.712 3.513t-1.925 2.85t-2.85 1.925T12 21m2.8-4.8L11 12.4V7h2v4.6l3.2 3.2z"/></svg></span>
+      <span>Past Orders</span>
+    </a>
+    <a href="loyalpoints.html" class="sidebar-item member-only" style="display:none;" data-side="Loyalty Points">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="#212121" d="M5 20v-2h14v2zm0-3.5L3.725 8.475q-.05 0-.113.013T3.5 8.5q-.625 0-1.062-.438T2 7t.438-1.062T3.5 5.5t1.063.438T5 7q0 .175-.038.325t-.087.275L8 9l3.125-4.275q-.275-.2-.45-.525t-.175-.7q0-.625.438-1.063T12 2t1.063.438T13.5 3.5q0 .375-.175.7t-.45.525L16 9l3.125-1.4q-.05-.125-.088-.275T19 7q0-.625.438-1.063T20.5 5.5t1.063.438T22 7t-.437 1.063T20.5 8.5q-.05 0-.112-.012t-.113-.013L19 16.5zm1.7-2h10.6l.65-4.175l-2.625 1.15L12 6.9l-3.325 4.575l-2.625-1.15zm5.3 0"/></svg></span>
+      <span>Loyalty Points</span>
+    </a>
+    <a href="customizeddish.html" class="sidebar-item member-only" style="display:none;" data-side="Customize Dishes">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+      <span>Customize Dishes</span>
+    </a>
+
+    <!-- Guest-only -->
+    <a href="login.html" class="sidebar-item guest-only" data-side="Login">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path fill="#212121" d="M11.98 20v-1h6.405q.23 0 .423-.192t.192-.424V5.616q0-.231-.192-.424T18.384 5h-6.403V4h6.404q.69 0 1.152.463T20 5.616v12.769q0 .69-.463 1.153T18.385 20zm-.71-4.461l-.703-.72l2.32-2.319H4.019v-1h8.868l-2.32-2.32l.702-.718L14.808 12z"/></svg></span>
+      <span>Login</span>
+    </a>
+    <a href="signup.html" class="sidebar-item guest-only" data-side="Signup">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="#212121" d="M15 4a4 4 0 0 0-4 4a4 4 0 0 0 4 4a4 4 0 0 0 4-4a4 4 0 0 0-4-4m0 1.9a2.1 2.1 0 1 1 0 4.2A2.1 2.1 0 0 1 12.9 8A2.1 2.1 0 0 1 15 5.9M4 7v3H1v2h3v3h2v-3h3v-2H6V7zm11 6c-2.67 0-8 1.33-8 4v3h16v-3c0-2.67-5.33-4-8-4m0 1.9c2.97 0 6.1 1.46 6.1 2.1v1.1H8.9V17c0-.64 3.1-2.1 6.1-2.1"/></svg></span>
+      <span>Signup</span>
+    </a>
+
+    <hr class="sidebar-divider" />
+    <p class="sidebar-section-label">Others</p>
+    <button type="button" class="sidebar-item" onclick="closeSidebar();showToast('Account settings coming soon');">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+      <span>Settings</span>
+    </button>
+    <button type="button" class="sidebar-item member-only" id="sidebarLogoutBtn" style="display:none;" data-side="Logout">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+      <span>Log out</span>
+    </button>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let catalog = [];
+    let tabs = ["Recently Ordered"];
+    let searchQuery = "";
+    let activeTab = "Recently Ordered";
+
+    async function loadMenu() {
+      try {
+        const res = await fetch("get_menu.php");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+        const rawTabs = Array.isArray(data.tabs) && data.tabs.length ? data.tabs : ["Recently Ordered"];
+        tabs = rawTabs.map(t => t === "All" ? "Recently Ordered" : t);
+        if (!tabs.includes("Recently Ordered")) tabs.unshift("Recently Ordered");
+        catalog = Array.isArray(data.catalog) ? data.catalog : [];
+        if (!tabs.includes(activeTab)) activeTab = tabs[0];
+        renderTabs();
+        renderProducts();
+      } catch (err) {
+        console.error("Failed to load menu:", err);
+        document.getElementById("productGrid").innerHTML =
+          `<p style="grid-column:1/-1;text-align:center;color:#5C645E;padding:30px 0;">Could not load menu from database. Make sure Apache &amp; MySQL are running and open this page via <code>http://localhost/...</code>.</p>`;
+      }
+    }
+    let customItemId = null;
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem("wz_cart") || "[]"); } catch (e) { cart = []; }
+
+    function saveCart() {
+      try { localStorage.setItem("wz_cart", JSON.stringify(cart)); } catch (e) {}
+      const totalQty = cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById("floatingCartCount").textContent = totalQty;
+      const inlineCount = document.getElementById("inlineTrayCount");
+      if (inlineCount) inlineCount.textContent = totalQty;
+    }
+
+    function getQty(id) {
+      return cart.filter(c => c.id === id).reduce((s, c) => s + c.qty, 0);
+    }
+
+    function updateQty(id, delta) {
+      const item = catalog.find(x => x.id === id);
+      if (!item || item.soldOut) return;
+      const existing = cart.find(c => c.id === id && !c.note);
+      if (delta > 0) {
+        if (existing) existing.qty += 1;
+        else cart.push({ id: item.id, name: item.name, price: item.price, qty: 1, note: "" });
+        showToast("Added " + item.name);
+      } else if (delta < 0 && existing) {
+        existing.qty -= 1;
+        if (existing.qty <= 0) cart = cart.filter(c => c !== existing);
+      }
+      saveCart();
+      renderProducts();
+    }
+
+    function renderTabs(scrollActive = false) {
+      const tabBar = document.getElementById("catTabs");
+      tabBar.innerHTML = tabs.map(t => `
+        <button type="button" class="cat-tab ${t === activeTab ? "active" : ""}" data-tab="${t}">${t}</button>
+      `).join("");
+      document.querySelectorAll(".cat-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.tab;
+          renderTabs(true);
+          renderProducts();
+        });
+      });
+      if (scrollActive) {
+        const activeBtn = tabBar.querySelector(".cat-tab.active");
+        if (activeBtn) {
+          activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      }
+    }
+
+    function renderProducts() {
+      let items = catalog;
+      if (searchQuery) {
+        items = catalog.filter(i =>
+          i.name.toLowerCase().includes(searchQuery) ||
+          i.desc.toLowerCase().includes(searchQuery) ||
+          i.cat.toLowerCase().includes(searchQuery)
+        );
+      } else if (activeTab === "Recently Ordered") {
+        let recentIds = [];
+        try {
+          const savedRecent = JSON.parse(localStorage.getItem("wz_recent") || "[]");
+          if (Array.isArray(savedRecent)) recentIds = savedRecent.map(Number);
+        } catch (e) {}
+        items = catalog.filter(i => i.recent || recentIds.includes(i.id));
+        if (!items.length) {
+          items = catalog.slice(0, 6);
+        }
+      } else {
+        items = catalog.filter(i => i.cat === activeTab);
+      }
+      if (!items.length) {
+        const msg = searchQuery
+          ? `No dishes found matching "${searchQuery}".`
+          : "No items in this category yet.";
+        document.getElementById("productGrid").innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#5C645E;padding:30px 0;">${msg}</p>`;
+        return;
+      }
+
+      document.getElementById("productGrid").innerHTML = items.map(item => `
+        <article class="product-card">
+          <div class="product-media">
+            <img src="${item.img}" alt="${item.name}" />
+            ${item.badge ? `<span class="product-badge ${item.soldOut ? "soldout" : ""}">${item.badge}</span>` : ""}
+            <a href="menudesc.html?id=${item.id}&from=preorder" data-dish-id="${item.id}" class="customise-strip" style="text-decoration:none;display:block;">Customise &gt;</a>
+          </div>
+          <div class="product-body">
+            <h2 class="product-name">${item.name} ${item.spicy ? "<span>🔥</span>" : ""}</h2>
+            <div class="product-meta">
+              <span class="product-price">RM${item.price.toFixed(2)}</span>
+              <span class="product-rating">★ ${item.rating}</span>
+            </div>
+            <p class="product-desc">${item.desc}</p>
+            <div class="stepper-row">
+              <div class="stepper-pill">
+                <button type="button" class="step-btn" data-step="${item.id}" data-delta="-1" ${item.soldOut ? "disabled" : ""}>−</button>
+                <span class="step-val">${getQty(item.id)}</span>
+                <button type="button" class="step-btn" data-step="${item.id}" data-delta="1" ${item.soldOut ? "disabled" : ""}>+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".customise-strip[data-dish-id]").forEach(link => {
+        link.addEventListener("click", () => {
+          const item = catalog.find(x => x.id === Number(link.dataset.dishId));
+          if (item) {
+            try { localStorage.setItem("wz_selected_dish", JSON.stringify(item)); } catch (e) {}
+          }
+        });
+      });
+      document.querySelectorAll("[data-step]").forEach(btn => {
+        btn.addEventListener("click", () => updateQty(Number(btn.dataset.step), Number(btn.dataset.delta)));
+      });
+      document.querySelectorAll("[data-custom]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          customItemId = Number(btn.dataset.custom);
+          const item = catalog.find(x => x.id === customItemId);
+          document.getElementById("customTitle").textContent = "Customise " + item.name;
+          document.getElementById("customOverlay").classList.add("open");
+        });
+      });
+    }
+
+    // Customise modal
+    document.getElementById("closeCustomBtn").addEventListener("click", () => document.getElementById("customOverlay").classList.remove("open"));
+    document.getElementById("applyCustomBtn").addEventListener("click", () => {
+      const item = catalog.find(x => x.id === customItemId);
+      if (!item || item.soldOut) { showToast("This item is currently sold out"); return; }
+      const addon = Number(document.getElementById("addonSelect").value);
+      const spice = document.getElementById("spiceSelect").value;
+      const note = document.getElementById("customNote").value.trim();
+      cart.push({ id: item.id, name: item.name, price: item.price + addon, qty: 1, note: spice + (note ? ", " + note : "") });
+      saveCart();
+      renderProducts();
+      document.getElementById("customOverlay").classList.remove("open");
+      showToast("Added customised " + item.name);
+    });
+
+    // Cart modal
+    function renderCart() {
+      const body = document.getElementById("cartBody");
+      if (!cart.length) {
+        body.innerHTML = `<p style="text-align:center;color:#5C645E;padding:18px 0;">Your cart is empty.</p>`;
+        return;
+      }
+      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      body.innerHTML = cart.map((c, idx) => `
+        <div class="cart-row">
+          <div style="min-width:0;">
+            <div style="font-weight:700;font-size:13.5px;color:#1F3A2E;">${c.name} × ${c.qty}</div>
+            ${c.note ? `<div style="font-size:11px;color:#5C645E;">${c.note}</div>` : ""}
+            <div style="font-size:12px;color:#355E49;font-weight:600;">RM${(c.price * c.qty).toFixed(2)}</div>
+          </div>
+          <button type="button" class="step-btn" onclick="cart.splice(${idx},1);saveCart();renderCart();renderProducts();">✕</button>
+        </div>
+      `).join("") + `
+        <div class="cart-total"><span>Total</span><span>RM${total.toFixed(2)}</span></div>
+        <a href="login.html" class="btn-primary">Checkout (Log in / Register)</a>
+      `;
+    }
+        document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartOverlay").classList.remove("open"));
+
+    // Change Mode / Table modal
+    const modeOverlay = document.getElementById("modeOverlay");
+    function openMode() { modeOverlay.classList.add("open"); }
+    document.getElementById("changeModeBtn").addEventListener("click", openMode);
+    document.getElementById("closeModeBtn").addEventListener("click", () => modeOverlay.classList.remove("open"));
+    let selectedOpt = "Dine In";
+    try {
+      const savedMode = localStorage.getItem("wz_order_mode");
+      if (savedMode === "Takeaway" || savedMode === "Dine In") selectedOpt = savedMode;
+    } catch (e) {}
+
+    function syncOrderModeUI() {
+      const modeText = document.getElementById("serviceModeText");
+      if (modeText) modeText.textContent = selectedOpt;
+      document.querySelectorAll("[data-opt]").forEach(x => {
+        x.classList.toggle("active", x.dataset.opt === selectedOpt);
+      });
+      // Save mode so tray.html / unreg_tray.html know whether to show or disable table selection
+      try {
+        localStorage.setItem("wz_order_mode", selectedOpt);
+        if (selectedOpt === "Takeaway") {
+          localStorage.setItem("wz_table_disabled", "true");
+        } else {
+          localStorage.removeItem("wz_table_disabled");
+        }
+      } catch (e) {}
+    }
+
+    syncOrderModeUI();
+
+    document.querySelectorAll("[data-opt]").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("[data-opt]").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        selectedOpt = b.dataset.opt;
+      });
+    });
+    document.getElementById("saveModeBtn").addEventListener("click", () => {
+      syncOrderModeUI();
+      modeOverlay.classList.remove("open");
+      showToast("Updated to " + selectedOpt);
+    });
+
+    // Sidebar
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const sidebarPanel = document.getElementById("sidebarPanel");
+    function openSidebar() { sidebarBackdrop.classList.add("open"); sidebarPanel.classList.add("open"); }
+    function closeSidebar() { sidebarBackdrop.classList.remove("open"); sidebarPanel.classList.remove("open"); }
+    document.getElementById("moreBtn").addEventListener("click", openSidebar);
+    document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2300);
+    }
+
+    document.querySelectorAll(".overlay").forEach(ov => {
+      ov.addEventListener("click", e => { if (e.target === ov) ov.classList.remove("open"); });
+    });
+
+    // Search feature (runs immediately on page load)
+    const menuSearchInput = document.getElementById("menuSearchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    if (menuSearchInput) {
+      menuSearchInput.addEventListener("input", () => {
+        searchQuery = menuSearchInput.value.trim().toLowerCase();
+        if (clearSearchBtn) clearSearchBtn.classList.toggle("hidden", !searchQuery);
+        renderProducts();
+      });
+    }
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener("click", () => {
+        searchQuery = "";
+        menuSearchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        menuSearchInput.focus();
+        renderProducts();
+      });
+    }
+
+
+    // Unified Guest / Member auth state
+    let wzUser = null;
+    try { wzUser = localStorage.getItem("wz_user"); } catch (e) {}
+    const isMember = Boolean(wzUser);
+
+    (function syncAuthShell() {
+      document.querySelectorAll(".member-only").forEach(el => {
+        el.style.display = isMember ? "" : "none";
+      });
+      document.querySelectorAll(".guest-only").forEach(el => {
+        el.style.display = isMember ? "none" : "";
+      });
+      const userLabel = document.getElementById("headerUser") || document.getElementById("headerUserLabel");
+      const authLink = userLabel ? userLabel.closest("a") : null;
+      if (userLabel) userLabel.textContent = isMember ? wzUser : "Log in";
+      if (authLink) authLink.href = isMember ? "index.html" : "login.html";
+
+      const logoutBtn = document.getElementById("sidebarLogoutBtn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          try { localStorage.removeItem("wz_user"); } catch (e) {}
+          window.location.href = "index.html";
+        });
+      }
+    })();
+
+
+    // Slide/drag category tabs smoothly & swipe product grid to switch categories on mobile
+    (function enableCategorySlide() {
+      const tabBar = document.getElementById("catTabs");
+      if (tabBar) {
+        let isDown = false, startX = 0, scrollStart = 0;
+        tabBar.addEventListener("mousedown", e => {
+          isDown = true;
+          startX = e.pageX - tabBar.offsetLeft;
+          scrollStart = tabBar.scrollLeft;
+        });
+        window.addEventListener("mouseup", () => { isDown = false; });
+        tabBar.addEventListener("mousemove", e => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - tabBar.offsetLeft;
+          tabBar.scrollLeft = scrollStart - (x - startX);
+        });
+      }
+
+      const grid = document.getElementById("productGrid");
+      if (grid) {
+        let touchX = 0, touchY = 0;
+        grid.addEventListener("touchstart", e => {
+          const t = e.changedTouches[0];
+          touchX = t.clientX;
+          touchY = t.clientY;
+        }, { passive: true });
+        grid.addEventListener("touchend", e => {
+          const t = e.changedTouches[0];
+          const dx = t.clientX - touchX;
+          const dy = t.clientY - touchY;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4 && tabs.length > 1) {
+            const cur = tabs.indexOf(activeTab);
+            if (cur === -1) return;
+            const next = dx < 0 ? (cur + 1) % tabs.length : (cur - 1 + tabs.length) % tabs.length;
+            activeTab = tabs[next];
+            renderTabs(true);
+            renderProducts();
+          }
+        }, { passive: true });
+      }
+    })();
+
+
+    // Remember that user opened tray from preorder.html
+    document.querySelectorAll('a[href="tray.html"]').forEach(a => {
+      a.addEventListener("click", () => {
+        try { localStorage.setItem("wz_tray_origin", "preorder"); } catch (e) {}
+      });
+    });
+
+    saveCart();
+    loadMenu();
+  </script>
+</body>
+</html>
