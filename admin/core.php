@@ -85,7 +85,7 @@ function requireAdmin()
         redirectTo('login.php');
     }
 
-    $_SESSION['seen'] = time();
+    if (!defined('STAFF_API') || $_SERVER['REQUEST_METHOD']==='POST') $_SESSION['seen'] = time();
 
     return $name;
 }

@@ -1,7 +1,7 @@
 /* 1. Font and basic page layout */
 @font-face {
     font-family: Inter;
-    src: url(vendor/inter.woff2);
+    src: url(../staff/inter.woff2);
 }
 
 * {

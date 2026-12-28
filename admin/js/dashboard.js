@@ -1,564 +1,544 @@
-// Build the selected page and draw the sales chart.
-
-// 1. Build the sidebar and show how many orders and ingredients need attention.
-function showNavigation() {
-    const sections = { 0: "Workspace", 4: "Analytics", 7: "System" };
-    const order = [0, 1, 2, 3, 5, 6, 4, 7];
-
-    const links = order.map((index) => {
-        const title = sections[index];
-        const heading = title ? `<small>${title}</small>` : "";
-        const active = page === index ? "on" : "";
-        let count = "";
-
-        if (index === 1) {
-            count = `<b>${orders.filter(orderOpen).length}</b>`;
-        }
-
-        if (index === 6) {
-            const low = stock.filter((item) => stockLabel(item) !== "In stock");
-
-            count = `<b>${low.length}</b>`;
-        }
-
-        return `
-            ${heading}
-
-            <button onclick="go(${index})" class="${active}">
-                ${icon(symbols[index])}${pages[index]}${count}
-            </button>
-        `;
+const icons = {
+  Utensils: [
+    ["path", { d: "M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" }],
+    ["path", { d: "M7 2v20" }],
+    ["path", { d: "M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" }],
+  ],
+  LayoutDashboard: [
+    ["rect", { width: "7", height: "9", x: "3", y: "3", rx: "1" }],
+    ["rect", { width: "7", height: "5", x: "14", y: "3", rx: "1" }],
+    ["rect", { width: "7", height: "9", x: "14", y: "12", rx: "1" }],
+    ["rect", { width: "7", height: "5", x: "3", y: "16", rx: "1" }],
+  ],
+  ReceiptText: [
+    ["path", { d: "M13 16H8" }],
+    ["path", { d: "M14 8H8" }],
+    ["path", { d: "M16 12H8" }],
+    [
+      "path",
+      {
+        d: "M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z",
+      },
+    ],
+  ],
+  CalendarDays: [
+    ["path", { d: "M8 2v4" }],
+    ["path", { d: "M16 2v4" }],
+    ["rect", { width: "18", height: "18", x: "3", y: "4", rx: "2" }],
+    ["path", { d: "M3 10h18" }],
+    ["path", { d: "M8 14h.01" }],
+    ["path", { d: "M12 14h.01" }],
+    ["path", { d: "M16 14h.01" }],
+    ["path", { d: "M8 18h.01" }],
+    ["path", { d: "M12 18h.01" }],
+    ["path", { d: "M16 18h.01" }],
+  ],
+  BookOpen: [
+    ["path", { d: "M12 7v14" }],
+    [
+      "path",
+      {
+        d: "M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z",
+      },
+    ],
+  ],
+  Package: [
+    [
+      "path",
+      {
+        d: "M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z",
+      },
+    ],
+    ["path", { d: "M12 22V12" }],
+    ["polyline", { points: "3.29 7 12 12 20.71 7" }],
+    ["path", { d: "m7.5 4.27 9 5.15" }],
+  ],
+  Users: [
+    ["path", { d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" }],
+    ["path", { d: "M16 3.128a4 4 0 0 1 0 7.744" }],
+    ["path", { d: "M22 21v-2a4 4 0 0 0-3-3.87" }],
+    ["circle", { cx: "9", cy: "7", r: "4" }],
+  ],
+  ChartColumn: [
+    ["path", { d: "M3 3v16a2 2 0 0 0 2 2h16" }],
+    ["path", { d: "M18 17V9" }],
+    ["path", { d: "M13 17V5" }],
+    ["path", { d: "M8 17v-3" }],
+  ],
+  History: [
+    ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" }],
+    ["path", { d: "M3 3v5h5" }],
+    ["path", { d: "M12 7v5l4 2" }],
+  ],
+  ArrowRight: [
+    ["path", { d: "M5 12h14" }],
+    ["path", { d: "m12 5 7 7-7 7" }],
+  ],
+  Wallet: [
+    [
+      "path",
+      {
+        d: "M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1",
+      },
+    ],
+    ["path", { d: "M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" }],
+  ],
+  Clock: [
+    ["circle", { cx: "12", cy: "12", r: "10" }],
+    ["path", { d: "M12 6v6l4 2" }],
+  ],
+  CalendarCheck: [
+    ["path", { d: "M8 2v4" }],
+    ["path", { d: "M16 2v4" }],
+    ["rect", { width: "18", height: "18", x: "3", y: "4", rx: "2" }],
+    ["path", { d: "M3 10h18" }],
+    ["path", { d: "m9 16 2 2 4-4" }],
+  ],
+  PackageOpen: [
+    ["path", { d: "M12 22v-9" }],
+    [
+      "path",
+      {
+        d: "M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z",
+      },
+    ],
+    [
+      "path",
+      {
+        d: "M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13",
+      },
+    ],
+    [
+      "path",
+      {
+        d: "M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z",
+      },
+    ],
+  ],
+  Menu: [
+    ["path", { d: "M4 5h16" }],
+    ["path", { d: "M4 12h16" }],
+    ["path", { d: "M4 19h16" }],
+  ],
+  Printer: [
+    [
+      "path",
+      {
+        d: "M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2",
+      },
+    ],
+    ["path", { d: "M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" }],
+    ["rect", { x: "6", y: "14", width: "12", height: "8", rx: "1" }],
+  ],
+  ChevronLeft: [["path", { d: "m15 18-6-6 6-6" }]],
+  ChevronRight: [["path", { d: "m9 18 6-6-6-6" }]],
+};
+function icon(k) {
+  return (
+    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+    icons[k]
+      .map(
+        ([tag, a]) =>
+          "<" +
+          tag +
+          " " +
+          Object.entries(a)
+            .map(([k, v]) => k + '="' + v + '"')
+            .join(" ") +
+          "/>",
+      )
+      .join("") +
+    "</svg>"
+  );
+}
+const adminPages = [
+  "Dashboard",
+  "Orders",
+  "Reservations",
+  "Menu",
+  "Stock purchases",
+  "Members",
+  "Reports",
+];
+const symbols = [
+  "LayoutDashboard",
+  "ReceiptText",
+  "CalendarDays",
+  "BookOpen",
+  "Package",
+  "Users",
+  "ChartColumn",
+];
+const esc = (s) =>
+    String(s)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;"),
+  rm = (n) => "RM " + (n / 100).toFixed(2);
+let today,
+  dateOf = (d) => new Date(d + "T12:00:00Z"),
+  shift = (d, n) =>
+    new Date(+dateOf(d) + 86400000 * n).toISOString().slice(0, 10),
+  fmt = (d) =>
+    dateOf(d).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
     });
 
-    document.querySelector("#nav").innerHTML = links.join("");
-
-    const expanded = !document.body.classList.contains("closed");
-
-    document.querySelector("#top").innerHTML = `
-        <div class="row">
-            <button
-                id="collapse"
-                class="text"
-                aria-label="Toggle sidebar"
-                title="Toggle sidebar"
-                aria-expanded="${expanded}"
-                onclick="collapse()"
-            >
-                <svg
-                    width="19"
-                    height="19"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                >
-                    <rect
-                        x="1"
-                        y="3"
-                        width="18"
-                        height="14"
-                        rx="2"
-                    />
-                    <path d="M7 3v14"/>
-                </svg>
-            </button>
-            <b>Wazzaabi</b>
-            / Bintulu
-            <span class="preview">Administrator</span>
-        </div>
-
-        <div class="row muted">${icon("calendar-days")}${dateLabel(todayDate)}</div>
-    `;
+let people,
+  menu,
+  rewards,
+  orders,
+  logs,
+  bookings,
+  hours,
+  purchases,
+  groups,
+  ingredients,
+  months,
+  month;
+function feedback(text) {
+  notify(text);
 }
-
-// 2. Show the buttons that belong to the current page.
-function pageButtons(start, end) {
-    if (page === 0) {
-        return action("View report", "go(4)", "file-text");
-    }
-
-    if (page === 4) {
-        const download = `
-            <button class="text" onclick="exportCSV(${start}, ${end})">Export CSV</button>
-        `;
-
-        return download + action("Print report", "window.print()", "printer");
-    }
-
-    if (page === 2) {
-        return action("Add dish", "edit(-1)", "plus");
-    }
-
-    if (page === 6) {
-        const history = `
-            <button class="text" onclick="archiveList()">
-                Archived (${archived.length})
-            </button>
-        `;
-
-        const list = action(
-            "Restock shopping list",
-            "shoppingList()",
-            "list",
-            "settings9",
-        );
-
-        const add = action("Add ingredient", "ingredient()", "plus");
-
-        return history + list + add;
-    }
-
-    return "";
+function updateScreen(data) {
+  if (!today || today !== data.today) {
+    day = data.today;
+    month = data.today.slice(0, 7);
+  }
+  ({
+    today,
+    people,
+    menu,
+    rewards,
+    orders,
+    logs,
+    bookings,
+    hours,
+    purchases,
+    groups,
+    ingredients,
+  } = data);
+  for (const o of orders) {
+    o.date = o.saleTime.slice(0, 10);
+    o.time = o.saleTime.slice(11, 16);
+    o.amount = Number(o.amount);
+    o.paid = o.payment === "success";
+    o.status = {
+      ready: "Completed",
+      completed: "Completed",
+      received: "Received",
+      preparing: "Preparing",
+      cancelled: "Cancelled",
+    }[o.status];
+  }
+  for (const p of purchases) p.amount = Number(p.amount);
+  months = [
+    ...new Set(
+      [
+        today,
+        ...orders.map((o) => o.date),
+        ...purchases.map((p) => p.date),
+      ].map((d) => d.slice(0, 7)),
+    ),
+  ].sort();
+  if (!months.includes(month)) months.push(month);
+  months.sort();
+  render();
+  if (openActivity) {
+    openActivity = false;
+    account();
+  }
 }
-
-// 3. Pick the dates and find the orders for the same number of days before them.
+const requestedView = Number(new URLSearchParams(location.search).get("view"));
+let openActivity = requestedView === 7;
+let page =
+    Number.isInteger(requestedView) && requestedView > 0 && requestedView <= 6
+      ? requestedView
+      : 0,
+  tab = 0,
+  index = 0,
+  query = "",
+  chart,
+  period = 1,
+  day = today,
+  timer,
+  printing = false;
+const pending = (o) => o.status === "Received" && o.paid,
+  sum = (a) => a.reduce((s, o) => s + o.amount, 0),
+  sales = () => orders.filter((o) => o.paid && o.status === "Completed"),
+  quick = (a, b) => a.toLowerCase().includes(b.trim().toLowerCase());
+const btn = (s, action, cl = "", disabled = false) =>
+    `<button type="button" class="${cl}" onclick="${action}" ${disabled ? "disabled" : ""}>${s}</button>`,
+  badge = (s, w = false) =>
+    '<span class="badge ' + (w ? "warn" : "") + '">' + s + "</span>",
+  mini = (s) => "<span class=sub>" + s + "</span>",
+  card = (s) => "<section class=box>" + s + "</section>",
+  row = (a, b) => "<div class=listrow><div>" + a + "</div>" + b + "</div>";
+const title = (sub = "", action = "") =>
+  "<header><div><h1>" +
+  adminPages[page] +
+  "</h1><p>" +
+  sub +
+  "</p></div>" +
+  action +
+  "</header>";
+const options = (arr, val) =>
+  arr
+    .map(
+      (s) =>
+        "<option " + (s === val ? "selected" : "") + ">" + esc(s) + "</option>",
+    )
+    .join("");
+function notify(s) {
+  toast.textContent = s;
+  clearTimeout(timer);
+  timer = setTimeout(() => (toast.textContent = ""), 3000);
+}
+function go(n, t = 0) {
+  page = n;
+  tab = t;
+  query = "";
+  index = 0;
+  side.classList.remove("open");
+  render();
+  scrollTo(0, 0);
+}
+function pick(t) {
+  go(page, t);
+}
+function tabs(a) {
+  return (
+    '<div class="links tabs">' +
+    a.map((s, i) => btn(s, "pick(" + i + ")", i === tab ? "on" : "")).join("") +
+    "</div>"
+  );
+}
+function toolsRow(a, search = true) {
+  return (
+    '<div class="row tools">' +
+    tabs(a) +
+    (search
+      ? '<input aria-label="Search" type=search placeholder="Search…" value="' +
+        esc(query) +
+        '" oninput="searchFor(this.value)">'
+      : "") +
+    "</div>"
+  );
+}
+function searchFor(s) {
+  query = s;
+  index = 0;
+  render();
+  let x = view.querySelector("input[type=search]");
+  x.focus();
+  x.setSelectionRange(s.length, s.length);
+}
+function sliceRows(r, build) {
+  let count = r.length;
+  index = Math.max(0, Math.min(index, Math.ceil(count / 10) - 1));
+  let start = index * 10;
+  return (
+    (count
+      ? build(printing ? r : r.slice(start, start + 10))
+      : "<p>No matching records.</p>") +
+    (count > 10 && !printing
+      ? '<div class="row line">' +
+        (start + 1) +
+        "–" +
+        Math.min(start + 10, count) +
+        " of " +
+        count +
+        "<div class=links>" +
+        btn("Previous", "index--;render()", "", !index) +
+        btn("Next", "index++;render()", "", start + 10 >= count) +
+        "</div></div>"
+      : "")
+  );
+}
+function table(h, r) {
+  return card(
+    sliceRows(
+      r,
+      (items) =>
+        "<table><thead><tr>" +
+        h.map((x) => "<th>" + x + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        items
+          .map(
+            (a) =>
+              "<tr>" + a.map((x) => "<td>" + x + "</td>").join("") + "</tr>",
+          )
+          .join("") +
+        "</tbody></table>",
+    ),
+  );
+}
+function popup(name, html, submit, handler, extra = "") {
+  modal.innerHTML =
+    "<form><h2>" +
+    esc(name) +
+    "</h2>" +
+    html +
+    "<p class=error role=alert></p><div class=row>" +
+    btn(submit ? "Cancel" : "Close", "modal.close()") +
+    extra +
+    (submit ? "<button class=primary>" + submit + "</button>" : "") +
+    "</div></form>";
+  modal.querySelector("form").onsubmit = (e) => {
+    e.preventDefault();
+    if (!handler) return;
+    let err = handler(Object.fromEntries(new FormData(e.target)));
+    if (err === true) return;
+    if (err) {
+      modal.querySelector(".error").textContent = err;
+      return;
+    }
+    modal.close();
+    render();
+  };
+  if (!modal.open) modal.showModal();
+}
+const field = (label, name, v = "", type = "text", attrs = "") =>
+    "<label>" +
+    label +
+    '<input required name="' +
+    name +
+    '" type="' +
+    type +
+    '" value="' +
+    esc(v) +
+    '" maxlength=50 ' +
+    attrs +
+    "></label>",
+  sel = (label, name, arr, v) =>
+    "<label>" +
+    label +
+    '<select name="' +
+    name +
+    '">' +
+    options(arr, v) +
+    "</select></label>";
+hamb.innerHTML = icon("Menu");
+document.addEventListener(
+  "click",
+  (e) => {
+    if (!side.contains(e.target) && !hamb.contains(e.target))
+      side.classList.remove("open");
+  },
+  true,
+);
 function render() {
-    showNavigation();
-
-    if (page === 5) {
-        return reservations();
-    }
-
-    const monday = today - ((new Date(today * 86400000).getUTCDay() + 6) % 7);
-
-    const firstOfMonth = dayNumber(todayDate.slice(0, 8) + "01");
-    const startDates = [today, monday, firstOfMonth, customStart];
-    const start = startDates[period];
-
-    const end = period === 3 ? customEnd : today;
-    const previous = start - (end - start + 1);
-    const list = orders.filter((o) => o.day >= start && o.day <= end);
-    const paid = list.filter((o) => o.paid);
-
-    const old = orders.filter((o) => o.paid && o.day >= previous && o.day < start);
-    const available = old.length > 0;
-
-    const range =
-        formatRange(start, end) +
-        (available ? " · Compared with " + formatRange(previous, start - 1) : "");
-
-    const periods = ["Daily", "Weekly", "Monthly", "Custom"];
-
-    const buttons = periods.map((label, index) => {
-        const selected = period === index ? "selected" : "";
-        const click = index === 3 ? "chooseRange()" : `period = ${index}; render()`;
-
-        return `<button class="${selected}" onclick="${click}">${label}</button>`;
-    });
-
-    const controls = `<div class="switch row">${buttons.join("")}</div>`;
-    const isSales = page === 0 || page === 4;
-
-    const sub = [
-        range,
-        "Orders waiting over 15 minutes appear in red",
-        "Select dishes on this page to change several at once. " +
-            "Changing pages or filters clears your selection.",
-        members.length +
-            " registered members · Select a member to see purchase history",
-        range,
-        "Today and upcoming bookings · Select a row for details.",
-        "Adjust quantities or select Edit to change an ingredient, its unit or its minimum.",
-        "Latest 500 entries · Malaysian local time",
-    ][page];
-
-    view.innerHTML = `
-        <div class="pair title">
-            <div>
-                <h1>${pages[page]}</h1>
-                <p>${sub}</p>
-            </div>
-
-            <div class="row actions">
-                ${isSales ? controls : ""}
-                ${pageButtons(start, end)}
-            </div>
-        </div>
-    `;
-
-    if (page >= 5) {
-        overview();
-
-        return;
-    }
-
-    if (!isSales) {
-        showSearch();
-
-        return;
-    }
-
-    showSales(paid, old, list, start, end);
-}
-
-// 4. Add the search box and any filters for this page.
-function showSearch() {
-    let options = [];
-
-    if (page === 1) {
-        options = ["All payments", "Paid", "Pending"];
-    }
-
-    if (page === 2) {
-        const groups = new Set(dishes.map((dish) => dish.category));
-
-        options = ["All categories", ...groups];
-    }
-
-    let dropdown = "";
-
-    if (options.length) {
-        const choices = options.map((option) => `<option>${esc(option)}</option>`);
-
-        dropdown = `
-            <select
-                aria-label="Filter"
-                id="category"
-                onchange="offset = 0; searchRows()"
-            >
-                ${choices.join("")}
-            </select>
-        `;
-    }
-
-    view.innerHTML += `
-        <div class="row filters">
-            <input
-                type="search"
-                id="query"
-                oninput="offset = 0; searchRows()"
-                placeholder="Search ${pages[page].toLowerCase()}…"
-            >
-            ${dropdown}
-        </div>
-
-        <section id="data" class="panel table"></section>
-    `;
-
-    if (page === 2) {
-        const filters = document.querySelector(".filters");
-
-        filters.insertAdjacentHTML(
-            "afterbegin",
-            `
-                <div
-                    id="types"
-                    class="switch row"
-                    role="group"
-                    aria-label="Menu type"
-                >
-                </div>
-            `,
-        );
-
-        for (const label of ["ALL", "FOOD", "DRINK"]) {
-            const button = document.createElement("button");
-
-            button.textContent = label;
-
-            button.onclick = () => {
-                document.querySelector("#query").value = "";
-                chooseType(label);
-            };
-
-            document.querySelector("#types").append(button);
-        }
-
-        document.querySelector("#data").insertAdjacentHTML(
-            "beforebegin",
-            `
-                <div class="bulk">
-                    <span id="bulkCount" aria-live="polite"></span>
-                    <button class="Available" onclick="applyBulk(false)">
-                        Mark available
-                    </button>
-
-                    <button
-                        class="Reserved"
-                        style="color:#a82b20;background:#fff0ed;border-color:#efbbb7"
-                        onclick="applyBulk(true)"
-                    >
-                        Mark sold out
-                    </button>
-
-                    <button class="text" onclick="selectPage(false)">Clear</button>
-                </div>
-            `,
-        );
-
-        chooseType(type);
-    } else {
-        searchRows();
-    }
-}
-
-// 5. Calculate the four totals using paid orders only.
-function showSales(paid, old, list, start, end) {
-    const available = old.length > 0;
-    const revenue = sum(paid);
-    const oldAmount = sum(old);
-    const visitors = (rows) => new Set(rows.map((o) => o.user)).size;
-
-    const average = (rows) => (rows.length ? sum(rows) / rows.length : 0);
-
-    const stats = [
-        [
-            "Revenue",
-            money(revenue),
-            comparison(revenue, oldAmount, available, true),
-            "wallet",
-        ],
-        [
-            "Paid orders",
-            paid.length,
-            comparison(paid.length, old.length, available, false),
-            "shopping-bag",
-        ],
-        [
-            "Paying customers",
-            visitors(paid),
-            comparison(visitors(paid), visitors(old), available, false),
-            "users",
-        ],
-        [
-            "Average order",
-            paid.length ? money(average(paid)) : "—",
-            paid.length
-                ? comparison(
-                      average(paid),
-                      average(old),
-                      available && old.length > 0,
-                      true,
-                  )
-                : "No paid orders",
-            "receipt",
-        ],
-    ];
-
-    const cards = stats.map(
-        ([label, value, info, symbol]) => `
-            <div class="panel">
-                <div class="pair muted">
-                    ${label}
-                    <i>${icon(symbol)}</i>
-                </div>
-
-                <div class="value">${value}</div>
-
-                <p>${info}</p>
-            </div>
-        `,
+  const txOpen = document.querySelector("#tx")?.open;
+  chart?.destroy();
+  chart = null;
+  side.innerHTML =
+    "<div class=brand><i>" +
+    icon("Utensils") +
+    "</i><b>FusionConnect</b></div><nav>" +
+    adminPages
+      .map(
+        (s, i) =>
+          (i === 1
+            ? "<small>OPERATIONS</small>"
+            : i === 6
+              ? "<small>INSIGHTS</small>"
+              : "") +
+          btn(
+            icon(symbols[i]) + s,
+            "go(" + i + ")",
+            page === i ? "active" : "",
+          ),
+      )
+      .join("") +
+    "</nav>" +
+    btn(
+      "<i>" +
+        "AD" +
+        "</i><div>" +
+        "Administrator" +
+        "<span>" +
+        "Activity · Log out" +
+        "</span></div>",
+      "account()",
+      "identity",
     );
-
-    view.innerHTML += `<div class="grid">${cards.join("")}</div>`;
-
-    if (page === 0) {
-        view.innerHTML += stockAlerts();
-
-        // 6. Count food and drink servings separately.
-        function ranking(kind, title) {
-            const counts = new Map();
-
-            for (const order of paid) {
-                for (const item of order.items) {
-                    if (menuType(item) !== kind) {
-                        continue;
-                    }
-
-                    counts.set(item.name, (counts.get(item.name) || 0) + item.qty);
-                }
-            }
-
-            const items = [...counts].sort((a, b) => b[1] - a[1]);
-
-            const rows = items.map(([name, quantity]) => {
-                const width = (100 * quantity) / items[0][1];
-
-                return `
-                    <div class="dish">
-                        <div class="pair">
-                            ${esc(name)}
-                            <b>${quantity}</b>
-                        </div>
-
-                        <div class="track">
-                            <div style="width:${width}%"></div>
-                        </div>
-                    </div>
-                `;
-            });
-
-            return `
-                <div class="ranking">
-                    <strong>${title}</strong>
-                    ${rows.join("") || "<p>No sales in this period.</p>"}
-                </div>
-            `;
-        }
-
-        view.innerHTML += `
-            <div class="charts">
-                <section class="panel">
-                    <div class="pair">
-                        <h2>Revenue trend</h2>
-                        <span class="badge">Paid only</span>
-                    </div>
-
-                    <p>Running total in RM through ${dateLabel(isoDate(end))}</p>
-
-                    <div id="plot"></div>
-                </section>
-
-                <section class="panel">
-                    <h2>Most popular items</h2>
-                    <p>Servings sold</p>
-                    ${ranking("FOOD", "Food")} ${ranking("DRINK", "Drinks")}
-                </section>
-            </div>
-            ${dashboardExtras(paid)}
-        `;
-    }
-
-    // 7. Limit the dashboard to five orders and keep the full list for reports.
-    const title = page === 0 ? "Recent orders" : "Transaction report";
-
-    const link =
-        page === 0
-            ? action("View all orders", "go(1)", "arrow-up-right", "text")
-            : list.length + " orders";
-
-    const rows = page === 0 ? list.slice(0, 5) : list;
-
-    view.innerHTML += `
-        <section class="panel table">
-            <div class="pair pad">
-                <h2>${title}</h2>
-                ${link}
-            </div>
-            ${orderTable(rows)}
-        </section>
-    `;
-
-    if (page === 0) {
-        draw(paid, start, end);
-    }
+  view.innerHTML = [
+    dashboard,
+    orderList,
+    reservations,
+    menuPage,
+    records,
+    members,
+    reports,
+  ][page]();
+  if (page === 6) {
+    plot();
+    if (txOpen && document.querySelector("#tx"))
+      document.querySelector("#tx").open = true;
+  }
 }
 
-// 8. Plot the running sales total by hour or by day.
-function draw(paid, start, end) {
-    const el = document.querySelector("#plot");
-    const w = el.clientWidth - 60;
-    const single = start === end;
-
-    const ticks = single
-        ? [0, 4, 8, 12, 16, 20, 24]
-        : Array.from({ length: end - start + 1 }, (_, i) => i + start);
-
-    const step = Math.max(5, Math.ceil(sum(paid) / 40) * 10);
-    let content = "";
-    let path = "";
-    let dots = "";
-
-    for (let i = 0; i <= 4; i++) {
-        const y = 14 + 37 * i;
-
-        content += `
-            <path
-                stroke="#e2ebe6"
-                stroke-dasharray="4 4"
-                d="M38 ${y}h${w}"
-            />
-
-            <text x="0" y="${y + 4}">${(4 - i) * step}</text>
-        `;
-    }
-
-    ticks.forEach((t, i) => {
-        const label = !single ? dateLabel(isoDate(t)).slice(0, -5) : t + ":00";
-
-        const amount = sum(
-            paid.filter((o) =>
-                !single ? o.day <= t : Number(o.time.replace(":", "")) <= t * 100,
-            ),
-        );
-
-        const x = 38 + (w * i) / (ticks.length - 1);
-        const y = 162 - (amount * 37) / step;
-
-        path += (i ? " L" : "M") + x + " " + y;
-
-        const interval = Math.ceil((ticks.length - 1) / (w < 360 ? 3 : 6));
-
-        if (
-            i === ticks.length - 1 ||
-            (i % interval === 0 && i <= ticks.length - 1 - interval)
-        ) {
-            content += `<text text-anchor="middle" x="${x}" y="186">${label}</text>`;
-        }
-
-        // The larger invisible circle makes the point easier to hover over.
-        dots += `
-            <circle
-                cx="${x}"
-                cy="${y}"
-                r="4"
-                fill="white"
-                stroke="#00865f"
-                stroke-width="2"
-            />
-
-            <circle
-                cx="${x}"
-                cy="${y}"
-                r="10"
-                fill="transparent"
-                data-tip="${label} · ${money(amount)}"
-            />
-        `;
-    });
-
-    el.innerHTML = `
-        <svg
-            class="plot"
-            fill="#667973"
-            font-size="11"
-        >
-            <defs>
-                <linearGradient
-                    id="grad"
-                    x2="0"
-                    y2="1"
-                >
-                    <stop stop-color="#18bb86" stop-opacity=".28"/>
-                    <stop
-                        offset="1"
-                        stop-color="#18bb86"
-                        stop-opacity=".02"
-                    />
-                </linearGradient>
-            </defs>
-            ${content}
-            <path d="${path} L${w + 38} 162 H38Z" fill="url(#grad)"/>
-            <path
-                d="${path}"
-                fill="none"
-                stroke="#00865f"
-                stroke-width="3"
-                stroke-linejoin="round"
-            />
-            ${dots}
-        </svg>
-    `;
-
-    // 9. Show the amount next to the pointer.
-    const tip = document.querySelector("#tip");
-
-    el.onmousemove = (e) => {
-        tip.hidden = !e.target.dataset.tip;
-        tip.textContent = e.target.dataset.tip || "";
-        tip.style.left = Math.min(innerWidth - 180, e.clientX + 8) + "px";
-        tip.style.top = e.clientY - 38 + "px";
-    };
-
-    el.onmouseleave = () => (tip.hidden = true);
+function account() {
+  popup(
+    "Administrator",
+    "<details open><summary>Recent activity</summary>" +
+      logs.map((s) => row(esc(s), "")).join("") +
+      "</details>",
+    null,
+    null,
+    btn("Log out", "logout()", "danger"),
+  );
+}
+function dashboard() {
+  return (
+    title(fmt(today)) +
+    "<div class=grid>" +
+    [
+      [
+        "Today’s sales",
+        rm(sum(sales().filter((o) => o.date === today))),
+        "View daily report",
+        "period=0;day=today;go(6)",
+        "Wallet",
+        "#e2f4e9",
+        "#14634a",
+      ],
+      [
+        "Pending orders",
+        orders.filter(pending).length,
+        "Review orders",
+        "go(1,1)",
+        "Clock",
+        "#fff1db",
+        "#99530a",
+      ],
+      [
+        "Pending reservations",
+        bookings.filter((a) => a.status === "pending").length,
+        "Review requests",
+        "go(2,1)",
+        "CalendarCheck",
+        "#e7effd",
+        "#335e9e",
+      ],
+      [
+        "Stock purchases this month",
+        money(cost(today.slice(0, 7))),
+        "View purchases",
+        "month=today.slice(0,7);go(4)",
+        "PackageOpen",
+        "#fce9e4",
+        "#a4462d",
+      ],
+    ]
+      .map(
+        ([s, v, a, fn, k, b, c]) =>
+          `<button class=tile onclick="${fn}" style="--bg:${b};--ink:${c}"><i>${icon(k)}</i><b>${s}</b><strong>${v}</strong><div>${a}${icon("ArrowRight")}</div></button>`,
+      )
+      .join("") +
+    "</div>"
+  );
 }

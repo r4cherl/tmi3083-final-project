@@ -252,6 +252,18 @@ function saveReservation($action, $data)
             WHERE reservation_id = ?
         ";
 
+        // Return unused ingredients when a booking with an unstarted meal is cancelled.
+        $linked = runQuery("SELECT order_id,order_status FROM orders
+            WHERE reservation_id=? AND order_status<>'cancelled' FOR UPDATE", [$id]);
+        foreach ($linked->fetchAll() as $meal) {
+            if (in_array($next, ['cancelled','rejected','no_show'], true)) {
+                if ($meal['order_status']==='received') cancelUnstartedOrder($meal['order_id']);
+                else checkValue($next==='no_show','The kitchen has started this meal. Check with staff.');
+            }
+            if ($next==='completed') {
+                checkValue(in_array($meal['order_status'],['ready','completed'],true), 'Finish the meal in the kitchen first.');
+            }
+        }
         runQuery($sql, [$next, $duration, $id]);
 
         logActivity('Reservation', "Booking #$id", $next);
@@ -309,6 +321,12 @@ function saveReservation($action, $data)
         ";
 
         runQuery($sql, $values);
+        if ($old['reserve_date'] !== $data['date'] || substr($old['reserve_time'],0,5) !== $data['time']) {
+            checkValue(!runQuery("SELECT 1 FROM orders WHERE reservation_id=? AND order_status NOT IN ('received','cancelled')",[$id])->fetchColumn(),
+                'This pre-order is already in progress.');
+            runQuery("UPDATE orders SET pickup_time=TIMESTAMP(?,?) WHERE reservation_id=? AND order_status='received'",
+                [$data['date'],$data['time'],$id]);
+        }
     } else {
         $sql = "
             INSERT INTO reservations (
