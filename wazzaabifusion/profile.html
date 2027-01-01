@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Profile | Wazzaabi Fusion</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .profile-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 0 60px;
+    }
+    .profile-card {
+      background: #FFFFFF;
+      border: 1px solid #E3E7E1;
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: 0 10px 26px rgba(1, 62, 57, 0.06);
+      margin-bottom: 20px;
+    }
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid #E9ECE7;
+    }
+    .profile-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .profile-avatar-lg {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #013E39;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .profile-name-display {
+      font-size: 20px;
+      font-weight: 700;
+      color: #013E39;
+      margin: 0 0 2px;
+    }
+    .profile-meta {
+      font-size: 13px;
+      color: #5C645E;
+      margin: 0;
+    }
+    .profile-points-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #EEF4E6;
+      color: #013E39;
+      border: 1px solid #C9DCAB;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .profile-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .profile-field.full {
+      grid-column: 1 / -1;
+    }
+    .profile-field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1F2A27;
+    }
+    .profile-section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #013E39;
+      margin: 0 0 4px;
+    }
+    .profile-section-sub {
+      font-size: 13px;
+      color: #5C645E;
+      margin: 0 0 18px;
+    }
+    .pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-wrap .input {
+      width: 100%;
+      padding-right: 58px;
+    }
+    .pw-toggle {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #013E39;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .profile-alert {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .profile-alert.error {
+      display: block;
+      background: #FDECEC;
+      color: #8F1D1D;
+      border: 1px solid #F5C2C2;
+    }
+    .profile-alert.success {
+      display: block;
+      background: #EEF6E8;
+      color: #1E4D1F;
+      border: 1px solid #C5E0B4;
+    }
+    .profile-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    .btn-secondary-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1.5px solid #013E39;
+      background: transparent;
+      color: #013E39;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .pw-rules {
+      font-size: 12px;
+      color: #5C645E;
+      margin: 4px 0 0;
+    }
+    @media (max-width: 600px) {
+      .profile-grid { grid-template-columns: 1fr; }
+      .profile-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" id="moreBtn" class="more-btn" aria-label="Open menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <a href="dashboard.html" class="logo-link">
+          <img src="images/wazzaabi_fusion_logo.jpg" alt="Wazzaabi Fusion Logo" class="logo-mark" />
+          <span>
+            <span class="logo-text-main">Fusion</span>
+            <span class="logo-text-sub">by Wazzaabi.</span>
+          </span>
+        </a>
+      </div>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="dashboard.html" class="nav-link">Home</a>
+        <a href="menu.html" class="nav-link">Menu</a>
+        <a href="preorder.html" class="nav-link">Pre-order</a>
+        <a href="reservation.html" class="nav-link">Reservations</a>
+        <a href="loyalpoints.html" class="nav-link">Loyalty Points</a>
+        <a href="profile.html" class="nav-link" style="color:var(--wasabi-accent);">Profile</a>
+      </nav>
+      <div class="header-right">
+        <a href="tray.html" class="header-tray-pill" aria-label="View tray">
+          <span>Tray</span>
+          <span class="header-tray-badge" id="headerTrayBadge">0</span>
+        </a>
+        <a href="profile.html" class="login-link">
+          <span id="headerUser">Member</span>
+          <span class="avatar-circle">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <p class="hero-eyebrow" style="text-align: center; margin-top: 12px;">TMI3083 Final Project Prototype. Strictly For Educational Purpose Only.</p>
+    <div class="page-head-row" style="padding-bottom:14px;">
+      <h1 class="page-main-title">Edit Profile</h1>
+    </div>
+  </div>
+
+  <section class="catalog-sheet" style="padding-top:18px;">
+    <div class="container profile-wrap">
+      <div class="profile-card">
+        <div class="profile-hero">
+          <div class="profile-hero-left">
+            <div class="profile-avatar-lg" id="avatarInitial">M</div>
+            <div>
+              <p class="profile-name-display" id="profileDisplayName">Member</p>
+              <p class="profile-meta" id="profileDisplayEmail">Loading profile...</p>
+            </div>
+          </div>
+          <a href="loyalpoints.html" class="profile-points-pill" id="pointsPill">0 pts</a>
+        </div>
+
+        <div id="profileAlert" class="profile-alert" role="alert"></div>
+
+        <form id="profileForm" novalidate>
+          <h2 class="profile-section-title">Personal Details</h2>
+          <p class="profile-section-sub">Update your member account information below.</p>
+
+          <div class="profile-grid">
+            <div class="profile-field full">
+              <label for="fullName">Full Name (letters and spaces only)</label>
+              <input type="text" id="fullName" class="input" placeholder="e.g. Aina Rahman" required />
+            </div>
+
+            <div class="profile-field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" class="input" placeholder="example@gmail.com" required />
+            </div>
+
+            <div class="profile-field">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" class="input" placeholder="012-3456789" />
+            </div>
+
+            <div class="profile-field">
+              <label for="gender">Gender</label>
+              <select id="gender" class="input">
+                <option value="">Prefer not to say</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+
+            <div class="profile-field">
+              <label for="birthday">Birthday</label>
+              <input type="date" id="birthday" class="input" />
+            </div>
+          </div>
+
+          <hr class="pay-divider" style="margin:26px 0;" />
+
+          <h2 class="profile-section-title">Change Password <span style="font-weight:400;color:#5C645E;font-size:14px;">(Optional)</span></h2>
+          <p class="profile-section-sub">Leave blank if you want to keep your current password.</p>
+
+          <div class="profile-grid">
+            <div class="profile-field">
+              <label for="currentPassword">Current Password</label>
+              <div class="pw-wrap">
+                <input type="password" id="currentPassword" class="input" placeholder="Enter current password" />
+                <button type="button" class="pw-toggle" data-toggle="currentPassword">Show</button>
+              </div>
+            </div>
+
+            <div class="profile-field">
+              <label for="newPassword">New Password</label>
+              <div class="pw-wrap">
+                <input type="password" id="newPassword" class="input" placeholder="6–8 chars, e.g. Waza@12" />
+                <button type="button" class="pw-toggle" data-toggle="newPassword">Show</button>
+              </div>
+              <p class="pw-rules">6–8 characters, 1 uppercase, 1 number, 1 special character, no spaces.</p>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <button type="submit" id="saveProfileBtn" class="btn-primary" style="width:auto;min-width:190px;padding:13px 26px;">Save Changes</button>
+            <a href="dashboard.html" class="btn-secondary-outline">Back to Dashboard</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-in Left Sidebar -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <aside id="sidebarPanel" class="sidebar-panel" aria-label="Sidebar navigation" aria-hidden="true">
+    <div class="sidebar-head">
+      <span class="sidebar-brand">Fusion. by Wazzaabi</span>
+      <button type="button" id="closeSidebarBtn" class="sidebar-close" aria-label="Close sidebar">✕</button>
+    </div>
+    <p class="sidebar-section-label">Menu</p>
+    <a href="dashboard.html" class="sidebar-item">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg></span>
+      <span>Home</span>
+    </a>
+    <a href="menu.html" class="sidebar-item">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+      <span>Menu</span>
+    </a>
+    <a href="preorder.html" class="sidebar-item">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></span>
+      <span>Pre-orders</span>
+    </a>
+    <a href="tray.html" class="sidebar-item">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.25 7h3.5q1 0 .89.99l-.53 4.77q-.11.99-1.11.99h-2q-1 0-1.11-.99l-.53-4.77q-.11-.99.89-.99m-11.5 9.25h18.5l-1.4 2.8a2 2 0 0 1-1.8 1.2H5.95a2 2 0 0 1-1.8-1.2Z"/></svg></span>
+      <span>Your Tray</span>
+    </a>
+    <a href="reservation.html" class="sidebar-item">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span>Reservation</span>
+    </a>
+    <a href="pastorder.html" class="sidebar-item">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="#212121" d="M12 21q-3.45 0-6.012-2.287T3.05 13H5.1q.35 2.6 2.313 4.3T12 19q2.925 0 4.963-2.037T19 12t-2.037-4.962T12 5q-1.725 0-3.225.8T6.25 8H9v2H3V4h2v2.35q1.275-1.6 3.113-2.475T12 3q1.875 0 3.513.713t2.85 1.924t1.925 2.85T21 12t-.712 3.513t-1.925 2.85t-2.85 1.925T12 21m2.8-4.8L11 12.4V7h2v4.6l3.2 3.2z"/></svg></span>
+      <span>Past Orders</span>
+    </a>
+    <a href="loyalpoints.html" class="sidebar-item">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0"><path fill="#212121" d="M5 20v-2h14v2zm0-3.5L3.725 8.475q-.05 0-.113.013T3.5 8.5q-.625 0-1.062-.438T2 7t.438-1.062T3.5 5.5t1.063.438T5 7q0 .175-.038.325t-.087.275L8 9l3.125-4.275q-.275-.2-.45-.525t-.175-.7q0-.625.438-1.063T12 2t1.063.438T13.5 3.5q0 .375-.175.7t-.45.525L16 9l3.125-1.4q-.05-.125-.088-.275T19 7q0-.625.438-1.063T20.5 5.5t1.063.438T22 7t-.437 1.063T20.5 8.5q-.05 0-.112-.012t-.113-.013L19 16.5zm1.7-2h10.6l.65-4.175l-2.625 1.15L12 6.9l-3.325 4.575l-2.625-1.15zm5.3 0"/></svg></span>
+      <span>Loyalty Points</span>
+    </a>
+    <a href="customizeddish.html" class="sidebar-item">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+      <span>Customize Dishes</span>
+    </a>
+    <hr class="sidebar-divider" />
+    <p class="sidebar-section-label">Others</p>
+    <a href="profile.html" class="sidebar-item">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+      <span>Edit Profile</span>
+    </a>
+    <button type="button" class="sidebar-item" id="sidebarLogoutBtn">
+      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+      <span>Log out</span>
+    </button>
+  </aside>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const alertBox = document.getElementById("profileAlert");
+    const todayIso = new Date().toISOString().split("T")[0];
+    document.getElementById("birthday").max = todayIso;
+
+    function setAlert(msg, type) {
+      alertBox.className = "profile-alert " + type;
+      alertBox.textContent = msg;
+    }
+
+    function clearAlert() {
+      alertBox.className = "profile-alert";
+      alertBox.textContent = "";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function syncTrayBadge() {
+      try {
+        const cart = JSON.parse(localStorage.getItem("wz_cart") || "[]");
+        const qty = Array.isArray(cart) ? cart.reduce((s, i) => s + (Number(i.qty) || 0), 0) : 0;
+        const badge = document.getElementById("headerTrayBadge");
+        if (badge) badge.textContent = qty;
+      } catch (e) {}
+    }
+    syncTrayBadge();
+    window.addEventListener("storage", syncTrayBadge);
+
+    function applyUserUI(u) {
+      const name = u.full_name || "Member";
+      const email = u.email || "";
+      const pts = Number(u.loyalty_points || 0);
+      document.getElementById("headerUser").textContent = name;
+      document.getElementById("profileDisplayName").textContent = name;
+      document.getElementById("profileDisplayEmail").textContent = email || "No email on file";
+      document.getElementById("avatarInitial").textContent = name.charAt(0).toUpperCase();
+      document.getElementById("pointsPill").textContent = pts.toLocaleString() + " pts";
+
+      document.getElementById("fullName").value = u.full_name || "";
+      document.getElementById("email").value = u.email || "";
+      document.getElementById("phone").value = u.phone || "";
+      document.getElementById("gender").value = u.gender || "";
+      document.getElementById("birthday").value = u.birthday || "";
+    }
+
+    async function loadProfile() {
+      if (window.location.protocol === "file:") {
+        const name = localStorage.getItem("wz_user") || "Member";
+        applyUserUI({
+          full_name: name,
+          email: localStorage.getItem("wz_email") || "member@example.com",
+          loyalty_points: parseInt(localStorage.getItem("wz_points") || "0", 10)
+        });
+        return;
+      }
+
+      try {
+        const res = await fetch("update_profile.php", { method: "GET" });
+        if (res.status === 401) {
+          window.location.href = "login.html";
+          return;
+        }
+        const data = await res.json();
+        if (data.ok && data.user) {
+          applyUserUI(data.user);
+          try {
+            localStorage.setItem("wz_user", data.user.full_name);
+            localStorage.setItem("wz_email", data.user.email);
+            localStorage.setItem("wz_points", String(data.user.loyalty_points ?? 0));
+          } catch (e) {}
+        } else {
+          setAlert(data.error || "Could not load your profile.", "error");
+        }
+      } catch (err) {
+        setAlert("Cannot reach update_profile.php. Make sure Apache & MySQL are running.", "error");
+      }
+    }
+    loadProfile();
+
+    // Password show/hide toggles
+    document.querySelectorAll(".pw-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.toggle);
+        const hidden = input.type === "password";
+        input.type = hidden ? "text" : "password";
+        btn.textContent = hidden ? "Hide" : "Show";
+      });
+    });
+
+    // Save profile
+    document.getElementById("profileForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      clearAlert();
+
+      const full_name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const gender = document.getElementById("gender").value;
+      const birthday = document.getElementById("birthday").value;
+      const current_password = document.getElementById("currentPassword").value;
+      const new_password = document.getElementById("newPassword").value;
+
+      if (!full_name || !/^[A-Za-z\s]+$/.test(full_name)) {
+        setAlert("Full name must contain letters and spaces only.", "error");
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setAlert("Please enter a valid email address.", "error");
+        return;
+      }
+      if (new_password) {
+        if (!current_password) {
+          setAlert("Please enter your current password to set a new password.", "error");
+          return;
+        }
+        if (!/^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{6,8}$/.test(new_password)) {
+          setAlert("New password must be 6–8 chars with 1 uppercase, 1 number, 1 special character, and no spaces.", "error");
+          return;
+        }
+      }
+
+      const saveBtn = document.getElementById("saveProfileBtn");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving...";
+
+      if (window.location.protocol === "file:") {
+        try {
+          localStorage.setItem("wz_user", full_name);
+          localStorage.setItem("wz_email", email);
+        } catch (err) {}
+        applyUserUI({ full_name, email, phone, gender, birthday, loyalty_points: parseInt(localStorage.getItem("wz_points") || "0", 10) });
+        setAlert("Preview updated locally (run via http://localhost/ to save to MySQL).", "success");
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Changes";
+        return;
+      }
+
+      try {
+        const res = await fetch("update_profile.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ full_name, email, phone, gender, birthday, current_password, new_password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          if (res.status === 401 && data.error && data.error.toLowerCase().includes("log in")) {
+            window.location.href = "login.html";
+            return;
+          }
+          setAlert(data.error || "Could not update profile.", "error");
+          return;
+        }
+
+        applyUserUI(data.user);
+        try {
+          localStorage.setItem("wz_user", data.user.full_name);
+          localStorage.setItem("wz_email", data.user.email);
+        } catch (err) {}
+        document.getElementById("currentPassword").value = "";
+        document.getElementById("newPassword").value = "";
+        setAlert(data.message || "Profile updated successfully.", "success");
+        showToast("Profile saved!");
+      } catch (err) {
+        setAlert("Cannot reach update_profile.php. Make sure Apache & MySQL are running.", "error");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Changes";
+      }
+    });
+
+    // Logout
+    document.getElementById("sidebarLogoutBtn").addEventListener("click", () => {
+      try {
+        if (window.location.protocol !== "file:") {
+          fetch("auth_logout.php", { method: "POST" }).catch(() => {});
+        }
+        localStorage.removeItem("wz_user");
+        localStorage.removeItem("wz_email");
+        localStorage.removeItem("wz_points");
+        localStorage.removeItem("wz_points_history");
+      } catch (e) {}
+      window.location.href = "index.html";
+    });
+
+    // Sidebar
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const sidebarPanel = document.getElementById("sidebarPanel");
+    function openSidebar() {
+      sidebarBackdrop.classList.add("open");
+      sidebarPanel.classList.add("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "false");
+      sidebarPanel.setAttribute("aria-hidden", "false");
+    }
+    function closeSidebar() {
+      sidebarBackdrop.classList.remove("open");
+      sidebarPanel.classList.remove("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "true");
+      sidebarPanel.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("moreBtn").addEventListener("click", openSidebar);
+    document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSidebar(); });
+  </script>
+</body>
+</html>

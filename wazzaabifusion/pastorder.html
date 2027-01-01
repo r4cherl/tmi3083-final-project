@@ -29,12 +29,13 @@
         <a href="index.html" class="nav-link">Home</a>
         <a href="menu.html" class="nav-link">Menu</a>
         <a href="preorder.html" class="nav-link">Pre-order</a>
-        <a href="pastorder.html" class="nav-link" style="color:var(--wasabi-dark);">Past Orders</a>
-        <a href="loyalpoints.html" class="nav-link">Loyalty</a>
+        <a href="reservation.html" class="nav-link">Reservations</a>
+        <a href="pastorder.html" class="nav-link" style="color:var(--wasabi-accent);">Past Orders</a>
+        <a href="loyalpoints.html" class="nav-link">Loyalty Points</a>
       </nav>
       <div class="header-right">
         <a href="index.html" class="login-link">
-          <span id="headerUser">JohnDoe67</span>
+          <span id="headerUser">Log in</span>
           <span class="avatar-circle">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z"/>
@@ -46,6 +47,7 @@
   </header>
 
   <div class="container">
+    <p class="hero-eyebrow" style="text-align: center; margin-top: 12px;">TMI3083 Final Project Prototype. Strictly For Educational Purpose Only.</p>
     <div class="page-head-row">
       <h1 class="page-main-title">Past Orders</h1>
       <a href="tray.html" id="trayBtn" class="tray-btn" style="text-decoration:none;" aria-label="Open tray">
@@ -174,23 +176,36 @@
       const userLabel = document.getElementById("headerUser") || document.getElementById("headerUserLabel");
       const authLink = userLabel ? userLabel.closest("a") : null;
       if (userLabel) userLabel.textContent = isMember ? wzUser : "Log in";
-      if (authLink) authLink.href = isMember ? "index.html" : "login.html";
+      if (authLink) authLink.href = isMember ? "loyalpoints.html" : "login.html";
+      if (isMember) {
+        document.querySelectorAll('a[href="index.html"].logo-link, a[href="index.html"].nav-link, a[href="index.html"].sidebar-item').forEach(a => {
+          a.href = "dashboard.html";
+        });
+      }
 
       const logoutBtn = document.getElementById("sidebarLogoutBtn");
       if (logoutBtn) {
         logoutBtn.addEventListener("click", () => {
-          try { localStorage.removeItem("wz_user"); } catch (e) {}
+          try {
+            if (window.location.protocol !== "file:") {
+              fetch("auth_logout.php", { method: "POST" }).catch(() => {});
+            }
+            localStorage.removeItem("wz_user");
+            localStorage.removeItem("wz_email");
+            localStorage.removeItem("wz_points");
+            localStorage.removeItem("wz_points_history");
+          } catch (e) {}
           window.location.href = "index.html";
         });
       }
     })();
 
 
-    const orders = [
-      { no: "0420", meta: "Dine in | Table 7 | 25 Nov 20:38 • RM50.60", pts: "700 Loyalty Points", img: "images/dragon-roll.jpg", items: [{ name: "Gepuk Fusion", qty: 2, price: 19.90 }, { name: "Teh Tarik", qty: 1, price: 5.90 }, { name: "Peppermint & Lemon Tea", qty: 1, price: 4.90 }] },
-      { no: "6767", meta: "Dine in | Table 7 | 25 Nov 20:38 • RM50.60", pts: "700 Loyalty Points", img: "images/wasabi-ramen.jpg", items: [{ name: "Gepuk Fusion", qty: 2, price: 19.90 }, { name: "Teh Tarik", qty: 1, price: 5.90 }, { name: "Peppermint & Lemon Tea", qty: 1, price: 4.90 }] },
-      { no: "6990", meta: "Dine in | Table 7 | 25 Nov 20:38 • RM50.60", pts: "700 Loyalty Points", img: "images/bento-box.jpg", items: [{ name: "Gepuk Fusion", qty: 2, price: 19.90 }, { name: "Teh Tarik", qty: 1, price: 5.90 }, { name: "Peppermint & Lemon Tea", qty: 1, price: 4.90 }] },
-      { no: "1234", meta: "Dine in | Table 7 | 25 Nov 20:38 • RM50.60", pts: "700 Loyalty Points", img: "images/sushi-platter.jpg", items: [{ name: "Gepuk Fusion", qty: 2, price: 19.90 }, { name: "Teh Tarik", qty: 1, price: 5.90 }, { name: "Peppermint & Lemon Tea", qty: 1, price: 4.90 }] }
+    let orders = [
+      { no: "0420", meta: "Dine in | Table 7 | 25 Nov 20:38 • RM50.60", pts: "700 Loyalty Points", img: "images/ayam_gepuk_fusion.jpeg", items: [{ id: 1, name: "Gepuk Fusion", qty: 2, price: 19.90, img: "images/ayam_gepuk_fusion.jpeg" }, { id: 62, name: "Teh Tarik Cold", qty: 1, price: 5.90, img: "images/teh_tarik_cold.jpeg" }, { id: 68, name: "Watermelon Lychee Juice", qty: 1, price: 4.90, img: "images/watermelon_lychee_juice.jpeg" }] },
+      { no: "6767", meta: "Takeaway | 21 Nov 19:15 • RM45.70", pts: "450 Loyalty Points", img: "images/lamb_shoulder_chop.jpeg", items: [{ id: 17, name: "Lamb Shoulder Chop", qty: 1, price: 32.90, img: "images/lamb_shoulder_chop.jpeg" }, { id: 28, name: "Cheesy Fries", qty: 1, price: 9.90, img: "images/cheesy_fries.jpeg" }] },
+      { no: "3812", meta: "Pre-order | 15 Nov 13:05 • RM39.70", pts: "390 Loyalty Points", img: "images/chicken_carbonara_pasta.jpeg", items: [{ id: 19, name: "Chicken Carbonara Pasta", qty: 1, price: 21.90, img: "images/chicken_carbonara_pasta.jpeg" }, { id: 29, name: "Deep Fried Wings", qty: 1, price: 14.90, img: "images/cheesy_fries.jpeg" }] },
+      { no: "1234", meta: "Dine in | Table 3 | 08 Nov 20:10 • RM46.70", pts: "460 Loyalty Points", img: "images/nasi_ulam_tilapia_goreng.jpeg", items: [{ id: 11, name: "Seafood Tom Yum", qty: 1, price: 24.90, img: "images/ayam_gepuk_fusion.jpeg" }, { id: 31, name: "Kangkung Belacan Bintulu", qty: 1, price: 11.90, img: "images/nasi_ulam_tilapia_goreng.jpeg" }, { id: 62, name: "Teh Tarik Cold", qty: 1, price: 5.90, img: "images/teh_tarik_cold.jpeg" }] }
     ];
 
     let tray = [];
@@ -241,7 +256,7 @@
       let added = 0;
       document.querySelectorAll("[data-chk]:checked").forEach(chk => {
         const it = activeOrder.items[Number(chk.dataset.chk)];
-        tray.push({ id: Date.now() + added, name: it.name, price: it.price, qty: it.qty, note: "Reorder #" + activeOrder.no });
+        tray.push({ id: it.id, name: it.name, price: it.price, qty: it.qty, img: it.img || activeOrder.img || "images/ayam_gepuk_fusion.jpeg", note: "Reorder #" + activeOrder.no });
         added++;
       });
       saveTray();
@@ -249,24 +264,7 @@
       showToast(`Added ${added} item(s) to tray`);
     });
 
-    document.getElementById("trayBtn").addEventListener("click", () => {
-      const body = document.getElementById("trayBody");
-      if (!tray.length) {
-        body.innerHTML = `<p style="text-align:center;color:#5C645E;padding:18px 0;">Your tray is empty.</p>`;
-      } else {
-        const total = tray.reduce((s, c) => s + c.price * c.qty, 0);
-        body.innerHTML = tray.map((c, idx) => `
-          <div class="cart-row">
-            <div>
-              <div style="font-weight:700;font-size:13.5px;color:#1F3A2E;">${c.name} × ${c.qty}</div>
-              <div style="font-size:11.5px;color:#5C645E;">RM${(c.price * c.qty).toFixed(2)}</div>
-            </div>
-            <button type="button" class="step-btn" onclick="tray.splice(${idx},1);saveTray();document.getElementById('trayBtn').click();">✕</button>
-          </div>
-        `).join("") + `<div class="cart-total"><span>Total</span><span>RM${total.toFixed(2)}</span></div><a href="preorder.html" class="btn-primary">Proceed to Pre-order</a>`;
-      }
-      document.getElementById("trayOverlay").classList.add("open");
-    });
+    // #trayBtn navigates directly to tray.html via its href
 
     document.getElementById("closeReorderBtn").addEventListener("click", () => document.getElementById("reorderOverlay").classList.remove("open"));
     document.getElementById("closeTrayBtn").addEventListener("click", () => document.getElementById("trayOverlay").classList.remove("open"));
@@ -274,11 +272,22 @@
 
     const sidebarBackdrop = document.getElementById("sidebarBackdrop");
     const sidebarPanel = document.getElementById("sidebarPanel");
-    function openSidebar() { sidebarBackdrop.classList.add("open"); sidebarPanel.classList.add("open"); }
-    function closeSidebar() { sidebarBackdrop.classList.remove("open"); sidebarPanel.classList.remove("open"); }
+    function openSidebar() {
+      sidebarBackdrop.classList.add("open");
+      sidebarPanel.classList.add("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "false");
+      sidebarPanel.setAttribute("aria-hidden", "false");
+    }
+    function closeSidebar() {
+      sidebarBackdrop.classList.remove("open");
+      sidebarPanel.classList.remove("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "true");
+      sidebarPanel.setAttribute("aria-hidden", "true");
+    }
     document.getElementById("moreBtn").addEventListener("click", openSidebar);
     document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
     sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSidebar(); });
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -289,7 +298,53 @@
     }
 
     saveTray();
-    renderOrders();
+    async function loadOrdersFromDb() {
+      if (window.location.protocol === "file:" || !isMember) {
+        renderOrders();
+        return;
+      }
+      const grid = document.getElementById("ordersGrid");
+      if (grid) grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#5C645E;padding:30px 0;">Loading your orders...</p>`;
+      try {
+        const res = await fetch("get_orders.php");
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          renderOrders();
+          return;
+        }
+        const typeMap = { dine_in: "Dine in", takeaway: "Takeaway", pre_order: "Pre-order" };
+        orders = (data.orders || []).map(o => {
+          const dt = o.created_at ? new Date(o.created_at.replace(" ", "T")) : null;
+          const dateStr = dt && !isNaN(dt)
+            ? dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short" }) + " " + dt.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false })
+            : (o.created_at || "");
+          const modeLabel = typeMap[o.order_type] || o.order_type;
+          const tablePart = o.table_label ? ` | ${o.table_label}` : "";
+          const statusPart = o.order_status ? ` · ${o.order_status.charAt(0).toUpperCase() + o.order_status.slice(1)}` : "";
+          return {
+            no: o.order_no,
+            meta: `${modeLabel}${tablePart} | ${dateStr} • RM${Number(o.total).toFixed(2)}${statusPart}`,
+            pts: `${Number(o.points_earned) || 0} Loyalty Points`,
+            img: "images/ayam_gepuk_fusion.jpeg",
+            items: (o.items || []).map(it => ({
+              id: Number(it.item_id),
+              name: it.item_name,
+              qty: Number(it.quantity) || 1,
+              price: Number(it.unit_price) || 0,
+              img: "images/ayam_gepuk_fusion.jpeg"
+            }))
+          };
+        });
+        if (!orders.length && grid) {
+          grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#5C645E;padding:30px 0;">You haven't placed any orders yet. <a href="menu.html" class="link-accent">Browse the menu</a> to start!</p>`;
+          return;
+        }
+        renderOrders();
+      } catch (err) {
+        if (grid) grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#5C645E;padding:30px 0;">Could not load orders from database. Make sure Apache &amp; MySQL are running.</p>`;
+      }
+    }
+    loadOrdersFromDb();
   </script>
 </body>
 </html>

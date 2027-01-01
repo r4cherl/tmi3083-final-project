@@ -84,8 +84,9 @@ button, input, select { font-family: inherit; }
   transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 .more-btn:hover {
-  background: var(--bg-band);
-  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
   transform: scale(1.06);
 }
 .logo-link {
@@ -1289,11 +1290,33 @@ button, input, select { font-family: inherit; }
 .tray-pill-ctrl {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   background: var(--bg-band);
   border: 1px solid var(--border);
   border-radius: 9999px;
   padding: 4px 10px;
+}
+.tray-qty {
+  min-width: 18px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wasabi-dark);
+}
+.clear-tray-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--danger);
+  border-radius: 9999px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.clear-tray-btn:hover {
+  background: #FFF1EF;
+  border-color: #F3C4BE;
 }
 .tray-icon-btn {
   background: transparent;
@@ -1950,10 +1973,14 @@ button, input, select { font-family: inherit; }
   transition: color 0.18s, border-color 0.18s;
 }
 .cat-tab.active {
-  font-size: 21px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--wasabi-dark);
   border-bottom-color: var(--wasabi-accent);
+}
+.cat-tabs.is-searching .cat-tab.active {
+  opacity: 0.45;
+  border-bottom-color: transparent;
 }
 .product-grid {
   display: grid;
@@ -2427,5 +2454,136 @@ button, input, select { font-family: inherit; }
     flex: 1 1 260px;
     max-width: 380px;
     margin: 0 auto;
+  }
+}
+
+/* UI/UX Fixes: Header Tray Pill, Loading State & Special Request Input */
+.header-tray-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.header-tray-pill:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+.header-tray-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: var(--wasabi-accent);
+  color: #101411;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.menu-loading {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--ink-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.desc-note-input {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #F4F5F1;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  resize: vertical;
+}
+.desc-note-input:focus {
+  outline: none;
+  border-color: var(--wasabi-dark);
+  background: #FFFFFF;
+}
+
+/* 17. Modal Dialog (Forgot Password & Reusable Popups) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(16, 20, 17, 0.52);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-overlay.open {
+  display: flex;
+}
+.modal-box {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px 24px 24px;
+  box-shadow: var(--shadow-md);
+  animation: popSuccess 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.modal-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--wasabi-dark);
+}
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.modal-close:hover {
+  background: var(--bg-band);
+  color: var(--wasabi-dark);
+}
+
+/* 18. Two-Column Form Row (Reservation & Responsive Forms) */
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 560px) {
+  .form-row-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 }

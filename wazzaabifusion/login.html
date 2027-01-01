@@ -49,6 +49,10 @@
     <img src="images/login_page.jpg" alt="Wazzaabi Fusion signature sushi platter" />
   </div>
 
+  <div class="container">
+    <p class="hero-eyebrow" style="text-align: center;">TMI3083 Final Project Prototype. Strictly For Educational Purpose Only.</p>
+  </div>
+
   <main class="auth-wrap">
     <div class="auth-card">
       <h1 class="auth-main-title">Login or Sign Up</h1>
@@ -65,7 +69,10 @@
             <label for="loginPassword">Password</label>
             <a href="#" class="forgot-link" id="forgotLink">Forgot Password?</a>
           </div>
-          <input type="password" id="loginPassword" class="input" placeholder="Enter password" required />
+          <div style="position:relative;">
+            <input type="password" id="loginPassword" class="input" placeholder="Enter password" style="padding-right:58px;" required />
+            <button type="button" id="toggleLoginPw" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:12px;font-weight:700;color:#355E49;cursor:pointer;">Show</button>
+          </div>
         </div>
 
         <button type="submit" class="btn-primary" style="margin-top:8px;">Login</button>
@@ -111,14 +118,25 @@
       <span>Reservation</span>
     </a>
 
-    <hr class="sidebar-divider" />
-
-    <p class="sidebar-section-label">Others</p>
-    <button type="button" class="sidebar-item" data-side="Settings">
-      <span class="sidebar-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-      <span>Settings</span>
-    </button>
   </aside>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgotOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle" aria-hidden="true">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head">
+        <h3 id="forgotModalTitle" class="modal-title">Reset Password</h3>
+        <button type="button" id="closeForgotBtn" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <p style="font-size:13.5px;color:#5C645E;margin:0 0 14px;">Enter your registered email and we'll generate a temporary password for your account.</p>
+      <form id="forgotForm">
+        <div class="field">
+          <label for="forgotEmail">Email</label>
+          <input type="email" id="forgotEmail" class="input" placeholder="you@example.com" required />
+        </div>
+        <button type="submit" id="forgotSubmitBtn" class="btn-primary" style="margin-top:6px;">Send Temporary Password</button>
+      </form>
+    </div>
+  </div>
 
   <div id="toast" class="toast"></div>
 
@@ -140,11 +158,10 @@
     document.getElementById("moreBtn").addEventListener("click", openSidebar);
     document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
     sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSidebar(); });
     document.querySelectorAll(".sidebar-item").forEach(item => {
       item.addEventListener("click", () => {
-        const name = item.dataset.side;
         closeSidebar();
-        if (name === "Settings") showToast("Settings coming soon");
       });
     });
 
@@ -156,9 +173,60 @@
       showToast._t = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
+    const toggleLoginPw = document.getElementById("toggleLoginPw");
+    const loginPwInput = document.getElementById("loginPassword");
+    if (toggleLoginPw && loginPwInput) {
+      toggleLoginPw.addEventListener("click", () => {
+        const show = loginPwInput.type === "password";
+        loginPwInput.type = show ? "text" : "password";
+        toggleLoginPw.textContent = show ? "Hide" : "Show";
+      });
+    }
+
+    const forgotOverlay = document.getElementById("forgotOverlay");
+    const forgotEmailInput = document.getElementById("forgotEmail");
+    function closeForgotModal() {
+      forgotOverlay.classList.remove("open");
+      forgotOverlay.setAttribute("aria-hidden", "true");
+    }
     document.getElementById("forgotLink").addEventListener("click", e => {
       e.preventDefault();
-      showToast("Password reset will connect to your PHP backend.");
+      forgotEmailInput.value = document.getElementById("loginEmail").value.trim();
+      forgotOverlay.classList.add("open");
+      forgotOverlay.setAttribute("aria-hidden", "false");
+    });
+    document.getElementById("closeForgotBtn").addEventListener("click", closeForgotModal);
+    forgotOverlay.addEventListener("click", e => { if (e.target === forgotOverlay) closeForgotModal(); });
+    document.getElementById("forgotForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const email = forgotEmailInput.value.trim().toLowerCase();
+      const btn = document.getElementById("forgotSubmitBtn");
+      if (window.location.protocol === "file:") {
+        showToast("Password reset requires Apache & MySQL (http://localhost/...).");
+        closeForgotModal();
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      try {
+        const res = await fetch("forgot_password.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          showToast(data.message || "Temporary password sent.");
+          closeForgotModal();
+        } else {
+          showToast(data.error || "Could not reset password.");
+        }
+      } catch (err) {
+        showToast("Cannot reach forgot_password.php. Make sure Apache & MySQL are running.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Temporary Password";
+      }
     });
 
     document.querySelectorAll("[data-fill-email]").forEach(btn => {
@@ -202,7 +270,11 @@
         }
         showToast(data.error || "Invalid email or password.");
       } catch (err) {
-        // Fallback when opened without PHP server (local HTML preview)
+        if (window.location.protocol !== "file:") {
+          showToast("Cannot reach auth_login.php. Make sure Apache & MySQL are running.");
+          return;
+        }
+        // Fallback only when opened directly as a local file:// preview
         let accounts = {};
         try { accounts = JSON.parse(localStorage.getItem("wz_accounts") || "{}"); } catch (e2) {}
         const match = accounts[email] || DEMO_ACCOUNTS[email];

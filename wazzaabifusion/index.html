@@ -43,6 +43,10 @@
       </nav>
 
       <div class="header-right">
+        <a href="tray.html" class="header-tray-pill" aria-label="View your tray">
+          <span>Tray</span>
+          <span class="header-tray-badge" id="headerTrayBadge">0</span>
+        </a>
         <a href="login.html" class="login-link">
           <span>Log in</span>
           <span class="avatar-circle">
@@ -57,6 +61,7 @@
 
   <section id="featured" class="featured-section">
     <div class="container">
+      <p class="hero-eyebrow" style="text-align: center;">TMI3083 Final Project Prototype. Strictly For Educational Purpose Only.</p><br>
       <div class="hero-top">
         <div>
           <p class="hero-eyebrow">Western-Asian Inspired Fusion · Handcrafted From Our Kitchen.</p>
@@ -185,16 +190,16 @@
 
     const slides = [
       [
-        { label: "Most ordered today", title: "Ayam Gepuk Fusion", price: "RM 19.90", img: "images/ayam_gepuk_fusion.jpeg", desc: "Crispy smashed fried chicken served with a bold, fiery sambal infused with a creative modern twist." },
-        { label: "Wazzaabi's signature", title: "Lamb Shoulder Chop", price: "RM 42.90", img: "images/lamb_shoulder_chop.jpeg", desc: "Tender, juicy grilled lamb shoulder marinated in savory herbs and spices for a smoky, rich finish." }
+        { id: 1, numPrice: 19.90, label: "Most ordered today", title: "Gepuk Fusion", price: "RM 19.90", img: "images/ayam_gepuk_fusion.jpeg", desc: "Crispy smashed fried chicken served with a bold, fiery sambal infused with a creative modern twist." },
+        { id: 17, numPrice: 42.90, label: "Wazzaabi's signature", title: "Lamb Shoulder Chop", price: "RM 42.90", img: "images/lamb_shoulder_chop.jpeg", desc: "Tender, juicy grilled lamb shoulder marinated in savory herbs and spices for a smoky, rich finish." }
       ],
       [
-        { label: "Chef's selection", title: "Chicken Carbonara Pasta", price: "RM 19.90", img: "images/chicken_carbonara_pasta.jpeg", desc: "Pasta coated in a velvety, creamy cheese sauce, topped with savory chicken bites and black pepper." },
-        { label: "Best for takeaway", title: "Chicken Chop Fried Rice", price: "RM 21.90", img: "images/chicken_chop_fried_rice.jpeg", desc: "Wok-tossed fragrant fried rice paired with a golden, crispy fried chicken chop and savory gravy." }
+        { id: 19, numPrice: 19.90, label: "Chef's selection", title: "Chicken Carbonara Pasta", price: "RM 19.90", img: "images/chicken_carbonara_pasta.jpeg", desc: "Pasta coated in a velvety, creamy cheese sauce, topped with savory chicken bites and black pepper." },
+        { id: 7, numPrice: 21.90, label: "Best for takeaway", title: "Chicken Chop Fried Rice", price: "RM 21.90", img: "images/chicken_chop_fried_rice.jpeg", desc: "Wok-tossed fragrant fried rice paired with a golden, crispy fried chicken chop and savory gravy." }
       ],
       [
-        { label: "Limited this week", title: "Montou Buns Kaya", price: "RM 9.90", img: "images/montou_buns_kaya.jpeg", desc: "Soft, pillowy steamed mantou buns served warm with a rich, sweet coconut egg jam (kaya)." },
-        { label: "Warm comfort bowl", title: "Spicy Tom Yum Twirl Pasta", price: "RM 21.90", img: "images/spicy_tomyum_twirl_pasta.jpeg", desc: "Spiral pasta tossed in a zesty, fiery Tom Yum cream sauce packed with aromatic lemongrass and lime." }
+        { id: 26, numPrice: 9.90, label: "Limited this week", title: "Mantou Buns Kaya", price: "RM 9.90", img: "images/montou_buns_kaya.jpeg", desc: "Soft, pillowy steamed mantou buns served warm with a rich, sweet coconut egg jam (kaya)." },
+        { id: 22, numPrice: 21.90, label: "Warm comfort bowl", title: "Spicy Tom Yum Twirl Pasta", price: "RM 21.90", img: "images/spicy_tomyum_twirl_pasta.jpeg", desc: "Spiral pasta tossed in a zesty, fiery Tom Yum cream sauce packed with aromatic lemongrass and lime." }
       ]
     ];
 
@@ -226,7 +231,7 @@
           <h2 class="featured-heading">${item.label}</h2>
           <div class="featured-media">
             <img src="${item.img}" alt="${item.title}" />
-            <button type="button" class="order-pill" onclick="orderItem('${item.title}')">Order Now</button>
+            <button type="button" class="order-pill" data-order-id="${item.id}">Order Now</button>
           </div>
           <div class="featured-caption">
             <div class="featured-caption-row">
@@ -244,13 +249,28 @@
         grid.classList.add("slide-anim");
       }
 
+      grid.querySelectorAll(".order-pill[data-order-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = slides[idx].find(s => s.id === Number(btn.dataset.orderId));
+          if (item) orderItem(item.id, item.title, item.numPrice, item.img);
+        });
+      });
+
       document.getElementById("carouselDots").innerHTML = slides.map((_, i) => `
         <button type="button" class="dot-btn ${i === idx ? "active" : ""}" aria-label="Slide ${i + 1}" onclick="idx=${i};render(true);resetAutoSlide();"></button>
       `).join("");
     }
 
-    function orderItem(title) {
-      showToast(`Added ${title} to cart`);
+    function orderItem(id, title, price, img) {
+      let cart = [];
+      try { cart = JSON.parse(localStorage.getItem("wz_cart") || "[]"); } catch (e) { cart = []; }
+      if (!Array.isArray(cart)) cart = [];
+      const existing = cart.find(c => Number(c.id) === Number(id) && !c.note);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: Number(id), name: title, price: Number(price), qty: 1, note: "", img });
+      try { localStorage.setItem("wz_cart", JSON.stringify(cart));
+        if (typeof syncHeaderTrayBadge === "function") syncHeaderTrayBadge(); } catch (e) {}
+      showToast(`Added ${title} to your tray`);
     }
 
     document.getElementById("prevSlide").addEventListener("click", () => { idx = (idx - 1 + slides.length) % slides.length; render(true); resetAutoSlide(); });
@@ -273,6 +293,7 @@
     document.getElementById("moreBtn").addEventListener("click", openSidebar);
     document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
     sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSidebar(); });
     document.querySelectorAll(".sidebar-item").forEach(item => {
       item.addEventListener("click", () => {
         const name = item.dataset.side;
@@ -315,6 +336,17 @@
 
     render();
     startAutoSlide();
+  
+    function syncHeaderTrayBadge() {
+      const el = document.getElementById("headerTrayBadge");
+      if (!el) return;
+      try {
+        const c = JSON.parse(localStorage.getItem("wz_cart") || "[]");
+        el.textContent = c.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+      } catch (e) { el.textContent = "0"; }
+    }
+    syncHeaderTrayBadge();
+    window.addEventListener("storage", syncHeaderTrayBadge);
   </script>
 </body>
 </html>

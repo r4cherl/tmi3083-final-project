@@ -30,6 +30,7 @@
         <a href="menu.html" class="nav-link">Menu</a>
         <a href="preorder.html" class="nav-link">Pre-order</a>
         <a href="reservation.html" class="nav-link">Reservation</a>
+        <a href="loyalpoints.html" class="nav-link member-only" style="display:none;">Loyalty Points</a>
         <a href="tray.html" class="nav-link" style="color:var(--wasabi-accent);">Your Tray</a>
       </nav>
       <div class="header-right">
@@ -46,6 +47,7 @@
   </header>
 
   <div class="container">
+    <p class="hero-eyebrow" style="text-align: center; margin-top: 12px;">TMI3083 Final Project Prototype. Strictly For Educational Purpose Only.</p>
     <div class="page-head-row" style="padding-bottom:8px;">
       <h1 class="page-main-title">Your Tray</h1>
     </div>
@@ -62,7 +64,10 @@
       <div class="tray-card">
         <div id="trayItemsList"></div>
         <div class="tray-footer-row">
-          <a href="menu.html" id="addMoreItemsLink" class="tray-add-more">+ Add more items</a>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <a href="menu.html" id="addMoreItemsLink" class="tray-add-more">+ Add more items</a>
+            <button type="button" id="clearTrayBtn" class="clear-tray-btn">Clear tray</button>
+          </div>
           <span id="tableSelectionWrap"><span id="tableText" style="color:var(--ink-muted);">Table No. 01</span> &nbsp;<button type="button" id="changeTableBtn" class="mode-change-btn">Change</button></span>
           <span id="takeawayLabel" style="display:none;color:var(--ink-muted);font-weight:600;">Takeaway</span>
         </div>
@@ -206,12 +211,25 @@
       const userLabel = document.getElementById("headerUser") || document.getElementById("headerUserLabel");
       const authLink = userLabel ? userLabel.closest("a") : null;
       if (userLabel) userLabel.textContent = isMember ? wzUser : "Log in";
-      if (authLink) authLink.href = isMember ? "index.html" : "login.html";
+      if (authLink) authLink.href = isMember ? "loyalpoints.html" : "login.html";
+      if (isMember) {
+        document.querySelectorAll('a[href="index.html"].logo-link, a[href="index.html"].nav-link, a[href="index.html"].sidebar-item').forEach(a => {
+          a.href = "dashboard.html";
+        });
+      }
 
       const logoutBtn = document.getElementById("sidebarLogoutBtn");
       if (logoutBtn) {
         logoutBtn.addEventListener("click", () => {
-          try { localStorage.removeItem("wz_user"); } catch (e) {}
+          try {
+            if (window.location.protocol !== "file:") {
+              fetch("auth_logout.php", { method: "POST" }).catch(() => {});
+            }
+            localStorage.removeItem("wz_user");
+            localStorage.removeItem("wz_email");
+            localStorage.removeItem("wz_points");
+            localStorage.removeItem("wz_points_history");
+          } catch (e) {}
           window.location.href = "index.html";
         });
       }
@@ -219,18 +237,18 @@
 
 
     const imgMap = {
-      "Gepuk Fusion": "images/dragon-roll.jpg",
-      "Teh Tarik": "images/bento-box.jpg",
-      "Peppermint & Lemon Tea": "images/sushi-platter.jpg",
-      "Wagyu Burger": "images/dragon-roll.jpg",
-      "Cheesy Fries": "images/bento-box.jpg",
-      "Kangkung Belacan": "images/wasabi-ramen.jpg"
+      "Gepuk Fusion": "images/ayam_gepuk_fusion.jpeg",
+      "Teh Tarik": "images/teh_tarik_cold.jpeg",
+      "Peppermint & Lemon Tea": "images/watermelon_lychee_juice.jpeg",
+      "Deep Fried Wings": "images/cheesy_fries.jpeg",
+      "Cheesy Fries": "images/cheesy_fries.jpeg",
+      "Kangkung Belacan Bintulu": "images/nasi_ulam_tilapia_goreng.jpeg"
     };
 
     const popularItems = [
-      { id: 201, name: "Wagyu Burger", price: 24.90, img: "images/dragon-roll.jpg" },
-      { id: 202, name: "Cheesy Fries", price: 11.90, img: "images/bento-box.jpg" },
-      { id: 203, name: "Kangkung Belacan", price: 13.50, img: "images/wasabi-ramen.jpg" }
+      { id: 29, name: "Deep Fried Wings", price: 14.90, img: "images/cheesy_fries.jpeg" },
+      { id: 28, name: "Cheesy Fries", price: 9.90, img: "images/cheesy_fries.jpeg" },
+      { id: 31, name: "Kangkung Belacan Bintulu", price: 11.90, img: "images/nasi_ulam_tilapia_goreng.jpeg" }
     ];
 
     let tray = [];
@@ -259,6 +277,7 @@
               <div class="tray-item-actions">
                 <div class="tray-pill-ctrl">
                   <button type="button" class="tray-icon-btn" data-dec="${i}" aria-label="Remove one">${it.qty > 1 ? "−" : "🗑"}</button>
+                  <span class="tray-qty" aria-live="polite">${it.qty}</span>
                   <button type="button" class="tray-icon-btn" data-inc="${i}" aria-label="Add one">+</button>
                 </div>
                 <span class="tray-item-price">RM${(it.price * it.qty).toFixed(2)}</span>
@@ -413,11 +432,32 @@
 
     const sidebarBackdrop = document.getElementById("sidebarBackdrop");
     const sidebarPanel = document.getElementById("sidebarPanel");
-    function openSidebar() { sidebarBackdrop.classList.add("open"); sidebarPanel.classList.add("open"); }
-    function closeSidebar() { sidebarBackdrop.classList.remove("open"); sidebarPanel.classList.remove("open"); }
+    function openSidebar() {
+      sidebarBackdrop.classList.add("open");
+      sidebarPanel.classList.add("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "false");
+      sidebarPanel.setAttribute("aria-hidden", "false");
+    }
+    function closeSidebar() {
+      sidebarBackdrop.classList.remove("open");
+      sidebarPanel.classList.remove("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "true");
+      sidebarPanel.setAttribute("aria-hidden", "true");
+    }
+    const clearTrayBtn = document.getElementById("clearTrayBtn");
+    if (clearTrayBtn) {
+      clearTrayBtn.addEventListener("click", () => {
+        if (!tray.length) return;
+        tray = [];
+        saveTray();
+        renderTray();
+        showToast("Tray cleared");
+      });
+    }
     document.getElementById("moreBtn").addEventListener("click", openSidebar);
     document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
     sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSidebar(); });
 
     function showToast(msg) {
       const t = document.getElementById("toast");

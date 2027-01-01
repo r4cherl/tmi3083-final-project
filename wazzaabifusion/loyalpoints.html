@@ -27,14 +27,14 @@
       </div>
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="menu.html" class="nav-link" style="">Menu</a>
+        <a href="menu.html" class="nav-link">Menu</a>
         <a href="preorder.html" class="nav-link">Pre-order</a>
         <a href="reservation.html" class="nav-link">Reservations</a>
-        <a href="loyalpoints.html" class="nav-link" style="color:var(--wasabi-accent);">Loyalty</a>
+        <a href="loyalpoints.html" class="nav-link" style="color:var(--wasabi-accent);">Loyalty Points</a>
       </nav>
       <div class="header-right">
         <a href="index.html" class="login-link">
-          <span id="headerUser">JohnDoe67</span>
+          <span id="headerUser">Log in</span>
           <span class="avatar-circle">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z"/>
@@ -46,6 +46,7 @@
   </header>
 
   <div class="container">
+    <p class="hero-eyebrow" style="text-align: center; margin-top: 12px;">TMI3083 Final Project Prototype. Strictly For Educational Purpose Only.</p>
     <div class="page-head-row">
       <h1 class="page-main-title">Loyalty Points</h1>
     </div>
@@ -166,12 +167,25 @@
       const userLabel = document.getElementById("headerUser") || document.getElementById("headerUserLabel");
       const authLink = userLabel ? userLabel.closest("a") : null;
       if (userLabel) userLabel.textContent = isMember ? wzUser : "Log in";
-      if (authLink) authLink.href = isMember ? "index.html" : "login.html";
+      if (authLink) authLink.href = isMember ? "loyalpoints.html" : "login.html";
+      if (isMember) {
+        document.querySelectorAll('a[href="index.html"].logo-link, a[href="index.html"].nav-link, a[href="index.html"].sidebar-item').forEach(a => {
+          a.href = "dashboard.html";
+        });
+      }
 
       const logoutBtn = document.getElementById("sidebarLogoutBtn");
       if (logoutBtn) {
         logoutBtn.addEventListener("click", () => {
-          try { localStorage.removeItem("wz_user"); } catch (e) {}
+          try {
+            if (window.location.protocol !== "file:") {
+              fetch("auth_logout.php", { method: "POST" }).catch(() => {});
+            }
+            localStorage.removeItem("wz_user");
+            localStorage.removeItem("wz_email");
+            localStorage.removeItem("wz_points");
+            localStorage.removeItem("wz_points_history");
+          } catch (e) {}
           window.location.href = "index.html";
         });
       }
@@ -184,23 +198,29 @@
       if (!isNaN(saved)) points = saved;
     } catch (e) {}
 
-    const historyData = [
-      { label: "Points added", date: "25 Nov 2026, 20:39 pm", delta: "+700", type: "pos" },
-      { label: "Points added", date: "11 Nov 2026, 19:21 pm", delta: "+1100", type: "pos" },
-      { label: "Redeem Successful", date: "11 Nov 2026, 19:21 pm", delta: "", type: "ok" },
-      { label: "Redeem Successful", date: "11 Nov 2026, 19:21 pm", delta: "-600", type: "neg" },
-      { label: "Redeem Unsuccessful", date: "11 Nov 2026, 19:21 pm", delta: "", type: "fail" },
-      { label: "Points added", date: "03 Nov 2026, 13:12 pm", delta: "+450", type: "pos" },
-      { label: "Redeem Successful", date: "29 Oct 2026, 19:45 pm", delta: "-200", type: "neg" }
+    const defaultHistory = [
+      { label: "Points added", date: "25 Nov 2026, 20:39", delta: "+700", type: "pos" },
+      { label: "Points added", date: "11 Nov 2026, 19:21", delta: "+1100", type: "pos" },
+      { label: "Redeem Successful", date: "11 Nov 2026, 19:21", delta: "", type: "ok" },
+      { label: "Redeem Successful", date: "11 Nov 2026, 19:21", delta: "-600", type: "neg" },
+      { label: "Redeem Unsuccessful", date: "11 Nov 2026, 19:21", delta: "", type: "fail" },
+      { label: "Points added", date: "03 Nov 2026, 13:12", delta: "+450", type: "pos" },
+      { label: "Redeem Successful", date: "29 Oct 2026, 19:45", delta: "-200", type: "neg" }
     ];
+    let historyData = defaultHistory;
+    try {
+      const savedHist = JSON.parse(localStorage.getItem("wz_points_history") || "null");
+      if (Array.isArray(savedHist) && savedHist.length) historyData = savedHist;
+    } catch (e) {}
 
-    const rewards = [
-      { name: "Wagyu Burger", pts: 1500, img: "images/bento-box.jpg" },
+    // Matches loyalty_rewards & menu_items in fusion_db.sql
+    let rewards = [
+      { name: "Free Teh Tarik", pts: 300, img: "images/bento-box.jpg" },
+      { name: "RM5 Discount", pts: 500, img: "images/dragon-roll.jpg" },
+      { name: "Free Side Dish", pts: 800, img: "images/wasabi-ramen.jpg" },
       { name: "French Fries", pts: 600, img: "images/dragon-roll.jpg" },
       { name: "Cheesy Fries", pts: 750, img: "images/wasabi-ramen.jpg" },
-      { name: "Deep Fried Wings", pts: 950, img: "images/sushi-platter.jpg" },
-      { name: "Omelette", pts: 500, img: "images/dragon-roll.jpg" },
-      { name: "Matcha Dessert", pts: 250, img: "images/sushi-platter.jpg" }
+      { name: "Deep Fried Wings", pts: 950, img: "images/sushi-platter.jpg" }
     ];
 
     let showAllHistory = false;
@@ -243,17 +263,18 @@
           }
           points -= rw.pts;
           historyData.unshift({
-            label: "Redeem Successful",
+            label: "Redeem Successful · " + rw.name,
             date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + ", now",
             delta: "-" + rw.pts,
             type: "neg"
           });
+          try { localStorage.setItem("wz_points_history", JSON.stringify(historyData)); } catch (e) {}
           renderPoints();
           renderHistory();
           showToast(`Redeemed ${rw.name} (-${rw.pts} pts)`);
         });
       });
-      document.getElementById("rewardDots").innerHTML = [0].map(i => `<span class="dot-btn ${i===0 && !showAllRewards ? "active" : ""}"></span>`).join("");
+      document.getElementById("rewardDots").innerHTML = [0, 1].map(i => `<span class="dot-btn ${(i === 0 && !showAllRewards) || (i === 1 && showAllRewards) ? "active" : ""}"></span>`).join("");
       document.getElementById("viewAllRewardsBtn").textContent = showAllRewards ? "Show less" : "View all >";
     }
 
@@ -262,11 +283,22 @@
 
     const sidebarBackdrop = document.getElementById("sidebarBackdrop");
     const sidebarPanel = document.getElementById("sidebarPanel");
-    function openSidebar() { sidebarBackdrop.classList.add("open"); sidebarPanel.classList.add("open"); }
-    function closeSidebar() { sidebarBackdrop.classList.remove("open"); sidebarPanel.classList.remove("open"); }
+    function openSidebar() {
+      sidebarBackdrop.classList.add("open");
+      sidebarPanel.classList.add("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "false");
+      sidebarPanel.setAttribute("aria-hidden", "false");
+    }
+    function closeSidebar() {
+      sidebarBackdrop.classList.remove("open");
+      sidebarPanel.classList.remove("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "true");
+      sidebarPanel.setAttribute("aria-hidden", "true");
+    }
     document.getElementById("moreBtn").addEventListener("click", openSidebar);
     document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
     sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSidebar(); });
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -276,9 +308,55 @@
       showToast._t = setTimeout(() => t.classList.remove("show"), 2400);
     }
 
-    renderPoints();
-    renderHistory();
-    renderRewards();
+    async function loadLoyaltyFromDb() {
+      if (window.location.protocol === "file:") {
+        renderPoints();
+        renderHistory();
+        renderRewards();
+        return;
+      }
+      try {
+        const res = await fetch("get_loyalty.php");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (data.ok) {
+          if (Array.isArray(data.rewards) && data.rewards.length) {
+            const rewardImgs = {
+              "Free Teh Tarik": "images/teh_tarik_cold.jpeg",
+              "RM5 Discount": "images/ayam_gepuk_fusion.jpeg",
+              "Free Side Dish": "images/cheesy_fries.jpeg"
+            };
+            rewards = data.rewards.map(r => ({
+              reward_id: r.reward_id,
+              name: r.name,
+              pts: Number(r.points_required) || 0,
+              img: rewardImgs[r.name] || "images/ayam_gepuk_fusion.jpeg"
+            }));
+          }
+          if (data.logged_in) {
+            points = Number(data.loyalty_points) || 0;
+            historyData = (data.history || []).map(h => {
+              const dt = h.created_at ? new Date(h.created_at.replace(" ", "T")) : null;
+              const dateStr = dt && !isNaN(dt)
+                ? dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + ", " + dt.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false })
+                : (h.created_at || "");
+              return {
+                label: h.label,
+                date: dateStr,
+                delta: h.delta,
+                type: h.type
+              };
+            });
+          }
+        }
+      } catch (err) {
+        console.error("Failed to load loyalty data:", err);
+      }
+      renderPoints();
+      renderHistory();
+      renderRewards();
+    }
+    loadLoyaltyFromDb();
   </script>
 </body>
 </html>
