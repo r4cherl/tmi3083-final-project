@@ -31,6 +31,10 @@ if (!$member) {
 }
 
 $memberCode = 'MEM-' . str_pad($member['user_id'], 6, '0', STR_PAD_LEFT);
+
+// Retrieve checkout notification before displaying the dashboard.
+$orderMessage = $_SESSION['order_message'] ?? '';
+unset($_SESSION['order_message']);
 ?>
 
 <!DOCTYPE html>
@@ -48,12 +52,12 @@ $memberCode = 'MEM-' . str_pad($member['user_id'], 6, '0', STR_PAD_LEFT);
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f7f4ee;
-    color: #30251f;
+    background: #FAF7F2;
+    color: #1B1E1C;
 }
 
 header {
-    background: #30251f;
+    background: #003E39;
     color: white;
     padding: 20px;
 }
@@ -71,7 +75,7 @@ header {
 
 .brand small {
     display: block;
-    color: #d6c5b5;
+    color: #DCE8D4;
     font-size: 10px;
     margin-top: 4px;
     letter-spacing: 2px;
@@ -83,6 +87,22 @@ header {
     padding: 25px 18px 110px;
 }
 
+/* Order email notification */
+
+.order-notification {
+    background: #E8F1DF;
+    color: #285B35;
+    border: 1px solid #DCE5D9;
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Welcome section */
+
 .welcome {
     margin-bottom: 25px;
 }
@@ -90,16 +110,20 @@ header {
 .welcome h1 {
     font-size: 27px;
     margin: 0 0 8px;
+    color: #003E39;
 }
 
 .welcome p {
-    color: #81766e;
+    color: #707A73;
     margin: 0;
     font-size: 14px;
 }
 
+/* Membership card */
+
 .member-card {
-    background: #e8ddce;
+    background: #003E39;
+    color: white;
     padding: 23px;
     border-radius: 16px;
     margin-bottom: 18px;
@@ -109,7 +133,7 @@ header {
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1.5px;
-    color: #80634e;
+    color: #7FA842;
 }
 
 .member-id {
@@ -121,40 +145,47 @@ header {
 
 .member-status {
     display: inline-block;
-    background: #d3e9d5;
-    color: #28643a;
+    background: #E8F1DF;
+    color: #285B35;
     padding: 6px 12px;
     border-radius: 20px;
     font-size: 11px;
+    font-weight: bold;
 }
 
-.points-card, .account-card {
+/* Loyalty points and account */
+
+.points-card,
+.account-card {
     background: white;
+    border: 1px solid #E2E8DF;
     border-radius: 16px;
     padding: 22px;
     margin-bottom: 18px;
-    box-shadow: 0 3px 12px rgba(48,37,31,0.04);
+    box-shadow: 0 3px 12px rgba(0, 62, 57, 0.04);
 }
 
 .points-number {
     font-size: 36px;
     font-weight: bold;
     margin: 10px 0 4px;
+    color: #003E39;
 }
 
 .muted {
-    color: #8b8179;
+    color: #707A73;
     font-size: 13px;
 }
 
 .section-title {
     font-size: 17px;
     margin: 25px 0 13px;
+    color: #003E39;
 }
 
 .account-row {
     padding: 13px 0;
-    border-bottom: 1px solid #eee9e3;
+    border-bottom: 1px solid #E2E8DF;
 }
 
 .account-row:last-child {
@@ -162,7 +193,7 @@ header {
 }
 
 .account-label {
-    color: #8b8179;
+    color: #707A73;
     font-size: 11px;
     margin-bottom: 7px;
 }
@@ -176,8 +207,8 @@ header {
 .edit-link {
     display: block;
     text-align: center;
-    background: #e8ddce;
-    color: #30251f;
+    background: #EEF2E9;
+    color: #003E39;
     padding: 15px;
     border-radius: 10px;
     text-decoration: none;
@@ -185,9 +216,13 @@ header {
     margin-top: 12px;
 }
 
+.edit-link:hover {
+    background: #DCE8D4;
+}
+
 .menu-button {
     display: block;
-    background: #30251f;
+    background: #003E39;
     color: white;
     text-align: center;
     padding: 16px;
@@ -196,6 +231,12 @@ header {
     font-weight: bold;
     margin-top: 18px;
 }
+
+.menu-button:hover {
+    background: #002F2B;
+}
+
+/* Bottom navigation */
 
 .bottom-nav {
     position: fixed;
@@ -206,25 +247,31 @@ header {
     display: flex;
     justify-content: space-around;
     padding: 13px 5px;
-    box-shadow: 0 -3px 15px rgba(0,0,0,0.07);
+    box-shadow: 0 -3px 15px rgba(0, 50, 43, 0.07);
+    border-top: 1px solid #E2E8DF;
+    z-index: 100;
 }
 
 .bottom-nav a {
     text-decoration: none;
-    color: #81766e;
+    color: #707A73;
     font-size: 12px;
     text-align: center;
     padding: 5px;
 }
 
 .bottom-nav a.active {
-    color: #30251f;
+    color: #003E39;
     font-weight: bold;
 }
 
 @media (min-width: 700px) {
     .container {
         padding-top: 40px;
+    }
+
+    .bottom-nav {
+        display: none;
     }
 }
 </style>
@@ -242,6 +289,12 @@ header {
 </header>
 
 <main class="container">
+
+    <?php if ($orderMessage !== ''): ?>
+        <div class="order-notification">
+            <?= e($orderMessage) ?>
+        </div>
+    <?php endif; ?>
 
     <section class="welcome">
         <h1>Hello, <?= e($member['full_name']) ?>!</h1>

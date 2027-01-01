@@ -1,3 +1,6 @@
 config/config.php
 test_db.php
 logs/*.log
+# Private configuration
+config/email_config.php
+/vendor/

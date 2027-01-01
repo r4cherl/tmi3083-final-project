@@ -249,13 +249,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'DUMMY-' . $orderId
                 ]);
 
+                // Commit order and payment before attempting email.
                 $pdo->commit();
 
                 /*
-                 * Email is optional.
-                 * Checkout must still work when PHPMailer or email configuration
-                 * has not been installed on this computer.
+                 * Send the complete receipt by email.
+                 * Email failure must not undo a successfully saved order.
                  */
+                $emailSubject = 'Your Fusion Payment Receipt - ' . $receiptNo;
+                $emailSent = false;
+
                 $autoloadPath = __DIR__ . '/../vendor/autoload.php';
                 $emailConfigPath = __DIR__ . '/../config/email_config.php';
                 $emailFunctionPath = __DIR__ . '/../includes/email.php';
@@ -268,52 +271,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     try {
                         require_once $emailFunctionPath;
 
-                        if (function_exists('sendOrderConfirmationEmail')) {
-                            $emailSubject = 'Your Fusion Order Confirmation - ' . $receiptNo;
-
-                            $emailSent = sendOrderConfirmationEmail(
-                                $_SESSION['email'] ?? '',
-                                $_SESSION['full_name'] ?? 'Fusion Member',
-                                $receiptNo,
-                                (float) $freshTotal,
-                                $orderType === 'dine_in' ? 'Dine-in' : 'Takeaway'
+                        if (function_exists('sendOrderReceiptEmail')) {
+                            $emailSent = sendOrderReceiptEmail(
+                                $pdo,
+                                $orderId
                             );
-
-                            // Record the result when the notification table exists.
-                            $tableCheck = $pdo->query("
-                                SHOW TABLES LIKE 'email_notifications'
-                            ");
-
-                            if ($tableCheck->fetchColumn()) {
-                                $notificationStmt = $pdo->prepare("
-                                    INSERT INTO email_notifications (
-                                        user_id,
-                                        order_id,
-                                        subject,
-                                        status
-                                    ) VALUES (?, ?, ?, ?)
-                                ");
-
-                                $notificationStmt->execute([
-                                    $userId,
-                                    $orderId,
-                                    $emailSubject,
-                                    $emailSent ? 'sent' : 'failed'
-                                ]);
-                            }
+                        } else {
+                            error_log(
+                                'Fusion receipt email error: sendOrderReceiptEmail() was not found.'
+                            );
                         }
                     } catch (Throwable $emailError) {
-                        // Email setup or delivery errors must not affect the order.
                         error_log(
-                            'Fusion optional email error: ' . $emailError->getMessage()
+                            'Fusion receipt email error: ' . $emailError->getMessage()
                         );
                     }
+                } else {
+                    error_log(
+                        'Fusion receipt email unavailable: PHPMailer or email configuration is missing.'
+                    );
+                }
+
+                // Record the email result when the notification table exists.
+                try {
+                    $tableCheck = $pdo->query(
+                        "SHOW TABLES LIKE 'email_notifications'"
+                    );
+
+                    if ($tableCheck->fetchColumn()) {
+                        $notificationStmt = $pdo->prepare("
+                            INSERT INTO email_notifications (
+                                user_id,
+                                order_id,
+                                subject,
+                                status
+                            ) VALUES (?, ?, ?, ?)
+                        ");
+
+                        $notificationStmt->execute([
+                            $userId,
+                            $orderId,
+                            $emailSubject,
+                            $emailSent ? 'sent' : 'failed'
+                        ]);
+                    }
+                } catch (Throwable $notificationError) {
+                    error_log(
+                        'Fusion email notification logging error: ' .
+                        $notificationError->getMessage()
+                    );
                 }
 
                 // Clear cart only after the order has been saved.
                 unset($_SESSION['cart']);
 
-                header('Location: receipt.php?order_id=' . $orderId);
+                // Store the result message for the dashboard.
+                $_SESSION['order_message'] = $emailSent
+                    ? 'Your order was successful. The full receipt has been sent to your email.'
+                    : 'Your order was successful, but the receipt email could not be sent. Please contact the restaurant.';
+
+                // Redirect to dashboard instead of displaying receipt.php.
+                header('Location: ../members/dashboard.php');
                 exit;
 
             } catch (Throwable $e) {

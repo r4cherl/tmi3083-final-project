@@ -103,15 +103,15 @@ html {
 
 body {
     margin: 0;
-    background: #f7f4ee;
-    color: #30251f;
+    background: #FAF7F2;
+    color: #003E39;
     font-family: Arial, sans-serif;
 }
 
 /* Header */
 
 header {
-    background: #30251f;
+    background: #003E39;
     color: white;
     padding: 17px 20px;
 }
@@ -130,7 +130,7 @@ header {
 .brand small {
     display: block;
     font-size: 10px;
-    color: #d6c5b5;
+    color: #DCE8D4;
     letter-spacing: 2px;
     margin-top: 4px;
 }
@@ -149,7 +149,7 @@ h1 {
 }
 
 .subtitle {
-    color: #81766e;
+    color: #707A73;
     font-size: 14px;
     margin-bottom: 20px;
 }
@@ -159,7 +159,7 @@ h1 {
 .search-box {
     width: 100%;
     padding: 13px;
-    border: 1px solid #e4ddd4;
+    border: 1px solid #E2E8DF;
     border-radius: 10px;
     background: white;
     font-size: 14px;
@@ -168,7 +168,7 @@ h1 {
 }
 
 .search-box:focus {
-    border-color: #80634e;
+    border-color: #527A3A;
 }
 
 /* Main menu layout */
@@ -207,8 +207,8 @@ h1 {
     min-height: 58px;
     padding: 10px 5px;
 
-    background: #eee8df;
-    color: #55463c;
+    background: #EEF2E9;
+    color: #234A3F;
 
     border-radius: 8px;
     text-decoration: none;
@@ -222,7 +222,7 @@ h1 {
 
 .category-nav a:hover,
 .category-nav a.active {
-    background: #30251f;
+    background: #003E39;
     color: white;
 }
 
@@ -242,7 +242,7 @@ h1 {
     font-size: 19px;
     margin: 0 0 15px;
     padding-bottom: 10px;
-    border-bottom: 1px solid #dfd5ca;
+    border-bottom: 1px solid #DCE5D9;
 }
 
 /* Two-column food grid */
@@ -266,7 +266,7 @@ h1 {
     background: white;
     border-radius: 12px;
 
-    box-shadow: 0 3px 10px rgba(48,37,31,0.05);
+    box-shadow: 0 3px 10px rgba(0,62,57,0.06);
 }
 
 .product-info {
@@ -286,7 +286,7 @@ h1 {
 
 .product-description {
     font-size: 11px;
-    color: #81766e;
+    color: #707A73;
     line-height: 1.5;
     margin: 6px 0;
 }
@@ -294,7 +294,7 @@ h1 {
 .product-price {
     font-size: 14px;
     font-weight: bold;
-    color: #80634e;
+    color: #527A3A;
     margin-top: 10px;
 }
 
@@ -308,7 +308,7 @@ h1 {
     display: block;
     width: 100%;
 
-    background: #30251f;
+    background: #003E39;
     color: white;
 
     border: none;
@@ -324,7 +324,7 @@ h1 {
 }
 
 .add-button:hover {
-    background: #594336;
+    background: #002F2B;
 }
 
 .add-button:active {
@@ -335,15 +335,15 @@ h1 {
 
 .message {
     padding: 12px;
-    background: #e5f4e8;
-    color: #246b38;
+    background: #E8F1DF;
+    color: #285B35;
     border-radius: 8px;
     font-size: 13px;
     margin-bottom: 15px;
 }
 
 .empty-message {
-    color: #81766e;
+    color: #707A73;
     font-size: 13px;
     padding: 20px;
     text-align: center;
@@ -363,13 +363,13 @@ h1 {
     justify-content: space-around;
 
     padding: 12px 5px;
-    box-shadow: 0 -3px 15px rgba(0,0,0,0.07);
+    box-shadow: 0 -3px 15px rgba(0,50,43,0.07);
 
     z-index: 100;
 }
 
 .bottom-nav a {
-    color: #81766e;
+    color: #707A73;
     text-decoration: none;
     font-size: 12px;
     text-align: center;
@@ -377,7 +377,7 @@ h1 {
 }
 
 .bottom-nav a.active {
-    color: #30251f;
+    color: #003E39;
     font-weight: bold;
 }
 

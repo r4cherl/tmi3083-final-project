@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../includes/security.php';
 require_once __DIR__ . '/../includes/validation.php';
@@ -142,142 +141,167 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <title>Edit Profile | Fusion by Wazzaabi</title>
 
+
 <style>
-* {
-    box-sizing: border-box;
-}
+    * {
+        box-sizing: border-box;
+    }
 
-body {
-    margin: 0;
-    background: #f7f4ee;
-    color: #30251f;
-    font-family: Arial, sans-serif;
-}
+    body {
+        margin: 0;
+        background: #FAF7F2;
+        color: #1B1E1C;
+        font-family: Arial, sans-serif;
+    }
 
-header {
-    background: #30251f;
-    color: white;
-    padding: 20px;
-}
+    header {
+        background: #003E39;
+        color: white;
+        padding: 20px;
+        box-shadow: 0 3px 14px rgba(0, 45, 40, 0.12);
+    }
 
-.header-inner {
-    max-width: 600px;
-    margin: auto;
-}
+    .header-inner {
+        max-width: 600px;
+        margin: auto;
+    }
 
-.brand {
-    font-size: 21px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
+    .brand {
+        font-size: 21px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
 
-.brand small {
-    display: block;
-    color: #d6c5b5;
-    font-size: 10px;
-    margin-top: 4px;
-    letter-spacing: 2px;
-}
+    .brand small {
+        display: block;
+        color: #DCE8D4;
+        font-size: 10px;
+        margin-top: 4px;
+        letter-spacing: 2px;
+    }
 
-.container {
-    max-width: 600px;
-    margin: 30px auto;
-    padding: 0 18px 40px;
-}
-
-.back-link {
-    display: inline-block;
-    margin-bottom: 20px;
-    color: #80634e;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-h1 {
-    font-size: 25px;
-    margin-bottom: 8px;
-}
-
-.subtitle {
-    color: #81766e;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-.form-card {
-    background: white;
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: 0 3px 12px rgba(48,37,31,0.04);
-}
-
-label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin: 18px 0 8px;
-}
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #e0d9d0;
-    border-radius: 8px;
-    background: #fff;
-    color: #30251f;
-    font-size: 15px;
-}
-
-input:focus, select:focus {
-    outline: none;
-    border-color: #80634e;
-    box-shadow: 0 0 0 2px rgba(128,99,78,0.12);
-}
-
-button {
-    width: 100%;
-    padding: 15px;
-    margin-top: 25px;
-    border: none;
-    border-radius: 9px;
-    background: #30251f;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #594336;
-}
-
-.message {
-    padding: 13px;
-    border-radius: 8px;
-    margin-bottom: 18px;
-    font-size: 14px;
-}
-
-.error {
-    background: #ffe8e8;
-    color: #a00000;
-}
-
-.success {
-    background: #e5f4e8;
-    color: #246b38;
-}
-
-@media(max-width: 480px) {
     .container {
-        margin-top: 22px;
+        max-width: 600px;
+        margin: 30px auto;
+        padding: 0 18px 40px;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #356B4B;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .back-link:hover {
+        color: #7FA842;
+        text-decoration: underline;
+    }
+
+    h1 {
+        color: #003E39;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        color: #707A73;
+        font-size: 14px;
+        margin-bottom: 25px;
+        line-height: 1.5;
     }
 
     .form-card {
-        padding: 19px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8DF;
+        border-radius: 18px;
+        padding: 26px;
+        box-shadow: 0 8px 25px rgba(0, 63, 58, 0.07);
     }
-}
+
+    label {
+        display: block;
+        color: #003E39;
+        font-size: 13px;
+        font-weight: bold;
+        margin: 18px 0 8px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #DCE5D9;
+        border-radius: 9px;
+        background: #FFFFFF;
+        color: #1B1E1C;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+        border-color: #7FA842;
+        box-shadow: 0 0 0 3px rgba(127, 168, 66, 0.15);
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        margin-top: 25px;
+        border: none;
+        border-radius: 999px;
+        background: #003E39;
+        color: white;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    button:hover {
+        background: #002F2B;
+        transform: translateY(-1px);
+    }
+
+    .message {
+        padding: 13px;
+        border-radius: 9px;
+        margin-bottom: 18px;
+        font-size: 13px;
+        line-height: 1.5;
+        border: 1px solid transparent;
+    }
+
+    .error {
+        background: #FFF2ED;
+        color: #A43E34;
+        border-color: #F0D5CE;
+    }
+
+    .success {
+        background: #E8F1DF;
+        color: #285B35;
+        border-color: #D6E5C9;
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            margin-top: 22px;
+        }
+
+        .form-card {
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 25px;
+        }
+    }
 </style>
+
 </head>
 
 <body>

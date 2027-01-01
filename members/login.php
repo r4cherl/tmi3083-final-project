@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../includes/security.php';
 require_once __DIR__ . '/../includes/validation.php';
@@ -89,42 +88,59 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             margin: 0;
             padding: 30px 15px;
             font-family: Arial, sans-serif;
-            background: #f5f3ef;
-            color: #333;
+            background: #FAF7F2;
+            color: #1B1E1C;
         }
 
         .container {
             max-width: 420px;
             margin: 70px auto;
             padding: 35px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+            background: #FFFFFF;
+            border: 1px solid #E2E8DF;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 63, 58, 0.08);
         }
 
         h1 {
             text-align: center;
             margin-bottom: 8px;
+            color: #003E39;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 30px;
         }
 
         .subtitle {
             text-align: center;
-            color: #777;
+            color: #707A73;
             margin-bottom: 25px;
+            line-height: 1.5;
+            font-size: 14px;
         }
 
         label {
             display: block;
             margin: 18px 0 7px;
             font-weight: bold;
+            color: #003E39;
+            font-size: 14px;
         }
 
         input {
             width: 100%;
             padding: 13px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
+            border: 1px solid #DCE5D9;
+            border-radius: 9px;
+            font-size: 14px;
+            background: #FFFFFF;
+            color: #1B1E1C;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            border-color: #7FA842;
+            box-shadow: 0 0 0 3px rgba(127, 168, 66, 0.15);
         }
 
         button {
@@ -132,42 +148,76 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             margin-top: 25px;
             padding: 14px;
             border: none;
-            border-radius: 6px;
-            background: #30251f;
+            border-radius: 999px;
+            background: #003E39;
             color: white;
-            font-size: 16px;
+            font-size: 15px;
+            font-weight: bold;
             cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
         }
 
         button:hover {
-            background: #594336;
+            background: #002F2B;
+            transform: translateY(-1px);
         }
 
         .error {
-            background: #ffe8e8;
-            color: #a00000;
+            background: #FFF2ED;
+            color: #A43E34;
             padding: 12px;
-            border-radius: 6px;
+            border: 1px solid #F0D5CE;
+            border-radius: 9px;
             margin-bottom: 15px;
+            font-size: 13px;
+            line-height: 1.5;
         }
 
         .success {
-            background: #e8f7ec;
-            color: #176b35;
+            background: #E8F1DF;
+            color: #285B35;
             padding: 12px;
-            border-radius: 6px;
+            border: 1px solid #D6E5C9;
+            border-radius: 9px;
             margin-bottom: 15px;
+            font-size: 13px;
+            line-height: 1.5;
         }
 
         .register-link {
             text-align: center;
             margin-top: 22px;
+            color: #707A73;
+            font-size: 14px;
         }
 
         a {
-            color: #8a593b;
+            color: #356B4B;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #7FA842;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px 12px;
+            }
+
+            .container {
+                margin: 35px auto;
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
         }
     </style>
+
 </head>
 
 <body>

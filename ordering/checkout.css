@@ -7,8 +7,8 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #f7f7f7;
-    color: #252525;
+    background: #FAF7F2;
+    color: #1B1E1C;
 }
 
 .checkout-page {
@@ -17,26 +17,33 @@ body {
 }
 
 .checkout-header {
-    background: #ffffff;
+    background: #003E39;
+    color: #ffffff;
     padding: 22px 20px;
-    border-bottom: 1px solid #eeeeee;
+    border-bottom: 1px solid #002F2B;
 }
 
 .back-link {
     display: inline-block;
     text-decoration: none;
-    color: #555555;
+    color: #DCE5D9;
     font-size: 14px;
     margin-bottom: 18px;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: #B7D68A;
 }
 
 .checkout-header h1 {
     font-size: 28px;
     margin-bottom: 7px;
+    color: #ffffff;
 }
 
 .checkout-header p {
-    color: #777777;
+    color: #DCE5D9;
     font-size: 14px;
 }
 
@@ -49,14 +56,16 @@ body {
 
 .checkout-section {
     background: #ffffff;
-    border: 1px solid #eeeeee;
+    border: 1px solid #E2E8DF;
     border-radius: 12px;
     padding: 19px;
     margin-bottom: 17px;
+    box-shadow: 0 3px 12px rgba(0, 62, 57, 0.04);
 }
 
 .checkout-section h2 {
     font-size: 18px;
+    color: #003E39;
     margin-bottom: 17px;
 }
 
@@ -64,11 +73,17 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #DCE5D9;
     border-radius: 9px;
     padding: 13px;
     margin-bottom: 10px;
     cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.option-card:hover {
+    border-color: #7FA842;
+    background: #FAFCF7;
 }
 
 .option-card:last-child {
@@ -76,14 +91,14 @@ body {
 }
 
 .option-card:has(input:checked) {
-    border-color: #333333;
-    background: #f8f8f8;
+    border-color: #003E39;
+    background: #EEF2E9;
 }
 
 .option-card input {
     width: 17px;
     height: 17px;
-    accent-color: #252525;
+    accent-color: #003E39;
     flex-shrink: 0;
 }
 
@@ -95,10 +110,11 @@ body {
 
 .option-card strong {
     font-size: 14px;
+    color: #1B1E1C;
 }
 
 .option-card small {
-    color: #777777;
+    color: #707A73;
     font-size: 12px;
 }
 
@@ -108,7 +124,7 @@ body {
     align-items: center;
     gap: 12px;
     padding: 13px 0;
-    border-bottom: 1px solid #eeeeee;
+    border-bottom: 1px solid #E2E8DF;
 }
 
 .order-item div {
@@ -119,20 +135,22 @@ body {
 
 .order-item div strong {
     font-size: 14px;
+    color: #1B1E1C;
 }
 
 .order-item small {
-    color: #777777;
+    color: #707A73;
     font-size: 12px;
 }
 
 .order-item > strong {
     font-size: 14px;
+    color: #003E39;
     white-space: nowrap;
 }
 
 .unavailable-message {
-    color: #b3261e;
+    color: #A43E34;
     font-size: 12px;
 }
 
@@ -142,22 +160,26 @@ body {
     align-items: center;
     margin-top: 15px;
     font-size: 14px;
+    color: #505A53;
 }
 
 .grand-total {
-    border-top: 1px solid #dddddd;
+    border-top: 1px solid #DCE5D9;
     padding-top: 16px;
     margin-top: 18px;
     font-size: 17px;
+    color: #003E39;
 }
 
 .grand-total strong {
     font-size: 19px;
+    color: #003E39;
 }
 
 .dummy-note {
-    background: #f4f4f4;
-    color: #666666;
+    background: #EEF2E9;
+    color: #505A53;
+    border: 1px solid #E2E8DF;
     border-radius: 7px;
     padding: 12px;
     margin-top: 14px;
@@ -170,16 +192,24 @@ textarea {
     width: 100%;
     min-height: 90px;
     resize: vertical;
-    border: 1px solid #dddddd;
+    border: 1px solid #DCE5D9;
     border-radius: 8px;
     padding: 12px;
     font-family: inherit;
     font-size: 14px;
+    color: #1B1E1C;
+    background: #ffffff;
     outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea::placeholder {
+    color: #929B93;
 }
 
 textarea:focus {
-    border-color: #555555;
+    border-color: #7FA842;
+    box-shadow: 0 0 0 3px rgba(127, 168, 66, 0.12);
 }
 
 .submit-button {
@@ -187,7 +217,7 @@ textarea:focus {
     width: 100%;
     border: none;
     border-radius: 9px;
-    background: #252525;
+    background: #003E39;
     color: #ffffff;
     padding: 15px;
     text-align: center;
@@ -195,15 +225,21 @@ textarea:focus {
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .submit-button:hover {
-    background: #444444;
+    background: #002F2B;
+}
+
+.submit-button:active {
+    transform: scale(0.99);
 }
 
 .error-message {
-    background: #fff0ef;
-    color: #b3261e;
+    background: #FFF2ED;
+    color: #A43E34;
+    border: 1px solid #F0D5CC;
     border-radius: 8px;
     padding: 13px;
     margin-bottom: 16px;

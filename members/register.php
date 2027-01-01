@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../includes/security.php';
 require_once __DIR__ . '/../includes/validation.php';
@@ -132,76 +131,145 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             margin: 0;
             padding: 30px 15px;
             font-family: Arial, sans-serif;
-            background: #f5f3ef;
-            color: #333;
+            background: #FAF7F2;
+            color: #1B1E1C;
+            min-height: 100vh;
         }
 
         .container {
+            width: 100%;
             max-width: 480px;
             margin: 30px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+            padding: 32px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8DF;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 63, 58, 0.08);
         }
 
         h1 {
             text-align: center;
-            margin-bottom: 8px;
+            margin: 0 0 8px;
+            color: #003E39;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 30px;
         }
 
         .subtitle {
             text-align: center;
-            color: #777;
-            margin-bottom: 25px;
+            color: #707A73;
+            margin: 0 0 25px;
+            line-height: 1.5;
+            font-size: 14px;
         }
 
         label {
             display: block;
-            margin: 15px 0 6px;
+            margin: 16px 0 7px;
             font-weight: bold;
+            color: #003E39;
+            font-size: 14px;
         }
 
         input, select {
+            display: block;
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
+            padding: 13px;
+            border: 1px solid #DCE5D9;
+            border-radius: 9px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            background: #FFFFFF;
+            color: #1B1E1C;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input::placeholder {
+            color: #A0A8A1;
+        }
+
+        input:focus, select:focus {
+            border-color: #7FA842;
+            box-shadow: 0 0 0 3px rgba(127, 168, 66, 0.15);
         }
 
         button {
+            display: block;
             width: 100%;
-            margin-top: 24px;
+            margin-top: 25px;
             padding: 14px;
             border: none;
-            border-radius: 6px;
-            background: #30251f;
-            color: white;
-            font-size: 16px;
+            border-radius: 999px;
+            background: #003E39;
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: bold;
             cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
         }
 
         button:hover {
-            background: #594336;
+            background: #002F2B;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: scale(0.98);
         }
 
         .errors {
-            padding: 12px 15px;
-            background: #ffe8e8;
-            color: #a00000;
-            border-radius: 6px;
+            padding: 13px 15px;
+            margin-bottom: 18px;
+            background: #FFF2ED;
+            color: #A43E34;
+            border: 1px solid #F0D5CE;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.5;
         }
 
         .login-link {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 22px;
+            color: #707A73;
+            font-size: 14px;
+            line-height: 1.5;
         }
 
         a {
-            color: #8a593b;
+            color: #356B4B;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #7FA842;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px 12px;
+            }
+
+            .container {
+                padding: 25px 20px;
+                margin: 20px auto;
+                border-radius: 15px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            input, select {
+                font-size: 16px;
+            }
         }
     </style>
+
+
 </head>
 
 <body>
