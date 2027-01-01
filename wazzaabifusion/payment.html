@@ -5,6 +5,206 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Payment | Wazzaabi Fusion</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .receipt-box {
+      max-width: 520px !important;
+      width: 94% !important;
+      max-height: 92vh;
+      overflow-y: auto;
+      text-align: left !important;
+      padding: 26px 26px 24px !important;
+    }
+    .receipt-status-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .receipt-status-head .success-check-circle {
+      width: 56px;
+      height: 56px;
+      margin: 8px auto 10px;
+    }
+    .receipt-status-head .success-check-circle svg {
+      width: 32px;
+      height: 32px;
+    }
+    .receipt-paper {
+      background: #FAFAF7;
+      border: 1px dashed #B9C4BA;
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      margin-bottom: 14px;
+      color: #1F2A27;
+      font-size: 13px;
+    }
+    .receipt-brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid #DCE2DA;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .receipt-brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #013E39;
+      margin: 0;
+    }
+    .receipt-brand-sub {
+      font-size: 11px;
+      color: #5C645E;
+      margin: 2px 0 0;
+    }
+    .receipt-paid-badge {
+      display: inline-block;
+      background: #E5F3DB;
+      color: #1E5A22;
+      border: 1px solid #B7DBA0;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .receipt-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #CBD3CA;
+    }
+    .receipt-meta-label {
+      color: #5C645E;
+      display: block;
+      font-size: 11px;
+    }
+    .receipt-meta-val {
+      font-weight: 700;
+      color: #1F2A27;
+    }
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+    .receipt-table th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #5C645E;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #DCE2DA;
+    }
+    .receipt-table th:last-child,
+    .receipt-table td:last-child {
+      text-align: right;
+    }
+    .receipt-table td {
+      padding: 7px 0;
+      vertical-align: top;
+      border-bottom: 1px solid #EFF2EC;
+    }
+    .receipt-item-note {
+      display: block;
+      font-size: 11px;
+      color: #6B726D;
+    }
+    .receipt-totals {
+      border-top: 1px dashed #CBD3CA;
+      padding-top: 8px;
+      margin-top: 4px;
+    }
+    .receipt-total-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      font-size: 12.5px;
+    }
+    .receipt-total-line.grand {
+      font-size: 15px;
+      font-weight: 800;
+      color: #013E39;
+      border-top: 1px solid #CBD3CA;
+      margin-top: 6px;
+      padding-top: 8px;
+    }
+    .receipt-pts-bar {
+      margin-top: 10px;
+      background: #EEF4E6;
+      color: #013E39;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .receipt-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .btn-print-receipt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1.5px solid #013E39;
+      background: #FFFFFF;
+      color: #013E39;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-print-receipt:hover {
+      background: #EEF4E6;
+    }
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #receiptPrintArea, #receiptPrintArea * {
+        visibility: visible !important;
+      }
+      #successOverlay {
+        display: block !important;
+        position: static !important;
+        background: none !important;
+        padding: 0 !important;
+      }
+      .receipt-box {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+      #receiptPrintArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        border: 1px solid #999 !important;
+        background: #FFFFFF !important;
+        padding: 24px !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -30,12 +230,13 @@
         <a href="menu.html" class="nav-link">Menu</a>
         <a href="preorder.html" class="nav-link">Pre-order</a>
         <a href="reservation.html" class="nav-link">Reservation</a>
+        <a href="loyalpoints.html" class="nav-link member-only" style="display:none;">Loyalty Points</a>
         <a href="tray.html" class="nav-link">Your Tray</a>
         <a href="payment.html" class="nav-link" style="color:var(--wasabi-accent);">Payment</a>
       </nav>
       <div class="header-right">
         <a href="index.html" class="login-link">
-          <span id="headerUser">JohnDoe67</span>
+          <span id="headerUser">Log in</span>
           <span class="avatar-circle">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z"/>
@@ -47,12 +248,13 @@
   </header>
 
   <div class="container">
+    <p class="hero-eyebrow" style="text-align: center; margin-top: 12px;">TMI3083 Final Project Prototype. Strictly For Educational Purpose Only.</p>
     <div class="page-head-row" style="padding-bottom:8px;">
       <h1 class="page-main-title">Payment</h1>
     </div>
 
     <div class="step-progress" aria-label="Checkout progress">
-      <div class="step-node done"><span class="step-circle">1</span><span>Menu</span></div>
+      <div class="step-node done"><span class="step-circle">1</span><span id="step1Label">Menu</span></div>
       <div class="step-node done"><span class="step-circle">2</span><span>Tray</span></div>
       <div class="step-node active"><span class="step-circle">3</span><span>Payment</span></div>
     </div>
@@ -71,7 +273,7 @@
             <span id="bankBadge" class="pay-bank-icon">MBB</span>
             <span id="bankName" class="pay-bank-name">Maybank</span>
           </div>
-          <span id="methodAmount" class="pay-amount">RM50.60</span>
+          <span id="methodAmount" class="pay-amount">RM0.00</span>
         </div>
 
         <hr class="pay-divider" />
@@ -81,8 +283,8 @@
 
         <hr class="pay-divider" />
 
-        <div class="pay-totals-row"><span>Subtotal</span><span id="paySubtotal">RM50.60</span></div>
-        <div class="pay-totals-row"><span>Taxes</span><span>RM0.00</span></div>
+        <div class="pay-totals-row"><span>Subtotal</span><span id="paySubtotal">RM0.00</span></div>
+        <div class="pay-totals-row"><span>SST (6% included)</span><span id="payTax">RM0.00</span></div>
         <div class="pay-totals-row"><span>Services</span><span>RM0.00</span></div>
       </div>
 
@@ -95,12 +297,12 @@
     <div class="sticky-tray-inner">
       <div class="tray-total-head">
         <span><strong>Total</strong> <span style="font-size:12px;color:var(--ink-muted);">(Incl. fees and tax)</span></span>
-        <span id="barTotal" class="tray-total-amount">RM50.60</span>
+        <span id="barTotal" class="tray-total-amount">RM0.00</span>
       </div>
       <button type="button" id="toggleSummaryBtn" class="summary-toggle-btn">See summary</button>
       <div id="summaryDetail" class="summary-breakdown hidden">
-        <div class="summary-line"><span>Subtotal</span><span id="sumSub">RM50.60</span></div>
-        <div class="summary-line"><span>Taxes</span><span>RM0.00</span></div>
+        <div class="summary-line"><span>Subtotal</span><span id="sumSub">RM0.00</span></div>
+        <div class="summary-line"><span>SST (6% included)</span><span id="sumTax">RM0.00</span></div>
         <div class="summary-line"><span>Services</span><span>RM0.00</span></div>
       </div>
       <button type="button" id="confirmPaymentBtn" class="btn-primary">Confirm payment</button>
@@ -123,19 +325,89 @@
     </div>
   </div>
 
-  <!-- Frame 5.2: Transaction Successful Overlay -->
+  <!-- Frame 5.2: Transaction Successful & Official Receipt Overlay -->
   <div id="successOverlay" class="success-overlay" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="success-box">
-      <h2 class="success-title">Transaction Successful</h2>
-      <div class="success-check-circle" aria-hidden="true">
-        <svg width="78" height="78" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12" />
-        </svg>
+    <div class="success-box receipt-box">
+      <div class="receipt-status-head no-print">
+        <div class="success-check-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h2 class="success-title" style="margin:0 0 4px;">Transaction Successful</h2>
+        <p class="success-sub" style="margin:0;font-size:13.5px;">Your order is confirmed. Save or print your receipt below.</p>
       </div>
-      <p class="success-sub">Your Order Will Be<br />Sent Shortly</p>
-      <p id="pointsEarnedNote" style="font-size:13px;font-weight:600;color:#013E39;margin:6px 0;"></p>
-      <p id="countdownText" class="success-countdown">You will be return to Home in 15 seconds...</p>
-      <a href="index.html" class="btn-primary" style="max-width:240px;margin-top:6px;">Return to Home Now</a>
+
+      <div id="receiptPrintArea" class="receipt-paper">
+        <div class="receipt-brand-row">
+          <div>
+            <p class="receipt-brand-name">Fusion. by Wazzaabi</p>
+            <p class="receipt-brand-sub">Official Payment Receipt · TMI3083 Prototype</p>
+          </div>
+          <span class="receipt-paid-badge">Paid</span>
+        </div>
+
+        <div class="receipt-meta-grid">
+          <div>
+            <span class="receipt-meta-label">Receipt No.</span>
+            <span class="receipt-meta-val" id="recNo">-</span>
+          </div>
+          <div>
+            <span class="receipt-meta-label">Order No.</span>
+            <span class="receipt-meta-val" id="recOrderNo">-</span>
+          </div>
+          <div>
+            <span class="receipt-meta-label">Date &amp; Time</span>
+            <span class="receipt-meta-val" id="recDateTime">-</span>
+          </div>
+          <div>
+            <span class="receipt-meta-label">Customer</span>
+            <span class="receipt-meta-val" id="recCustomer">Guest</span>
+          </div>
+          <div>
+            <span class="receipt-meta-label">Order Type</span>
+            <span class="receipt-meta-val" id="recOrderType">Dine In</span>
+          </div>
+          <div>
+            <span class="receipt-meta-label">Payment Method</span>
+            <span class="receipt-meta-val" id="recMethod">-</span>
+          </div>
+        </div>
+
+        <table class="receipt-table" aria-label="Receipt items">
+          <thead>
+            <tr>
+              <th style="width:42px;">Qty</th>
+              <th>Item</th>
+              <th style="width:82px;">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="recItemsBody"></tbody>
+        </table>
+
+        <div class="receipt-totals">
+          <div class="receipt-total-line"><span>Subtotal</span><span id="recSubtotal">RM0.00</span></div>
+          <div class="receipt-total-line"><span>SST (6% included)</span><span id="recTax">RM0.00</span></div>
+          <div class="receipt-total-line"><span>Services</span><span>RM0.00</span></div>
+          <div class="receipt-total-line grand"><span>Total Paid</span><span id="recGrandTotal">RM0.00</span></div>
+        </div>
+
+        <div id="pointsEarnedNote" class="receipt-pts-bar"></div>
+        <p style="text-align:center;font-size:11px;color:#6B726D;margin:10px 0 0;">Thank you for dining with Fusion. by Wazzaabi!</p>
+      </div>
+
+      <p id="countdownText" class="success-countdown no-print" style="text-align:center;margin:6px 0 10px;">You will be returned to Home in 45 seconds...</p>
+      <div class="receipt-actions no-print">
+        <button type="button" id="printReceiptBtn" class="btn-print-receipt">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          Print / Save PDF
+        </button>
+        <a href="index.html" id="returnHomeBtn" class="btn-primary" style="width:auto;min-width:190px;padding:12px 22px;margin:0;">Return to Home Now</a>
+      </div>
     </div>
   </div>
 
@@ -204,6 +476,7 @@
       <span>Log out</span>
     </button>
   </aside>
+  <div id="toast" class="toast"></div>
 
   <script>
 
@@ -222,51 +495,85 @@
       const userLabel = document.getElementById("headerUser") || document.getElementById("headerUserLabel");
       const authLink = userLabel ? userLabel.closest("a") : null;
       if (userLabel) userLabel.textContent = isMember ? wzUser : "Log in";
-      if (authLink) authLink.href = isMember ? "index.html" : "login.html";
+      if (authLink) authLink.href = isMember ? "loyalpoints.html" : "login.html";
+      if (isMember) {
+        document.querySelectorAll('a[href="index.html"].logo-link, a[href="index.html"].nav-link, a[href="index.html"].sidebar-item').forEach(a => {
+          a.href = "dashboard.html";
+        });
+      }
 
       const logoutBtn = document.getElementById("sidebarLogoutBtn");
       if (logoutBtn) {
         logoutBtn.addEventListener("click", () => {
-          try { localStorage.removeItem("wz_user"); } catch (e) {}
+          try {
+            if (window.location.protocol !== "file:") {
+              fetch("auth_logout.php", { method: "POST" }).catch(() => {});
+            }
+            localStorage.removeItem("wz_user");
+            localStorage.removeItem("wz_email");
+            localStorage.removeItem("wz_points");
+            localStorage.removeItem("wz_points_history");
+          } catch (e) {}
           window.location.href = "index.html";
         });
       }
     })();
 
 
-    const defaultItems = [
-      { name: "Gepuk Fusion", qty: 2, price: 19.90, note: "Spicy Ayam Gepuk, Original Ayam Gepuk" },
-      { name: "Teh Tarik", qty: 1, price: 5.90, note: "Less Sweet" },
-      { name: "Peppermint & Lemon Tea", qty: 1, price: 4.90, note: "Less Ice, Extra Lemon" }
-    ];
+    // Sync step 1 label & home destination
+    const homeTarget = isMember ? "dashboard.html" : "index.html";
+    const returnHomeBtn = document.getElementById("returnHomeBtn");
+    if (returnHomeBtn) returnHomeBtn.href = homeTarget;
+    try {
+      const origin = localStorage.getItem("wz_tray_origin");
+      const step1Label = document.getElementById("step1Label");
+      if (step1Label && origin === "preorder") step1Label.textContent = "Pre-order";
+    } catch (e) {}
 
     let items = [];
     try {
       const raw = JSON.parse(localStorage.getItem("wz_cart") || "[]");
-      items = raw.length ? raw : defaultItems;
+      items = Array.isArray(raw) ? raw : [];
     } catch (e) {
-      items = defaultItems;
+      items = [];
     }
 
-    const total = items.reduce((s, it) => s + it.price * it.qty, 0);
-    const fmt = "RM" + total.toFixed(2);
-    document.getElementById("methodAmount").textContent = fmt;
-    document.getElementById("paySubtotal").textContent = fmt;
-    document.getElementById("barTotal").textContent = fmt;
-    document.getElementById("sumSub").textContent = fmt;
+    const total = items.reduce((s, it) => s + Number(it.price) * Number(it.qty), 0);
+    const subtotal = total / 1.06;
+    const tax = total - subtotal;
+    const fmtTotal = "RM" + total.toFixed(2);
+    const fmtSub = "RM" + subtotal.toFixed(2);
+    const fmtTax = "RM" + tax.toFixed(2);
 
-    document.getElementById("orderSummaryList").innerHTML = items.map(it => `
-      <div class="summary-item">
-        <div class="summary-item-left">
-          <span class="summary-qty">${it.qty}x</span>
-          <div>
-            <p class="summary-name">${it.name}</p>
-            <p class="summary-note">${it.note || "Standard preparation"}</p>
+    document.getElementById("methodAmount").textContent = fmtTotal;
+    document.getElementById("paySubtotal").textContent = fmtSub;
+    document.getElementById("payTax").textContent = fmtTax;
+    document.getElementById("barTotal").textContent = fmtTotal;
+    document.getElementById("sumSub").textContent = fmtSub;
+    document.getElementById("sumTax").textContent = fmtTax;
+
+    const confirmBtn = document.getElementById("confirmPaymentBtn");
+    if (!items.length) {
+      document.getElementById("orderSummaryList").innerHTML = `<p style="text-align:center;color:#5C645E;padding:18px 0;">Your tray is empty. <a href="menu.html" class="link-accent">Add items from the menu</a> before paying.</p>`;
+      if (confirmBtn) {
+        confirmBtn.disabled = true;
+        confirmBtn.style.opacity = "0.55";
+        confirmBtn.style.cursor = "not-allowed";
+      }
+    } else {
+      document.getElementById("orderSummaryList").innerHTML = items.map(it => `
+        <div class="summary-item">
+          <div class="summary-item-left">
+            <span class="summary-qty">${it.qty}x</span>
+            <div>
+              <p class="summary-name">${it.name}</p>
+              <p class="summary-note">${it.note || "Standard preparation"}</p>
+            </div>
           </div>
+          <span class="summary-price">RM${(Number(it.price) * Number(it.qty)).toFixed(2)}</span>
         </div>
-        <span class="summary-price">RM${(it.price * it.qty).toFixed(2)}</span>
-      </div>
-    `).join("");
+      `).join("");
+    }
 
     // Toggle summary
     document.getElementById("toggleSummaryBtn").addEventListener("click", () => {
@@ -293,46 +600,216 @@
       });
     });
 
-    // Confirm payment -> Transaction Successful Overlay with 15s countdown
-    document.getElementById("confirmPaymentBtn").addEventListener("click", () => {
+    // Confirm payment -> POST create_order.php (with file:// preview fallback)
+    let paymentSubmitted = false;
+    let receiptTimer = null;
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function showOrderSuccess(earnedPts, meta) {
+      const info = meta || {};
+      const nowStr = new Date().toLocaleString("en-GB", {
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: true
+      });
+      const recNo = info.receipt_no || ("RCP-" + Date.now().toString().slice(-6));
+      const orderNo = info.order_no || ("ORD-" + Date.now().toString().slice(-5));
+      const typeLabelMap = { dine_in: "Dine In", takeaway: "Takeaway", pre_order: "Pre-order" };
+      const typeLabel = typeLabelMap[info.order_type] || "Dine In";
+      const tableSuffix = (info.order_type === "dine_in" && info.table_label) ? ` (${info.table_label})` : "";
+
+      document.getElementById("recNo").textContent = recNo;
+      document.getElementById("recOrderNo").textContent = orderNo;
+      document.getElementById("recDateTime").textContent = nowStr;
+      document.getElementById("recCustomer").textContent = isMember ? wzUser : "Guest";
+      document.getElementById("recOrderType").textContent = typeLabel + tableSuffix;
+      document.getElementById("recMethod").textContent = info.method || document.getElementById("bankName").textContent.trim();
+
+      const paidItems = Array.isArray(info.items) ? info.items : items;
+      const bodyEl = document.getElementById("recItemsBody");
+      bodyEl.innerHTML = paidItems.map(it => {
+        const q = Number(it.qty) || 1;
+        const lineTotal = Number(it.price) * q;
+        const noteHtml = it.note ? `<span class="receipt-item-note">${escapeHtml(it.note)}</span>` : "";
+        return `<tr>
+          <td>${q}x</td>
+          <td><strong>${escapeHtml(it.name)}</strong>${noteHtml}</td>
+          <td>RM${lineTotal.toFixed(2)}</td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("recSubtotal").textContent = fmtSub;
+      document.getElementById("recTax").textContent = fmtTax;
+      document.getElementById("recGrandTotal").textContent = fmtTotal;
+
+      const ptsNote = document.getElementById("pointsEarnedNote");
+      if (ptsNote) {
+        if (isMember) {
+          ptsNote.textContent = `Loyalty Points Earned: +${earnedPts} pts`;
+        } else {
+          ptsNote.textContent = "Sign up or log in next time to earn loyalty points!";
+        }
+      }
+
       const overlay = document.getElementById("successOverlay");
       overlay.classList.add("open");
       overlay.setAttribute("aria-hidden", "false");
+      try { localStorage.setItem("wz_cart", "[]"); } catch (e) {}
 
-      const earnedPts = Math.round(total * 10);
-      const ptsNote = document.getElementById("pointsEarnedNote");
-      try {
-        if (isMember) {
-          const curPts = parseInt(localStorage.getItem("wz_points") || "6800", 10);
-          localStorage.setItem("wz_points", String(curPts + earnedPts));
-          if (ptsNote) ptsNote.textContent = `You earned +${earnedPts} loyalty points!`;
-        } else {
-          if (ptsNote) ptsNote.textContent = "Sign up or log in next time to earn loyalty points!";
-        }
-        localStorage.setItem("wz_cart", "[]");
-      } catch (e) {}
-
-      let secs = 15;
+      let secs = 45;
       const cd = document.getElementById("countdownText");
-      const timer = setInterval(() => {
+      cd.textContent = `You will be returned to Home in ${secs} seconds...`;
+      clearInterval(receiptTimer);
+      receiptTimer = setInterval(() => {
         secs -= 1;
         if (secs <= 0) {
-          clearInterval(timer);
-          window.location.href = "index.html";
+          clearInterval(receiptTimer);
+          window.location.href = homeTarget;
         } else {
-          cd.textContent = `You will be return to Home in ${secs} seconds...`;
+          cd.textContent = `You will be returned to Home in ${secs} seconds...`;
         }
       }, 1000);
+    }
+
+    document.getElementById("printReceiptBtn").addEventListener("click", () => {
+      clearInterval(receiptTimer);
+      const cd = document.getElementById("countdownText");
+      if (cd) cd.textContent = "Auto-redirect paused so you can print or save your PDF.";
+      window.print();
+    });
+
+    document.getElementById("confirmPaymentBtn").addEventListener("click", async () => {
+      if (paymentSubmitted || !items.length) return;
+      paymentSubmitted = true;
+      if (confirmBtn) {
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "Processing...";
+      }
+
+      let orderType = "dine_in";
+      let tableLabel = "";
+      try {
+        const origin = localStorage.getItem("wz_tray_origin") || "";
+        const mode = localStorage.getItem("wz_order_mode") || "Dine In";
+        if (mode === "Takeaway") orderType = "takeaway";
+        else if (origin === "preorder") orderType = "pre_order";
+        else orderType = "dine_in";
+        tableLabel = localStorage.getItem("wz_table_no") || "Table No. 01";
+      } catch (e) {}
+
+      const selectedMethod = document.getElementById("bankName").textContent.trim();
+      const payload = {
+        items: items.map(it => ({
+          id: Number(it.id),
+          qty: Number(it.qty) || 1,
+          note: it.note || ""
+        })),
+        order_type: orderType,
+        table_label: orderType === "dine_in" ? tableLabel : null,
+        method: selectedMethod
+      };
+
+      if (window.location.protocol !== "file:") {
+        try {
+          const res = await fetch("create_order.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            paymentSubmitted = false;
+            if (confirmBtn) {
+              confirmBtn.disabled = false;
+              confirmBtn.textContent = "Confirm payment";
+            }
+            showToast(data.error || "Could not process payment.");
+            return;
+          }
+          if (isMember) {
+            try {
+              localStorage.setItem("wz_points", String(data.loyalty_points ?? 0));
+            } catch (e) {}
+          }
+          showOrderSuccess(Number(data.points_earned) || 0, {
+            order_no: data.order_no || "",
+            receipt_no: data.receipt_no || "",
+            order_type: orderType,
+            table_label: tableLabel,
+            method: selectedMethod,
+            items: items.slice()
+          });
+          return;
+        } catch (err) {
+          paymentSubmitted = false;
+          if (confirmBtn) {
+            confirmBtn.disabled = false;
+            confirmBtn.textContent = "Confirm payment";
+          }
+          showToast("Cannot reach create_order.php. Make sure Apache & MySQL are running.");
+          return;
+        }
+      }
+
+      // Offline file:// preview fallback
+      const earnedPts = Math.round(total * 10);
+      try {
+        if (isMember) {
+          const curPts = parseInt(localStorage.getItem("wz_points") || "0", 10);
+          localStorage.setItem("wz_points", String(curPts + earnedPts));
+          const savedHist = JSON.parse(localStorage.getItem("wz_points_history") || "[]");
+          if (Array.isArray(savedHist)) {
+            savedHist.unshift({
+              label: "Points added (Order)",
+              date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + ", now",
+              delta: "+" + earnedPts,
+              type: "pos"
+            });
+            localStorage.setItem("wz_points_history", JSON.stringify(savedHist));
+          }
+        }
+      } catch (e) {}
+      showOrderSuccess(earnedPts, {
+        order_no: "",
+        receipt_no: "",
+        order_type: orderType,
+        table_label: tableLabel,
+        method: selectedMethod,
+        items: items.slice()
+      });
     });
 
     // Sidebar
     const sidebarBackdrop = document.getElementById("sidebarBackdrop");
     const sidebarPanel = document.getElementById("sidebarPanel");
-    function openSidebar() { sidebarBackdrop.classList.add("open"); sidebarPanel.classList.add("open"); }
-    function closeSidebar() { sidebarBackdrop.classList.remove("open"); sidebarPanel.classList.remove("open"); }
+    function openSidebar() {
+      sidebarBackdrop.classList.add("open");
+      sidebarPanel.classList.add("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "false");
+      sidebarPanel.setAttribute("aria-hidden", "false");
+    }
+    function closeSidebar() {
+      sidebarBackdrop.classList.remove("open");
+      sidebarPanel.classList.remove("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "true");
+      sidebarPanel.setAttribute("aria-hidden", "true");
+    }
     document.getElementById("moreBtn").addEventListener("click", openSidebar);
     document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
     sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSidebar(); });
+
+    function showToast(msg) {
+      const tEl = document.getElementById("toast");
+      if (!tEl) return;
+      tEl.textContent = msg;
+      tEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => tEl.classList.remove("show"), 2400);
+    }
   </script>
 </body>
 </html>

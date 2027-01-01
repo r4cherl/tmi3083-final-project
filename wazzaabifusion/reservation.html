@@ -34,7 +34,7 @@
       </nav>
       <div class="header-right">
         <a href="index.html" class="login-link">
-          <span id="headerUser">JohnDoe67</span>
+          <span id="headerUser">Log in</span>
           <span class="avatar-circle">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2h19.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z"/>
@@ -46,6 +46,7 @@
   </header>
 
   <div class="container">
+    <p class="hero-eyebrow" style="text-align: center; margin-top: 12px;">TMI3083 Final Project Prototype. Strictly For Educational Purpose Only.</p>
     <div class="page-head-row">
       <h1 class="page-main-title">Make a Reservation</h1>
     </div>
@@ -67,25 +68,26 @@
             <div class="field"><input type="date" id="resDate" class="input" required /></div>
             <div class="field">
               <select id="resTime" class="input">
-                <option>12:00 pm</option>
-                <option>12:30 pm</option>
-                <option>13:00 pm</option>
-                <option>13:30 pm</option>
-                <option>14:30 pm</option>
-                <option>15:00 pm</option>
-                <option>15:30 pm</option>
-                <option>16:00 pm</option>
-                <option>16:30 pm</option>
-                <option>17:00 pm</option>
-                <option>17:30 pm</option>
-                <option>18:00 pm</option>
-                <option>18:30 pm</option>
-                <option selected>19:00 pm</option>
-                <option>19:30 pm</option>
-                <option>20:00 pm</option>
-                <option>20:30 pm</option>
-                <option>21:00 pm</option>
-                <option>21:30 pm</option>
+                <option value="12:00">12:00 pm</option>
+                <option value="12:30">12:30 pm</option>
+                <option value="13:00">1:00 pm</option>
+                <option value="13:30">1:30 pm</option>
+                <option value="14:00">2:00 pm</option>
+                <option value="14:30">2:30 pm</option>
+                <option value="15:00">3:00 pm</option>
+                <option value="15:30">3:30 pm</option>
+                <option value="16:00">4:00 pm</option>
+                <option value="16:30">4:30 pm</option>
+                <option value="17:00">5:00 pm</option>
+                <option value="17:30">5:30 pm</option>
+                <option value="18:00">6:00 pm</option>
+                <option value="18:30">6:30 pm</option>
+                <option value="19:00" selected>7:00 pm</option>
+                <option value="19:30">7:30 pm</option>
+                <option value="20:00">8:00 pm</option>
+                <option value="20:30">8:30 pm</option>
+                <option value="21:00">9:00 pm</option>
+                <option value="21:30">9:30 pm</option>
               </select>
             </div>
           </div>
@@ -210,18 +212,34 @@
       const userLabel = document.getElementById("headerUser") || document.getElementById("headerUserLabel");
       const authLink = userLabel ? userLabel.closest("a") : null;
       if (userLabel) userLabel.textContent = isMember ? wzUser : "Log in";
-      if (authLink) authLink.href = isMember ? "index.html" : "login.html";
+      if (authLink) authLink.href = isMember ? "loyalpoints.html" : "login.html";
+      if (isMember) {
+        document.querySelectorAll('a[href="index.html"].logo-link, a[href="index.html"].nav-link, a[href="index.html"].sidebar-item').forEach(a => {
+          a.href = "dashboard.html";
+        });
+      }
 
       const logoutBtn = document.getElementById("sidebarLogoutBtn");
       if (logoutBtn) {
         logoutBtn.addEventListener("click", () => {
-          try { localStorage.removeItem("wz_user"); } catch (e) {}
+          try {
+            if (window.location.protocol !== "file:") {
+              fetch("auth_logout.php", { method: "POST" }).catch(() => {});
+            }
+            localStorage.removeItem("wz_user");
+            localStorage.removeItem("wz_email");
+            localStorage.removeItem("wz_points");
+            localStorage.removeItem("wz_points_history");
+          } catch (e) {}
           window.location.href = "index.html";
         });
       }
     })();
 
-    document.getElementById("resDate").value = new Date().toISOString().split("T")[0];
+    const todayIso = new Date().toISOString().split("T")[0];
+    const resDateEl = document.getElementById("resDate");
+    resDateEl.value = todayIso;
+    resDateEl.min = todayIso;
 
     let wantsPreorder = "No";
     document.querySelectorAll("[data-pre]").forEach(btn => {
@@ -232,16 +250,74 @@
       });
     });
 
-    document.getElementById("reservationForm").addEventListener("submit", e => {
+    document.getElementById("reservationForm").addEventListener("submit", async e => {
       e.preventDefault();
       const name = document.getElementById("resName").value.trim();
-      const pax = document.getElementById("resPax").value;
-      const time = document.getElementById("resTime").value;
-      showToast(`Reserved for ${pax} at ${time} (${name})!`);
+      const email = document.getElementById("resEmail").value.trim();
+      const phone = document.getElementById("resPhone").value.trim();
+      const reserveDate = document.getElementById("resDate").value;
+      const timeEl = document.getElementById("resTime");
+      const reserveTime = timeEl.value;
+      const timeLabel = timeEl.options[timeEl.selectedIndex]?.text || reserveTime;
+      const paxRaw = document.getElementById("resPax").value;
+
+      if (paxRaw.includes("12+")) {
+        showToast("For 12+ guests, please call or WhatsApp +6012 202 0284.");
+        return;
+      }
+      const paxNum = parseInt(paxRaw, 10) || 2;
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+
+      if (window.location.protocol !== "file:") {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Booking...";
+        }
+        try {
+          const notes = `Name: ${name}${phone ? " | Phone: " + phone : ""}${email ? " | Email: " + email : ""}${wantsPreorder === "Yes" ? " | Pre-order requested" : ""}`;
+          const res = await fetch("create_reservation.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              reserve_date: reserveDate,
+              reserve_time: reserveTime,
+              pax: paxNum,
+              notes
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "Book Now";
+            }
+            showToast(data.error || "Could not save reservation.");
+            return;
+          }
+          const tblNote = data.table_label ? ` (${data.table_label})` : "";
+          showToast(`Booked ${paxNum} pax on ${reserveDate} at ${timeLabel}${tblNote}!`);
+          if (wantsPreorder === "Yes") {
+            setTimeout(() => { window.location.href = "preorder.html"; }, 1100);
+          } else {
+            setTimeout(() => { window.location.href = isMember ? "dashboard.html" : "index.html"; }, 1100);
+          }
+          return;
+        } catch (err) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Book Now";
+          }
+          showToast("Cannot reach create_reservation.php. Make sure Apache & MySQL are running.");
+          return;
+        }
+      }
+
+      // Offline file:// preview fallback
+      showToast(`Reserved for ${paxRaw} at ${timeLabel} (${name})!`);
       if (wantsPreorder === "Yes") {
         setTimeout(() => { window.location.href = "preorder.html"; }, 1100);
       } else {
-        setTimeout(() => { window.location.href = "index.html"; }, 1100);
+        setTimeout(() => { window.location.href = isMember ? "dashboard.html" : "index.html"; }, 1100);
       }
     });
 
@@ -251,11 +327,22 @@
 
     const sidebarBackdrop = document.getElementById("sidebarBackdrop");
     const sidebarPanel = document.getElementById("sidebarPanel");
-    function openSidebar() { sidebarBackdrop.classList.add("open"); sidebarPanel.classList.add("open"); }
-    function closeSidebar() { sidebarBackdrop.classList.remove("open"); sidebarPanel.classList.remove("open"); }
+    function openSidebar() {
+      sidebarBackdrop.classList.add("open");
+      sidebarPanel.classList.add("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "false");
+      sidebarPanel.setAttribute("aria-hidden", "false");
+    }
+    function closeSidebar() {
+      sidebarBackdrop.classList.remove("open");
+      sidebarPanel.classList.remove("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "true");
+      sidebarPanel.setAttribute("aria-hidden", "true");
+    }
     document.getElementById("moreBtn").addEventListener("click", openSidebar);
     document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
     sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSidebar(); });
 
     function showToast(msg) {
       const t = document.getElementById("toast");

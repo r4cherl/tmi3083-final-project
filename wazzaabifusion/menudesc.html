@@ -49,6 +49,7 @@
   </header>
 
   <div class="container">
+    <p class="hero-eyebrow" style="text-align: center; margin-top: 12px;">TMI3083 Final Project Prototype. Strictly For Educational Purpose Only.</p>
     <div class="page-head-row">
       <div style="display:flex;align-items:center;gap:12px;">
         <a href="menu.html" id="backLink" style="text-decoration:none;font-size:20px;color:var(--wasabi-dark);font-weight:700;" aria-label="Back">‹</a>
@@ -98,6 +99,15 @@
           </div>
           <p class="option-sub">Select one</p>
           <div id="group2Options"></div>
+        </div>
+
+        <div class="option-group">
+          <div class="option-head">
+            <h3 class="option-title">Special Request</h3>
+            <span style="font-size:11.5px;color:var(--ink-muted);font-weight:600;">Optional</span>
+          </div>
+          <p class="option-sub">Allergies, spice level, or extra notes</p>
+          <textarea id="specialRequest" class="desc-note-input" placeholder="e.g. Less oil, no peanuts, extra sambal on the side..."></textarea>
         </div>
 
         <button type="button" id="savePrefBtn" class="btn-secondary member-only" style="display:none;margin-top:12px;">Save as my dish preference</button>
@@ -213,9 +223,13 @@
       if (logoutBtn) {
         logoutBtn.addEventListener("click", () => {
           try {
+            if (window.location.protocol !== "file:") {
+              fetch("auth_logout.php", { method: "POST" }).catch(() => {});
+            }
             localStorage.removeItem("wz_user");
             localStorage.removeItem("wz_email");
             localStorage.removeItem("wz_points");
+            localStorage.removeItem("wz_points_history");
           } catch (e) {}
           window.location.href = "index.html";
         });
@@ -394,7 +408,9 @@
         showToast("Please select all required options");
         return;
       }
-      tray.push({ id: dish.id, name: dish.name, price: Number(dish.price), qty, note: `${flavour.value}, ${sauce.value}` });
+      const extraReq = (document.getElementById("specialRequest")?.value || "").trim();
+      const noteText = extraReq ? `${flavour.value}, ${sauce.value} · ${extraReq}` : `${flavour.value}, ${sauce.value}`;
+      tray.push({ id: dish.id, name: dish.name, price: Number(dish.price), qty, img: dish.img || "", note: noteText });
       saveTray();
       showToast(`Added ${qty}× ${dish.name} to tray`);
     });
@@ -421,11 +437,22 @@
     // Sidebar
     const sidebarBackdrop = document.getElementById("sidebarBackdrop");
     const sidebarPanel = document.getElementById("sidebarPanel");
-    function openSidebar() { sidebarBackdrop.classList.add("open"); sidebarPanel.classList.add("open"); }
-    function closeSidebar() { sidebarBackdrop.classList.remove("open"); sidebarPanel.classList.remove("open"); }
+    function openSidebar() {
+      sidebarBackdrop.classList.add("open");
+      sidebarPanel.classList.add("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "false");
+      sidebarPanel.setAttribute("aria-hidden", "false");
+    }
+    function closeSidebar() {
+      sidebarBackdrop.classList.remove("open");
+      sidebarPanel.classList.remove("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "true");
+      sidebarPanel.setAttribute("aria-hidden", "true");
+    }
     document.getElementById("moreBtn").addEventListener("click", openSidebar);
     document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
     sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSidebar(); });
 
     function showToast(msg) {
       const t = document.getElementById("toast");

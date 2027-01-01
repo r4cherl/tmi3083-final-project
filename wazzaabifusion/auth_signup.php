@@ -1,51 +1,54 @@
 <?php
-session_start();
-header('Content-Type: application/json; charset=utf-8');
-
-$host = 'localhost';
-$db   = 'fusion_db';
-$user = 'root';
-$pass = ''; // Default
+require_once __DIR__ . '/db.php';
 
 $input = json_decode(file_get_contents('php://input'), true);
 if (!is_array($input)) {
     $input = $_POST;
 }
 
-$fullName = trim($input['full_name'] ?? '');
-$email    = strtolower(trim($input['email'] ?? ''));
+$fullName = trim((string)($input['full_name'] ?? ''));
+$email    = strtolower(trim((string)($input['email'] ?? '')));
 $password = (string)($input['password'] ?? '');
-$phone    = trim($input['phone'] ?? '');
-$gender   = strtolower(trim($input['gender'] ?? ''));
-$birthday = trim($input['birthday'] ?? '');
+$phone    = trim((string)($input['phone'] ?? ''));
+$gender   = strtolower(trim((string)($input['gender'] ?? '')));
+$birthday = trim((string)($input['birthday'] ?? ''));
 
 if ($fullName === '' || $email === '' || $password === '') {
-    http_response_code(400);
-    echo json_encode(['ok' => false, 'error' => 'Name, email, and password are required.']);
-    exit;
+    json_response(['ok' => false, 'error' => 'Name, email, and password are required.'], 400);
+}
+
+if (!preg_match('/^[A-Za-z\s]+$/', $fullName)) {
+    json_response(['ok' => false, 'error' => 'Full name must contain letters and spaces only.'], 400);
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    json_response(['ok' => false, 'error' => 'Please enter a valid email address.'], 400);
+}
+
+if (!preg_match('/^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{6,8}$/', $password)) {
+    json_response(['ok' => false, 'error' => 'Password must be 6-8 chars with 1 uppercase, 1 number, 1 special character, and no spaces.'], 400);
 }
 
 if (!in_array($gender, ['male', 'female'], true)) {
     $gender = null;
 }
+
 if ($birthday === '') {
     $birthday = null;
+} else {
+    $dateObj = DateTime::createFromFormat('Y-m-d', $birthday);
+    if (!$dateObj || $dateObj->format('Y-m-d') !== $birthday) {
+        json_response(['ok' => false, 'error' => 'Please enter a valid birthday (YYYY-MM-DD).'], 400);
+    }
 }
 
 try {
-    $pdo = new PDO(
-        "mysql:host=$host;dbname=$db;charset=utf8mb4",
-        $user,
-        $pass,
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-    );
+    $pdo = get_pdo();
 
     $check = $pdo->prepare("SELECT user_id FROM users WHERE LOWER(email) = :email LIMIT 1");
     $check->execute([':email' => $email]);
     if ($check->fetch()) {
-        http_response_code(409);
-        echo json_encode(['ok' => false, 'error' => 'An account with this email already exists.']);
-        exit;
+        json_response(['ok' => false, 'error' => 'An account with this email already exists.'], 409);
     }
 
     $stmt = $pdo->prepare("
@@ -65,23 +68,34 @@ try {
 
     $userId = (int)$pdo->lastInsertId();
 
+    session_regenerate_id(true);
     $_SESSION['user_id']        = $userId;
     $_SESSION['full_name']      = $fullName;
     $_SESSION['email']          = $email;
     $_SESSION['role']           = 'member';
     $_SESSION['loyalty_points'] = 0;
 
-    echo json_encode([
-        'ok'   => true,
-        'user' => [
+    // Send welcome email notification (non-blocking)
+    $signupTime = date('d M Y, h:i A');
+    $subject    = 'Welcome to Fusion. by Wazzaabi!';
+    $body       = "Hi {$fullName},\n\n"
+                . "Thank you for signing up with Fusion. by Wazzaabi!\n"
+                . "Your member account is now active ({$signupTime}).\n\n"
+                . "With your account you can pre-order dishes, reserve tables, view past orders, and earn loyalty points on every order.\n\n"
+                . "Warm regards,\nFusion. by Wazzaabi Team";
+    $emailSent  = send_notification_email($email, $subject, $body);
+
+    json_response([
+        'ok'                 => true,
+        'email_notification' => $emailSent,
+        'user'               => [
             'user_id'        => $userId,
             'full_name'      => $fullName,
             'email'          => $email,
             'role'           => 'member',
             'loyalty_points' => 0,
         ],
-    ], JSON_UNESCAPED_UNICODE);
+    ]);
 } catch (PDOException $e) {
-    http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'Database error: ' . $e->getMessage()]);
+    json_response(['ok' => false, 'error' => 'Server error. Please try again.'], 500);
 }

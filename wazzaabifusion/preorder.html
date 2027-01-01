@@ -64,7 +64,7 @@
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="index.html" class="nav-link">Home</a>
-        <a href="menu.html" class="nav-link" style="">Menu</a>
+        <a href="menu.html" class="nav-link">Menu</a>
         <a href="preorder.html" class="nav-link" style="color:var(--wasabi-accent);">Pre-order</a>
         <a href="reservation.html" class="nav-link">Reservations</a>
         <a href="loyalpoints.html" class="nav-link member-only" style="display:none;">Loyalty Points</a>
@@ -84,6 +84,7 @@
   </header>
 
   <div class="container">
+    <p class="hero-eyebrow" style="text-align: center; margin-top: 12px;">TMI3083 Final Project Prototype. Strictly For Educational Purpose Only.</p>
     <div class="page-head-row">
       <h1 class="page-main-title">Pre-order</h1>
       <div class="menu-search-wrap" role="search">
@@ -124,51 +125,6 @@
     <span>Cart</span>
     <span id="floatingCartCount" class="floating-cart-count">0</span>
   </a>
-
-  <!-- Customise Modal -->
-  <div id="customOverlay" class="overlay" aria-hidden="true">
-    <div class="cart-modal-panel">
-      <div class="drawer-header">
-        <h2 id="customTitle" class="drawer-title">Customise Dish</h2>
-        <button type="button" class="close-btn" id="closeCustomBtn">✕</button>
-      </div>
-      <div style="padding:18px 20px 22px;">
-        <div class="field">
-          <label for="spiceSelect">Spice Level</label>
-          <select id="spiceSelect" class="input">
-            <option>Mild</option>
-            <option selected>Medium Wasabi Heat</option>
-            <option>Extra Spicy</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="addonSelect">Add-on</label>
-          <select id="addonSelect" class="input">
-            <option value="0">None</option>
-            <option value="3">Extra Wasabi Mayo (+RM3.00)</option>
-            <option value="4">Ajitama Egg (+RM4.00)</option>
-            <option value="5">Crispy Tempura Flakes (+RM5.00)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="customNote">Special Request</label>
-          <input type="text" id="customNote" class="input" placeholder="e.g. No scallions, sauce on side" />
-        </div>
-        <button type="button" id="applyCustomBtn" class="btn-primary">Add to Cart</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Cart Modal -->
-  <div id="cartOverlay" class="overlay" aria-hidden="true">
-    <div class="cart-modal-panel">
-      <div class="drawer-header">
-        <h2 class="drawer-title">Your Cart</h2>
-        <button type="button" class="close-btn" id="closeCartBtn">✕</button>
-      </div>
-      <div id="cartBody" style="padding:18px 20px 22px;"></div>
-    </div>
-  </div>
 
   <!-- Change Table / Mode Modal -->
   <div id="modeOverlay" class="overlay" aria-hidden="true">
@@ -255,6 +211,8 @@
     let activeTab = "Recently Ordered";
 
     async function loadMenu() {
+      const gridEl = document.getElementById("productGrid");
+      if (gridEl && !catalog.length) gridEl.innerHTML = `<div class="menu-loading">Loading menu...</div>`;
       try {
         const res = await fetch("get_menu.php");
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -295,7 +253,7 @@
       const existing = cart.find(c => c.id === id && !c.note);
       if (delta > 0) {
         if (existing) existing.qty += 1;
-        else cart.push({ id: item.id, name: item.name, price: item.price, qty: 1, note: "" });
+        else cart.push({ id: item.id, name: item.name, price: item.price, qty: 1, img: item.img || "", note: "" });
         showToast("Added " + item.name);
       } else if (delta < 0 && existing) {
         existing.qty -= 1;
@@ -307,6 +265,7 @@
 
     function renderTabs(scrollActive = false) {
       const tabBar = document.getElementById("catTabs");
+      if (tabBar) tabBar.classList.toggle("is-searching", Boolean(searchQuery && searchQuery.trim()));
       tabBar.innerHTML = tabs.map(t => `
         <button type="button" class="cat-tab ${t === activeTab ? "active" : ""}" data-tab="${t}">${t}</button>
       `).join("");
@@ -390,54 +349,11 @@
       document.querySelectorAll("[data-step]").forEach(btn => {
         btn.addEventListener("click", () => updateQty(Number(btn.dataset.step), Number(btn.dataset.delta)));
       });
-      document.querySelectorAll("[data-custom]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          customItemId = Number(btn.dataset.custom);
-          const item = catalog.find(x => x.id === customItemId);
-          document.getElementById("customTitle").textContent = "Customise " + item.name;
-          document.getElementById("customOverlay").classList.add("open");
-        });
-      });
+
     }
 
-    // Customise modal
-    document.getElementById("closeCustomBtn").addEventListener("click", () => document.getElementById("customOverlay").classList.remove("open"));
-    document.getElementById("applyCustomBtn").addEventListener("click", () => {
-      const item = catalog.find(x => x.id === customItemId);
-      if (!item || item.soldOut) { showToast("This item is currently sold out"); return; }
-      const addon = Number(document.getElementById("addonSelect").value);
-      const spice = document.getElementById("spiceSelect").value;
-      const note = document.getElementById("customNote").value.trim();
-      cart.push({ id: item.id, name: item.name, price: item.price + addon, qty: 1, note: spice + (note ? ", " + note : "") });
-      saveCart();
-      renderProducts();
-      document.getElementById("customOverlay").classList.remove("open");
-      showToast("Added customised " + item.name);
-    });
 
-    // Cart modal
-    function renderCart() {
-      const body = document.getElementById("cartBody");
-      if (!cart.length) {
-        body.innerHTML = `<p style="text-align:center;color:#5C645E;padding:18px 0;">Your cart is empty.</p>`;
-        return;
-      }
-      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
-      body.innerHTML = cart.map((c, idx) => `
-        <div class="cart-row">
-          <div style="min-width:0;">
-            <div style="font-weight:700;font-size:13.5px;color:#1F3A2E;">${c.name} × ${c.qty}</div>
-            ${c.note ? `<div style="font-size:11px;color:#5C645E;">${c.note}</div>` : ""}
-            <div style="font-size:12px;color:#355E49;font-weight:600;">RM${(c.price * c.qty).toFixed(2)}</div>
-          </div>
-          <button type="button" class="step-btn" onclick="cart.splice(${idx},1);saveCart();renderCart();renderProducts();">✕</button>
-        </div>
-      `).join("") + `
-        <div class="cart-total"><span>Total</span><span>RM${total.toFixed(2)}</span></div>
-        <a href="login.html" class="btn-primary">Checkout (Log in / Register)</a>
-      `;
-    }
-        document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartOverlay").classList.remove("open"));
+
 
     // Change Mode / Table modal
     const modeOverlay = document.getElementById("modeOverlay");
@@ -485,11 +401,22 @@
     // Sidebar
     const sidebarBackdrop = document.getElementById("sidebarBackdrop");
     const sidebarPanel = document.getElementById("sidebarPanel");
-    function openSidebar() { sidebarBackdrop.classList.add("open"); sidebarPanel.classList.add("open"); }
-    function closeSidebar() { sidebarBackdrop.classList.remove("open"); sidebarPanel.classList.remove("open"); }
+    function openSidebar() {
+      sidebarBackdrop.classList.add("open");
+      sidebarPanel.classList.add("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "false");
+      sidebarPanel.setAttribute("aria-hidden", "false");
+    }
+    function closeSidebar() {
+      sidebarBackdrop.classList.remove("open");
+      sidebarPanel.classList.remove("open");
+      sidebarBackdrop.setAttribute("aria-hidden", "true");
+      sidebarPanel.setAttribute("aria-hidden", "true");
+    }
     document.getElementById("moreBtn").addEventListener("click", openSidebar);
     document.getElementById("closeSidebarBtn").addEventListener("click", closeSidebar);
     sidebarBackdrop.addEventListener("click", closeSidebar);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSidebar(); });
 
     function showToast(msg) {
       const t = document.getElementById("toast");
@@ -539,12 +466,25 @@
       const userLabel = document.getElementById("headerUser") || document.getElementById("headerUserLabel");
       const authLink = userLabel ? userLabel.closest("a") : null;
       if (userLabel) userLabel.textContent = isMember ? wzUser : "Log in";
-      if (authLink) authLink.href = isMember ? "index.html" : "login.html";
+      if (authLink) authLink.href = isMember ? "loyalpoints.html" : "login.html";
+      if (isMember) {
+        document.querySelectorAll('a[href="index.html"].logo-link, a[href="index.html"].nav-link, a[href="index.html"].sidebar-item').forEach(a => {
+          a.href = "dashboard.html";
+        });
+      }
 
       const logoutBtn = document.getElementById("sidebarLogoutBtn");
       if (logoutBtn) {
         logoutBtn.addEventListener("click", () => {
-          try { localStorage.removeItem("wz_user"); } catch (e) {}
+          try {
+            if (window.location.protocol !== "file:") {
+              fetch("auth_logout.php", { method: "POST" }).catch(() => {});
+            }
+            localStorage.removeItem("wz_user");
+            localStorage.removeItem("wz_email");
+            localStorage.removeItem("wz_points");
+            localStorage.removeItem("wz_points_history");
+          } catch (e) {}
           window.location.href = "index.html";
         });
       }
@@ -596,7 +536,7 @@
 
 
     // Remember that user opened tray from preorder.html
-    document.querySelectorAll('a[href="tray.html"]').forEach(a => {
+    document.querySelectorAll('a[href^="tray.html"]').forEach(a => {
       a.addEventListener("click", () => {
         try { localStorage.setItem("wz_tray_origin", "preorder"); } catch (e) {}
       });

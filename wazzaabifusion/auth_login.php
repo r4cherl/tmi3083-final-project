@@ -1,33 +1,38 @@
 <?php
-session_start();
-header('Content-Type: application/json; charset=utf-8');
-
-$host = 'localhost';
-$db   = 'fusion_db';
-$user = 'root';
-$pass = ''; // Default
+require_once __DIR__ . '/db.php';
 
 $input = json_decode(file_get_contents('php://input'), true);
 if (!is_array($input)) {
     $input = $_POST;
 }
 
-$email    = strtolower(trim($input['email'] ?? ''));
+$email    = strtolower(trim((string)($input['email'] ?? '')));
 $password = (string)($input['password'] ?? '');
 
 if ($email === '' || $password === '') {
-    http_response_code(400);
-    echo json_encode(['ok' => false, 'error' => 'Please enter both email and password.']);
-    exit;
+    json_response(['ok' => false, 'error' => 'Please enter both email and password.'], 400);
 }
 
+$ip = $_SERVER['REMOTE_ADDR'] ?? null;
+
 try {
-    $pdo = new PDO(
-        "mysql:host=$host;dbname=$db;charset=utf8mb4",
-        $user,
-        $pass,
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-    );
+    $pdo = get_pdo();
+
+    $logAttempt = static function (PDO $pdo, string $email, ?string $ip, int $success): void {
+        try {
+            $log = $pdo->prepare("
+                INSERT INTO login_attempts (email, ip_address, success)
+                VALUES (:email, :ip, :success)
+            ");
+            $log->execute([
+                ':email'   => $email,
+                ':ip'      => $ip,
+                ':success' => $success,
+            ]);
+        } catch (PDOException $ignore) {
+            // Do not block login if logging fails
+        }
+    };
 
     $stmt = $pdo->prepare("
         SELECT user_id, full_name, email, password_hash, role, loyalty_points, status
@@ -36,37 +41,50 @@ try {
         LIMIT 1
     ");
     $stmt->execute([':email' => $email]);
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    $row = $stmt->fetch();
 
     if (!$row || $row['password_hash'] === '!disabled!' || !password_verify($password, $row['password_hash'])) {
-        http_response_code(401);
-        echo json_encode(['ok' => false, 'error' => 'Invalid email or password.']);
-        exit;
+        $logAttempt($pdo, $email, $ip, 0);
+        json_response(['ok' => false, 'error' => 'Invalid email or password.'], 401);
     }
 
     if ($row['status'] !== 'active') {
-        http_response_code(403);
-        echo json_encode(['ok' => false, 'error' => 'This account is suspended.']);
-        exit;
+        $logAttempt($pdo, $email, $ip, 0);
+        json_response(['ok' => false, 'error' => 'This account is suspended.'], 403);
     }
 
+    $logAttempt($pdo, $email, $ip, 1);
+
+    session_regenerate_id(true);
     $_SESSION['user_id']        = (int)$row['user_id'];
     $_SESSION['full_name']      = $row['full_name'];
     $_SESSION['email']          = $row['email'];
     $_SESSION['role']           = $row['role'];
     $_SESSION['loyalty_points'] = (int)$row['loyalty_points'];
 
-    echo json_encode([
-        'ok'   => true,
-        'user' => [
+    // Send login alert email notification (non-blocking)
+    $loginTime = date('d M Y, h:i A');
+    $ipDisplay = $ip ?: 'Unknown IP';
+    $subject   = 'Login Alert — Fusion. by Wazzaabi';
+    $body      = "Hi {$row['full_name']},\n\n"
+               . "We noticed a new login to your Fusion. by Wazzaabi account.\n"
+               . "Date & Time: {$loginTime}\n"
+               . "IP Address: {$ipDisplay}\n\n"
+               . "If this was you, no action is needed. If you didn't log in, please update your password from Edit Profile immediately.\n\n"
+               . "Warm regards,\nFusion. by Wazzaabi Team";
+    $emailSent = send_notification_email($row['email'], $subject, $body);
+
+    json_response([
+        'ok'                 => true,
+        'email_notification' => $emailSent,
+        'user'               => [
             'user_id'        => (int)$row['user_id'],
             'full_name'      => $row['full_name'],
             'email'          => $row['email'],
             'role'           => $row['role'],
             'loyalty_points' => (int)$row['loyalty_points'],
         ],
-    ], JSON_UNESCAPED_UNICODE);
+    ]);
 } catch (PDOException $e) {
-    http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'Database error: ' . $e->getMessage()]);
+    json_response(['ok' => false, 'error' => 'Server error. Please try again.'], 500);
 }
