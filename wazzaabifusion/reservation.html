@@ -212,7 +212,7 @@
       const userLabel = document.getElementById("headerUser") || document.getElementById("headerUserLabel");
       const authLink = userLabel ? userLabel.closest("a") : null;
       if (userLabel) userLabel.textContent = isMember ? wzUser : "Log in";
-      if (authLink) authLink.href = isMember ? "loyalpoints.html" : "login.html";
+      if (authLink) authLink.href = isMember ? "profile.html" : "login.html";
       if (isMember) {
         document.querySelectorAll('a[href="index.html"].logo-link, a[href="index.html"].nav-link, a[href="index.html"].sidebar-item').forEach(a => {
           a.href = "dashboard.html";
