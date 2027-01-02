@@ -7,142 +7,144 @@
   <link rel="stylesheet" href="styles.css" />
   <style>
     .receipt-box {
-      max-width: 520px !important;
+      max-width: 580px !important;
       width: 94% !important;
       max-height: 92vh;
       overflow-y: auto;
       text-align: left !important;
-      padding: 26px 26px 24px !important;
-    }
-    .receipt-status-head {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    .receipt-status-head .success-check-circle {
-      width: 56px;
-      height: 56px;
-      margin: 8px auto 10px;
-    }
-    .receipt-status-head .success-check-circle svg {
-      width: 32px;
-      height: 32px;
+      padding: 20px 20px 22px !important;
+      background: #F4F6F2 !important;
     }
     .receipt-paper {
-      background: #FAFAF7;
-      border: 1px dashed #B9C4BA;
-      border-radius: 14px;
-      padding: 18px 18px 16px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8DF;
+      border-radius: 10px;
+      overflow: hidden;
       margin-bottom: 14px;
-      color: #1F2A27;
+      color: #1B1E1C;
+      font-size: 13px;
+      line-height: 1.55;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .receipt-email-header {
+      background: #013E39;
+      color: #FFFFFF;
+      padding: 22px 20px;
+      text-align: center;
+    }
+    .receipt-email-header h2 {
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: 3px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .receipt-email-header p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #DCE5D9;
+    }
+    .receipt-email-body {
+      padding: 20px 22px 22px;
+    }
+    .receipt-email-status-title {
+      color: #285B35;
+      text-align: center;
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .receipt-email-section-title {
+      color: #013E39;
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .receipt-kv-table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 13px;
     }
-    .receipt-brand-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 1px solid #DCE2DA;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      gap: 10px;
+    .receipt-kv-table td {
+      padding: 5px 0;
+      vertical-align: top;
     }
-    .receipt-brand-name {
-      font-size: 16px;
-      font-weight: 800;
-      color: #013E39;
-      margin: 0;
-    }
-    .receipt-brand-sub {
-      font-size: 11px;
+    .receipt-kv-table td:first-child {
       color: #5C645E;
-      margin: 2px 0 0;
     }
-    .receipt-paid-badge {
-      display: inline-block;
-      background: #E5F3DB;
-      color: #1E5A22;
-      border: 1px solid #B7DBA0;
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+    .receipt-kv-table td:last-child {
+      text-align: right;
+      color: #1B1E1C;
+      font-weight: 600;
     }
-    .receipt-meta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 12px;
-      font-size: 12px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed #CBD3CA;
-    }
-    .receipt-meta-label {
-      color: #5C645E;
-      display: block;
-      font-size: 11px;
-    }
-    .receipt-meta-val {
-      font-weight: 700;
-      color: #1F2A27;
+    .receipt-hr {
+      border: 0;
+      border-top: 1px solid #E2E8DF;
+      margin: 16px 0;
     }
     .receipt-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 10px;
-      font-size: 12.5px;
+      font-size: 13px;
+    }
+    .receipt-table thead tr {
+      background: #EEF2E9;
     }
     .receipt-table th {
+      padding: 9px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1B1E1C;
       text-align: left;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      color: #5C645E;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #DCE2DA;
     }
     .receipt-table th:last-child,
     .receipt-table td:last-child {
       text-align: right;
+      white-space: nowrap;
     }
     .receipt-table td {
-      padding: 7px 0;
+      padding: 10px 11px;
       vertical-align: top;
-      border-bottom: 1px solid #EFF2EC;
+      border-bottom: 1px solid #E2E8DF;
+    }
+    .receipt-item-sub {
+      display: block;
+      font-size: 11.5px;
+      color: #5C645E;
+      margin-top: 1px;
     }
     .receipt-item-note {
       display: block;
-      font-size: 11px;
-      color: #6B726D;
+      font-size: 11.5px;
+      color: #707A73;
+      margin-top: 2px;
     }
-    .receipt-totals {
-      border-top: 1px dashed #CBD3CA;
-      padding-top: 8px;
-      margin-top: 4px;
-    }
-    .receipt-total-line {
-      display: flex;
-      justify-content: space-between;
-      padding: 3px 0;
-      font-size: 12.5px;
-    }
-    .receipt-total-line.grand {
-      font-size: 15px;
+    .receipt-grand-row td {
+      background: #EEF2E9;
+      padding: 10px 11px !important;
+      font-size: 15.5px;
       font-weight: 800;
-      color: #013E39;
-      border-top: 1px solid #CBD3CA;
-      margin-top: 6px;
-      padding-top: 8px;
+      color: #013E39 !important;
     }
     .receipt-pts-bar {
-      margin-top: 10px;
+      margin-top: 16px;
       background: #EEF4E6;
       color: #013E39;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12.5px;
       font-weight: 700;
       text-align: center;
+    }
+    .receipt-footer-box {
+      text-align: center;
+      font-size: 12.5px;
+      color: #333A35;
+    }
+    .receipt-footer-box h3 {
+      color: #013E39;
+      margin: 0 0 3px;
+      font-size: 15px;
     }
     .receipt-actions {
       display: flex;
@@ -169,36 +171,66 @@
       background: #EEF4E6;
     }
     @media print {
-      body * {
-        visibility: hidden !important;
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
       }
-      #receiptPrintArea, #receiptPrintArea * {
-        visibility: visible !important;
+      html, body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body > *:not(#successOverlay) {
+        display: none !important;
       }
       #successOverlay {
         display: block !important;
         position: static !important;
-        background: none !important;
+        inset: auto !important;
+        background: #FFFFFF !important;
         padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        opacity: 1 !important;
+        visibility: visible !important;
       }
       .receipt-box {
+        display: block !important;
+        position: static !important;
         box-shadow: none !important;
         border: none !important;
+        background: #FFFFFF !important;
         max-width: 100% !important;
         width: 100% !important;
         max-height: none !important;
         overflow: visible !important;
         padding: 0 !important;
+        margin: 0 !important;
+        transform: none !important;
       }
       #receiptPrintArea {
-        position: fixed !important;
-        left: 0 !important;
-        top: 0 !important;
+        display: block !important;
+        position: static !important;
         width: 100% !important;
-        border: 1px solid #999 !important;
+        max-width: 620px !important;
+        margin: 0 auto !important;
+        border: 1px solid #D5DDD3 !important;
         background: #FFFFFF !important;
-        padding: 24px !important;
-        margin: 0 !important;
+        padding: 0 !important;
+        break-inside: avoid !important;
+      }
+      .receipt-email-header,
+      .receipt-table thead tr,
+      .receipt-grand-row td,
+      .receipt-pts-bar {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
       .no-print {
         display: none !important;
@@ -286,6 +318,20 @@
         <div class="pay-totals-row"><span>Subtotal</span><span id="paySubtotal">RM0.00</span></div>
         <div class="pay-totals-row"><span>SST (6% included)</span><span id="payTax">RM0.00</span></div>
         <div class="pay-totals-row"><span>Services</span><span>RM0.00</span></div>
+
+        <hr class="pay-divider" />
+
+        <div id="memberEmailBanner" style="display:none;background:#EEF4E6;border:1px solid #C8D9C0;border-radius:10px;padding:10px 12px;font-size:13px;color:#1F2A27;">
+          <strong style="color:#013E39;">Receipt Email:</strong> <span id="memberEmailDisplay">Detected from your account</span>
+          <div style="font-size:11.5px;color:#4C5B52;margin-top:2px;">Your receipt will be sent automatically after payment.</div>
+        </div>
+        <div id="guestEmailField" class="field" style="margin-bottom:0;">
+          <label for="receiptEmail" style="display:block;font-size:14px;font-weight:700;color:#1F2A27;margin-bottom:6px;">
+            Email for Receipt <span id="receiptEmailHint" style="font-weight:400;color:#5C645E;font-size:12px;">(optional)</span>
+          </label>
+          <input type="email" id="receiptEmail" class="input" placeholder="e.g. name@gmail.com" autocomplete="email" />
+          <p id="receiptEmailNote" style="margin:6px 0 0;font-size:12px;color:#5C645E;">Checking out as a guest? Enter your email to receive a receipt.</p>
+        </div>
       </div>
 
       <p class="pay-terms">By completing this order, I agree to all terms &amp; conditions.</p>
@@ -328,72 +374,68 @@
   <!-- Frame 5.2: Transaction Successful & Official Receipt Overlay -->
   <div id="successOverlay" class="success-overlay" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="success-box receipt-box">
-      <div class="receipt-status-head no-print">
-        <div class="success-check-circle" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-        </div>
-        <h2 class="success-title" style="margin:0 0 4px;">Transaction Successful</h2>
-        <p class="success-sub" style="margin:0;font-size:13.5px;">Your order is confirmed. Save or print your receipt below.</p>
-      </div>
-
       <div id="receiptPrintArea" class="receipt-paper">
-        <div class="receipt-brand-row">
-          <div>
-            <p class="receipt-brand-name">Fusion. by Wazzaabi</p>
-            <p class="receipt-brand-sub">Official Payment Receipt · TMI3083 Prototype</p>
-          </div>
-          <span class="receipt-paid-badge">Paid</span>
+        <div class="receipt-email-header">
+          <h2>FUSION</h2>
+          <p>by Wazzaabi</p>
         </div>
+        <div class="receipt-email-body">
+          <h3 class="receipt-email-status-title">Payment Successful</h3>
+          <p style="margin:0 0 14px;font-size:13px;color:#333A35;text-align:center;">Thank you for ordering from Fusion by Wazzaabi. Your payment receipt is below.</p>
 
-        <div class="receipt-meta-grid">
-          <div>
-            <span class="receipt-meta-label">Receipt No.</span>
-            <span class="receipt-meta-val" id="recNo">-</span>
-          </div>
-          <div>
-            <span class="receipt-meta-label">Order No.</span>
-            <span class="receipt-meta-val" id="recOrderNo">-</span>
-          </div>
-          <div>
-            <span class="receipt-meta-label">Date &amp; Time</span>
-            <span class="receipt-meta-val" id="recDateTime">-</span>
-          </div>
-          <div>
-            <span class="receipt-meta-label">Customer</span>
-            <span class="receipt-meta-val" id="recCustomer">Guest</span>
-          </div>
-          <div>
-            <span class="receipt-meta-label">Order Type</span>
-            <span class="receipt-meta-val" id="recOrderType">Dine In</span>
-          </div>
-          <div>
-            <span class="receipt-meta-label">Payment Method</span>
-            <span class="receipt-meta-val" id="recMethod">-</span>
+          <h4 class="receipt-email-section-title">Receipt Information</h4>
+          <table class="receipt-kv-table">
+            <tr><td>Receipt No.</td><td><span id="recNo">-</span></td></tr>
+            <tr><td>Order ID</td><td><span id="recOrderNo">-</span></td></tr>
+            <tr><td>Date &amp; Time</td><td><span id="recDateTime">-</span></td></tr>
+            <tr><td>Order Type</td><td><span id="recOrderType">Dine In</span></td></tr>
+            <tr><td>Order Status</td><td><span id="recOrderStatus">Received</span></td></tr>
+          </table>
+
+          <hr class="receipt-hr" />
+
+          <h4 class="receipt-email-section-title" id="recInfoHeading">Customer Information</h4>
+          <p style="margin:0;font-size:13px;line-height:1.6;">
+            <strong>Name:</strong> <span id="recCustomer">Guest</span>
+            <span id="recEmailRow" style="display:none;"><br /><strong>Email:</strong> <span id="recEmail"></span></span>
+          </p>
+
+          <hr class="receipt-hr" />
+
+          <h4 class="receipt-email-section-title">Order Details</h4>
+          <table class="receipt-table" aria-label="Receipt items">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="recItemsBody"></tbody>
+          </table>
+
+          <hr class="receipt-hr" />
+
+          <h4 class="receipt-email-section-title">Payment Summary</h4>
+          <table class="receipt-kv-table">
+            <tr><td>Subtotal</td><td><span id="recSubtotal">RM0.00</span></td></tr>
+            <tr><td>SST (6% included)</td><td><span id="recTax">RM0.00</span></td></tr>
+            <tr><td>Services</td><td>RM0.00</td></tr>
+            <tr class="receipt-grand-row"><td>Total Paid</td><td><span id="recGrandTotal">RM0.00</span></td></tr>
+            <tr><td>Payment Method</td><td><span id="recMethod">-</span></td></tr>
+            <tr><td>Payment Status</td><td><span id="recPayStatus">Success</span></td></tr>
+          </table>
+
+          <div id="pointsEarnedNote" class="receipt-pts-bar"></div>
+          <p id="receiptEmailStatus" style="text-align:center;font-size:12px;color:#355E49;margin:10px 0 0;font-weight:600;"></p>
+
+          <hr class="receipt-hr" />
+
+          <div class="receipt-footer-box">
+            <h3>Thank You!</h3>
+            <p style="margin:0 0 3px;">We appreciate your support.</p>
+            <p style="margin:0;color:#707A73;font-size:11.5px;">Fusion by Wazzaabi &middot; No. 33 Ibraco Town Square, Bintulu &middot; +6012 202 0284</p>
           </div>
         </div>
-
-        <table class="receipt-table" aria-label="Receipt items">
-          <thead>
-            <tr>
-              <th style="width:42px;">Qty</th>
-              <th>Item</th>
-              <th style="width:82px;">Amount</th>
-            </tr>
-          </thead>
-          <tbody id="recItemsBody"></tbody>
-        </table>
-
-        <div class="receipt-totals">
-          <div class="receipt-total-line"><span>Subtotal</span><span id="recSubtotal">RM0.00</span></div>
-          <div class="receipt-total-line"><span>SST (6% included)</span><span id="recTax">RM0.00</span></div>
-          <div class="receipt-total-line"><span>Services</span><span>RM0.00</span></div>
-          <div class="receipt-total-line grand"><span>Total Paid</span><span id="recGrandTotal">RM0.00</span></div>
-        </div>
-
-        <div id="pointsEarnedNote" class="receipt-pts-bar"></div>
-        <p style="text-align:center;font-size:11px;color:#6B726D;margin:10px 0 0;">Thank you for dining with Fusion. by Wazzaabi!</p>
       </div>
 
       <p id="countdownText" class="success-countdown no-print" style="text-align:center;margin:6px 0 10px;">You will be returned to Home in 45 seconds...</p>
@@ -520,6 +562,22 @@
     })();
 
 
+    // Auto-detect receipt email for logged-in members (no manual typing needed)
+    const receiptEmailEl = document.getElementById("receiptEmail");
+    const guestEmailField = document.getElementById("guestEmailField");
+    const memberEmailBanner = document.getElementById("memberEmailBanner");
+    const memberEmailDisplay = document.getElementById("memberEmailDisplay");
+    if (isMember) {
+      let memberEmail = "";
+      try { memberEmail = localStorage.getItem("wz_email") || ""; } catch (e) {}
+      if (receiptEmailEl && memberEmail) receiptEmailEl.value = memberEmail;
+      if (guestEmailField) guestEmailField.style.display = "none";
+      if (memberEmailBanner) memberEmailBanner.style.display = "block";
+      if (memberEmailDisplay) {
+        memberEmailDisplay.textContent = memberEmail || "your registered account email";
+      }
+    }
+
     // Sync step 1 label & home destination
     const homeTarget = isMember ? "dashboard.html" : "index.html";
     const returnHomeBtn = document.getElementById("returnHomeBtn");
@@ -552,6 +610,12 @@
     document.getElementById("sumSub").textContent = fmtSub;
     document.getElementById("sumTax").textContent = fmtTax;
 
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
     const confirmBtn = document.getElementById("confirmPaymentBtn");
     if (!items.length) {
       document.getElementById("orderSummaryList").innerHTML = `<p style="text-align:center;color:#5C645E;padding:18px 0;">Your tray is empty. <a href="menu.html" class="link-accent">Add items from the menu</a> before paying.</p>`;
@@ -561,18 +625,21 @@
         confirmBtn.style.cursor = "not-allowed";
       }
     } else {
-      document.getElementById("orderSummaryList").innerHTML = items.map(it => `
+      document.getElementById("orderSummaryList").innerHTML = items.map(it => {
+        const qty = Number(it.qty) || 1;
+        return `
         <div class="summary-item">
           <div class="summary-item-left">
-            <span class="summary-qty">${it.qty}x</span>
+            <span class="summary-qty">${qty}x</span>
             <div>
-              <p class="summary-name">${it.name}</p>
-              <p class="summary-note">${it.note || "Standard preparation"}</p>
+              <p class="summary-name">${escapeHtml(it.name)}</p>
+              <p class="summary-note">${escapeHtml(it.note || "Standard preparation")}</p>
             </div>
           </div>
-          <span class="summary-price">RM${(Number(it.price) * Number(it.qty)).toFixed(2)}</span>
+          <span class="summary-price">RM${(Number(it.price) * qty).toFixed(2)}</span>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     // Toggle summary
@@ -603,12 +670,6 @@
     // Confirm payment -> POST create_order.php (with file:// preview fallback)
     let paymentSubmitted = false;
     let receiptTimer = null;
-    function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, ch => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[ch]));
-    }
-
     function showOrderSuccess(earnedPts, meta) {
       const info = meta || {};
       const nowStr = new Date().toLocaleString("en-GB", {
@@ -622,22 +683,39 @@
       const tableSuffix = (info.order_type === "dine_in" && info.table_label) ? ` (${info.table_label})` : "";
 
       document.getElementById("recNo").textContent = recNo;
-      document.getElementById("recOrderNo").textContent = orderNo;
+      document.getElementById("recOrderNo").textContent = orderNo.startsWith("#") ? orderNo : ("#" + orderNo);
       document.getElementById("recDateTime").textContent = nowStr;
       document.getElementById("recCustomer").textContent = isMember ? wzUser : "Guest";
+      document.getElementById("recInfoHeading").textContent = isMember ? "Member Information" : "Customer Information";
+      const recEmailRow = document.getElementById("recEmailRow");
+      const recEmailVal = document.getElementById("recEmail");
+      if (recEmailRow && recEmailVal) {
+        if (info.receipt_email) {
+          recEmailVal.textContent = info.receipt_email;
+          recEmailRow.style.display = "inline";
+        } else {
+          recEmailRow.style.display = "none";
+        }
+      }
       document.getElementById("recOrderType").textContent = typeLabel + tableSuffix;
+      document.getElementById("recOrderStatus").textContent = "Received";
       document.getElementById("recMethod").textContent = info.method || document.getElementById("bankName").textContent.trim();
+      document.getElementById("recPayStatus").textContent = "Success";
 
       const paidItems = Array.isArray(info.items) ? info.items : items;
       const bodyEl = document.getElementById("recItemsBody");
       bodyEl.innerHTML = paidItems.map(it => {
         const q = Number(it.qty) || 1;
-        const lineTotal = Number(it.price) * q;
-        const noteHtml = it.note ? `<span class="receipt-item-note">${escapeHtml(it.note)}</span>` : "";
+        const unit = Number(it.price) || 0;
+        const lineTotal = unit * q;
+        const noteHtml = it.note ? `<span class="receipt-item-note">Note: ${escapeHtml(it.note)}</span>` : "";
         return `<tr>
-          <td>${q}x</td>
-          <td><strong>${escapeHtml(it.name)}</strong>${noteHtml}</td>
-          <td>RM${lineTotal.toFixed(2)}</td>
+          <td>
+            <strong>${escapeHtml(it.name)}</strong>
+            <span class="receipt-item-sub">RM ${unit.toFixed(2)} &times; ${q}</span>
+            ${noteHtml}
+          </td>
+          <td>RM ${lineTotal.toFixed(2)}</td>
         </tr>`;
       }).join("");
 
@@ -651,6 +729,18 @@
           ptsNote.textContent = `Loyalty Points Earned: +${earnedPts} pts`;
         } else {
           ptsNote.textContent = "Sign up or log in next time to earn loyalty points!";
+        }
+      }
+      const emailStatusEl = document.getElementById("receiptEmailStatus");
+      if (emailStatusEl) {
+        if (info.receipt_email && info.email_sent) {
+          emailStatusEl.textContent = `A copy of this receipt was sent to ${info.receipt_email}.`;
+          emailStatusEl.style.color = "#1E5A22";
+        } else if (info.receipt_email) {
+          emailStatusEl.textContent = `Receipt prepared for ${info.receipt_email} (email delivery pending Brevo API setup).`;
+          emailStatusEl.style.color = "#7A5200";
+        } else {
+          emailStatusEl.textContent = "";
         }
       }
 
@@ -700,6 +790,18 @@
         tableLabel = localStorage.getItem("wz_table_no") || "Table No. 01";
       } catch (e) {}
 
+      const receiptEmail = receiptEmailEl ? receiptEmailEl.value.trim() : "";
+      if (receiptEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(receiptEmail)) {
+        paymentSubmitted = false;
+        if (confirmBtn) {
+          confirmBtn.disabled = false;
+          confirmBtn.textContent = "Confirm payment";
+        }
+        showToast("Please enter a valid email address for your receipt.");
+        if (receiptEmailEl) receiptEmailEl.focus();
+        return;
+      }
+
       const selectedMethod = document.getElementById("bankName").textContent.trim();
       const payload = {
         items: items.map(it => ({
@@ -709,7 +811,8 @@
         })),
         order_type: orderType,
         table_label: orderType === "dine_in" ? tableLabel : null,
-        method: selectedMethod
+        method: selectedMethod,
+        receipt_email: receiptEmail
       };
 
       if (window.location.protocol !== "file:") {
@@ -737,6 +840,8 @@
           showOrderSuccess(Number(data.points_earned) || 0, {
             order_no: data.order_no || "",
             receipt_no: data.receipt_no || "",
+            receipt_email: data.receipt_email || receiptEmail,
+            email_sent: Boolean(data.email_sent),
             order_type: orderType,
             table_label: tableLabel,
             method: selectedMethod,
